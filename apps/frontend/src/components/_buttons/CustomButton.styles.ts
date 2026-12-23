@@ -25,6 +25,7 @@ export const StyledButton = styled.button<{
     border: ${({ $hasBorder, $buttonColor }) => ($hasBorder ? `3px color-mix(in srgb, ${$buttonColor}, transparent 75%) solid` : "none")};
     border-radius: ${({ $borderRadius }) => $borderRadius}px;
     box-sizing: border-box;
+    font-family: inherit;
     font-weight: 600;
     display: flex;
     justify-content: ${({ $justify }) => $justify};

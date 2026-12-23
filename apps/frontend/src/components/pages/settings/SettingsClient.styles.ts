@@ -20,7 +20,7 @@ export const LayoutShell = styled.div`
         margin: 0 auto;
     }
 `;
-export const ContentPanel = styled.main`
+export const ContentPanel = styled.div`
     flex: 1;
     min-width: 0;
     overflow: visible;

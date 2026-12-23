@@ -276,6 +276,7 @@
         "websitePlaceholder": "https://tu-sitio.com",
         "required": "Requerido",
         "validEmail": "Introduce un email válido",
+        "fieldsMissing": "Faltan campos obligatorios o alguno no es válido",
         "send": "Enviar",
         "sent": "Enviado",
         "faq": {
@@ -526,6 +527,11 @@
     "markdown": {
         "components": {
             "seeMoreButton": "Ver más",
+            "iframe": {
+                "collapse": "Ocultar contenido",
+                "expand": "Mostrar contenido",
+                "noUrl": "No hay nada que mostrar."
+            },
             "slides": {
                 "frameTitle": "Presentación: {title}",
                 "download": "Descargar PDF",
@@ -856,6 +862,8 @@
                 "editTitle": "Editar usuario"
             },
             "impersonating": "Suplantando a",
+            "impersonationStopped": "Has vuelto a tu cuenta",
+            "impersonationStopError": "No se ha podido dejar de suplantar",
             "list": {
                 "reload": "Recargar usuarios",
                 "search": "Buscar usuarios...",

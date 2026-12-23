@@ -18,7 +18,7 @@ export const Title = styled.h1`
 `;
 
 export const Meta = styled.div`
-    color: #6b7280;
+    color: var(--google-light-gray);
     margin-bottom: 16px;
 `;
 

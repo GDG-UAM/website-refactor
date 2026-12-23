@@ -117,10 +117,7 @@ export default function Navbar() {
                         <hr style={{ margin: "12px 0", border: "none", borderTop: "1px solid var(--google-extra-light-gray)" }} />
 
                         <NavItem role="none" key="accessibility">
-                            <NavLinkDiv onClick={() => setModalOpen(true)}>
-                                {/* {m["navbar.accessibility"]()} */}
-                                Accessibility
-                            </NavLinkDiv>
+                            <NavLinkDiv onClick={() => setModalOpen(true)}>{m["buttons.accessibility"]()}</NavLinkDiv>
                         </NavItem>
                         <AccessibilityModal modalOpen={modalOpen} setModalOpen={setModalOpen} />
                     </>

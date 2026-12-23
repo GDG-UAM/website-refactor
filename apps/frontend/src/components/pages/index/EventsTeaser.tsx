@@ -678,7 +678,7 @@ export default function EventsTeaser({ events, periodMonths = 3, rotateMs = 3000
                         })}
 
                         {/* Place points inside the Axis so they align to the top border */}
-                        <Points role="listbox" aria-label="Eventos cercanos">
+                        <Points role="listbox" aria-label={m["index.events.timeline"]()}>
                             {points.map((p) => {
                                 const selected = p.slug === activeSlug;
                                 const isNearest = p.slug === nearestEventSlug;

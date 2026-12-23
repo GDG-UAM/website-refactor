@@ -92,14 +92,14 @@ export function ImpersonationPill() {
         try {
             const { error } = await authClient.admin.stopImpersonating();
             if (!error) {
-                newSuccessToast("Stopped impersonation");
+                newSuccessToast(m["admin.users.impersonationStopped"]());
                 window.location.href = "/admin/users";
             } else {
-                newErrorToast("Failed to stop impersonation");
+                newErrorToast(m["admin.users.impersonationStopError"]());
             }
         } catch (e) {
             console.error("Stop impersonation failed:", e);
-            newErrorToast("Failed to stop impersonation");
+            newErrorToast(m["admin.users.impersonationStopError"]());
         } finally {
             setSubmitting(false);
         }

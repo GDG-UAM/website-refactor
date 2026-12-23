@@ -4,6 +4,7 @@ import { api } from "#/lib/eden";
 
 import React, { useState } from "react";
 import Tooltip from "@mui/material/Tooltip";
+import * as m from "#/paraglide/messages";
 import {
     Container,
     IframeWrapper,
@@ -109,6 +110,8 @@ export default function IframeEmbed({ url, height = "450", title, showTitleBar =
         }
     };
 
+    const toggleLabel = collapsed ? m["markdown.components.iframe.expand"]() : m["markdown.components.iframe.collapse"]();
+
     const handleURLClick = (e: React.MouseEvent) => {
         // Allow default link behavior (open in new tab)
         e.stopPropagation();
@@ -137,22 +140,22 @@ export default function IframeEmbed({ url, height = "450", title, showTitleBar =
                     <URLBar href={url} target="_blank" rel="noopener noreferrer" onClick={handleURLClick} title={url}>
                         {url}
                     </URLBar>
-                    <Tooltip title={collapsed ? "Expand" : "Collapse"} arrow>
+                    <Tooltip title={toggleLabel} arrow>
                         <RightSection onClick={toggleCollapse}>
-                            <MinimizeButton aria-label="Minimize" />
-                            <MaximizeButton aria-label="Maximize" />
-                            <CloseButton aria-label="Close" />
+                            <MinimizeButton aria-label={toggleLabel} />
+                            <MaximizeButton aria-hidden tabIndex={-1} />
+                            <CloseButton aria-hidden tabIndex={-1} />
                         </RightSection>
                     </Tooltip>
                 </TitleBar>
             )}
             <IframeWrapper $collapsed={collapsed} $height={height}>
                 {!hasValidUrl ? (
-                    <LoadingOverlay>No URL provided</LoadingOverlay>
+                    <LoadingOverlay>{m["markdown.components.iframe.noUrl"]()}</LoadingOverlay>
                 ) : (
                     <>
-                        {loading && !error && <LoadingOverlay>Loading embedded content...</LoadingOverlay>}
-                        {error && <LoadingOverlay>Failed to load embedded content</LoadingOverlay>}
+                        {loading && !error && <LoadingOverlay>{m["loading.text"]()}</LoadingOverlay>}
+                        {error && <LoadingOverlay>{m["loading.error"]()}</LoadingOverlay>}
                         <StyledIframe
                             src={url}
                             height={height}

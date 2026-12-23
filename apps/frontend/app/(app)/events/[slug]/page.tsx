@@ -56,7 +56,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
     const { html } = await renderMarkdown(event.markdownContent);
 
     return (
-        <main
+        <div
             style={{
                 padding: "40px 32px 80px",
                 maxWidth: "900px",
@@ -67,7 +67,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
             <PageReveal>
                 <article>
                     <h1 style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.2, marginBottom: 8 }}>{event.title}</h1>
-                    <div style={{ color: "#6b7280", marginBottom: 16 }}>
+                    <div style={{ color: "var(--google-light-gray)", marginBottom: 16 }}>
                         <LocalTimeWithSettings iso={iso} dateOnly={false} />
                         {event.location ? <> · {event.location}</> : null}
                     </div>
@@ -111,6 +111,6 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
                     ) : null}
                 </article>
             </PageReveal>
-        </main>
+        </div>
     );
 }

@@ -164,7 +164,7 @@ export default function ContactForm({ gridRef, rightRef }: ContactFormProps) {
         message: invalidMessage
     };
 
-    const sendTooltip = fieldsMissing ? "Some required fields are missing or invalid" : undefined;
+    const sendTooltip = fieldsMissing ? m["contact.fieldsMissing"]() : undefined;
 
     return (
         <Right>

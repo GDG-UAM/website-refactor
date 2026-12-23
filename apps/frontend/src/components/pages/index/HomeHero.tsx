@@ -64,7 +64,7 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
     };
 
     return (
-        <HeroRoot $suppressAnimation={!shouldAnimate} role="region" aria-label="Hero principal">
+        <HeroRoot $suppressAnimation={!shouldAnimate} role="region" aria-label={m["metadata.title"]()}>
             <Container>
                 <Lockup>
                     <PillDots aria-hidden="true">

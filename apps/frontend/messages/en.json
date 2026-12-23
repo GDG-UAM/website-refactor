@@ -276,6 +276,7 @@
     "websitePlaceholder": "https://your-site.com",
     "required": "Required",
     "validEmail": "Enter a valid email",
+    "fieldsMissing": "Some required fields are missing or invalid",
     "send": "Send",
     "sent": "Sent",
     "faq": {
@@ -526,6 +527,11 @@
   "markdown": {
     "components": {
       "seeMoreButton": "See more",
+      "iframe": {
+        "collapse": "Hide content",
+        "expand": "Show content",
+        "noUrl": "There's nothing to show here."
+      },
       "slides": {
         "frameTitle": "Presentation: {title}",
         "download": "Download PDF",
@@ -856,6 +862,8 @@
         "editTitle": "Edit User"
       },
       "impersonating": "Impersonating",
+      "impersonationStopped": "You're back in your account",
+      "impersonationStopError": "Couldn't stop impersonating",
       "list": {
         "reload": "Reload Users",
         "search": "Search users...",

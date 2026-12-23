@@ -73,7 +73,7 @@ export default async function CertificatePublicPage({ params }: { params: Promis
     const recipientUserId = certificate.recipient.userId;
 
     return (
-        <main
+        <div
             style={{
                 padding: "40px 32px 80px",
                 maxWidth: "900px",
@@ -89,6 +89,6 @@ export default async function CertificatePublicPage({ params }: { params: Promis
                 recipientUserId={recipientUserId}
                 showVerification
             />
-        </main>
+        </div>
     );
 }
