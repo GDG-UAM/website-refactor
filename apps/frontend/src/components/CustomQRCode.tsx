@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import { QRWrapper, InnerQR, CornerTL, CornerTR, CornerBL, CornerBR, LogoContainer } from "./CustomQRCode.styles";
 
 interface CustomQRCodeProps {

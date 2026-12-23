@@ -41,7 +41,6 @@ export function hasGlobalAdminRole(user: PermissionUser): boolean {
  */
 export function applyGlobalAdminPermissions(builder: AbilityBuilder): void {
     builder.can("manage", "all");
-    builder.cannot("delete", "permissiontemplates.*", { name: { $in: ["role:team", "role:organizer"] } });
 }
 
 /**

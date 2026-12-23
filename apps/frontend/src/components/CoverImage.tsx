@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import { useMemo, useState } from "react";
 import { blurHashToDataURL, isValidBlurHash } from "#/lib/utils/blurhashClient";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import { OpenSocialButton } from "#/components/Buttons";
 import type { UserProfileData } from "#app/(app)/user/[id]/page";
 import * as m from "#/paraglide/messages";

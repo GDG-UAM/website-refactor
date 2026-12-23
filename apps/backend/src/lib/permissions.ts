@@ -47,6 +47,37 @@ export const defineAbilitiesFor = async (
 };
 
 /**
+ * Field-level update check for PATCH handlers. Returns the error to answer with, or null if every field is allowed.
+ * An empty body is refused as well: with no fields to check, anyone (even signed out) would get the full document back.
+ */
+export const fieldUpdateError = (ability: AppAbility, resource: string, body: object): string | null => {
+    const fields = Object.keys(body);
+    if (fields.length === 0) return "Forbidden: No fields to update";
+
+    const denied = fields.find((field) => ability.cannot("update", resource, { field }));
+    return denied === undefined ? null : `Forbidden: Cannot update field ${denied}`;
+};
+
+/**
+ * Whether a permission list may be changed from `before` to `after`. Every rule added or removed must be over something
+ * the acting user fully manages; otherwise "can edit users" or "can edit templates" would be the same as being admin.
+ */
+export const canChangePermissions = (ability: AppAbility, before: SerializablePermission[], after: SerializablePermission[]): boolean => {
+    const key = (p: SerializablePermission) => JSON.stringify([p.resource, p.effect, [...p.actions].sort(), p.conditions ?? {}]);
+    const beforeKeys = new Set(before.map(key));
+    const afterKeys = new Set(after.map(key));
+    const changed = [...before.filter((p) => !afterKeys.has(key(p))), ...after.filter((p) => !beforeKeys.has(key(p)))];
+
+    // Each action on its own, so that being denied just one of them also counts
+    const actions = ["manage", "create", "read", "update", "delete"] as const;
+    return changed.every(({ resource }) => {
+        const subject = resource === "all" ? "*" : resource;
+        // Rules also cover everything below their resource, so that has to be allowed too
+        return [subject, `${subject}.*`].every((s) => actions.every((action) => ability.can(action, s)));
+    });
+};
+
+/**
  * Helper function to check permission and throw error if denied
  */
 export const checkPermission = (ability: AppAbility, action: Actions, subject: string, data?: Record<string, unknown>): void => {

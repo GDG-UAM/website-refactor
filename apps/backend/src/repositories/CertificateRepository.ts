@@ -1,5 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Certificate, CertificateType } from "./types";
+import { escapeRegex } from "../lib/utils";
 
 export type CertificateInput = {
     recipient: {
@@ -153,7 +154,7 @@ export class CertificateRepository {
         if (params.type && params.type !== "all") filter.type = params.type as CertificateType;
 
         if (search) {
-            filter.$or = [{ title: { $regex: search, $options: "i" } }, { "recipient.name": { $regex: search, $options: "i" } }];
+            filter.$or = [{ title: { $regex: escapeRegex(search), $options: "i" } }, { "recipient.name": { $regex: escapeRegex(search), $options: "i" } }];
         }
 
         const sortMap: Record<CertificateSortTypes, Sort> = {

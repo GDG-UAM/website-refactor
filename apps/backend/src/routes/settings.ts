@@ -110,18 +110,20 @@ const UserSettingsSchema = t.Object({
     })
 });
 
+// A web address or a plain username; no other schemes, since these end up as links on the public profile
+const ProfileLink = t.String({ pattern: '^(https?://[^\\s<>"]+|[^\\s<>":]*)$', maxLength: 300 });
+
 const UserSettingsFlatSchema = t.Object({
     timeFormat: t.Optional(t.Union([t.Literal("24h"), t.Literal("12h")])),
     firstDayOfWeek: t.Optional(t.Union([t.Literal("monday"), t.Literal("sunday")])),
 
-    displayName: t.Optional(t.String()),
-    shortBio: t.Optional(t.String()),
-    github: t.Optional(t.String()),
-    linkedin: t.Optional(t.String()),
-    x: t.Optional(t.String()),
-    instagram: t.Optional(t.String()),
-    website: t.Optional(t.String()),
-    customTags: t.Optional(t.Array(t.String())),
+    displayName: t.Optional(t.String({ maxLength: 80 })),
+    shortBio: t.Optional(t.String({ maxLength: 500 })),
+    github: t.Optional(ProfileLink),
+    linkedin: t.Optional(ProfileLink),
+    x: t.Optional(ProfileLink),
+    instagram: t.Optional(ProfileLink),
+    website: t.Optional(ProfileLink),
 
     showAttendance: t.Optional(t.Boolean()),
     showResults: t.Optional(t.Boolean()),
@@ -132,7 +134,7 @@ const UserSettingsFlatSchema = t.Object({
     photoConsent: t.Optional(t.Boolean()),
     allowAnonUsage: t.Optional(t.Boolean()),
 
-    dietary: t.Optional(t.String()),
+    dietary: t.Optional(t.String({ maxLength: 1000 })),
     tshirtSize: t.Optional(t.Union([t.Literal("XS"), t.Literal("S"), t.Literal("M"), t.Literal("L"), t.Literal("XL"), t.Literal("XXL")])),
 
     // scoreboardNickname: t.Optional(t.String()),
@@ -203,7 +205,6 @@ export const settingsRoutes = new Elysia({ prefix: "/settings" })
             if (body.x !== undefined) updateFields.x = body.x;
             if (body.instagram !== undefined) updateFields.instagram = body.instagram;
             if (body.website !== undefined) updateFields.website = body.website;
-            if (body.customTags !== undefined) updateFields.customTags = body.customTags;
 
             if (body.showAttendance !== undefined) updateFields.showAttendance = body.showAttendance;
             if (body.showResults !== undefined) updateFields.showResults = body.showResults;

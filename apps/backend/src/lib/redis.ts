@@ -17,7 +17,8 @@ redis.on("error", (err) => {
 });
 
 redis.on("connect", () => {
-    console.log(`[Redis] Connected to ${REDIS_URL}`);
+    // Not the URL: it carries the password
+    console.log(`[Redis] Connected to ${redis.options.host}:${redis.options.port}`);
 });
 
 /**

@@ -1,6 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Link } from "./types";
-import { toSlug } from "../lib/utils";
+import { escapeRegex, toSlug } from "../lib/utils";
 
 export type LinkInput = {
     slug: string;
@@ -99,8 +99,7 @@ export class LinkRepository {
         }
 
         if (search) {
-            const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const regex = new RegExp(escaped, "i");
+            const regex = new RegExp(escapeRegex(search), "i");
 
             filter.$or = [{ slug: regex }, { title: regex }, { description: regex }];
         }

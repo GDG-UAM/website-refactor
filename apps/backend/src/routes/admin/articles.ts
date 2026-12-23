@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { fieldUpdateError } from "../../lib/permissions";
 import type { ArticleType, ArticleStatus } from "../../repositories/types";
 import type { ArticleSortTypes } from "../../repositories/ArticleRepository";
 
@@ -170,13 +171,16 @@ export const adminArticlesRoutes = new Elysia({ prefix: "/articles" })
                 }
             }
 
-            // Granular permission check
-            const fields = Object.keys(body);
-            for (const field of fields) {
-                if (ability.cannot("update", `admin.articles.${article.type}.${id}`, { field })) {
-                    set.status = 403;
-                    return { error: `Forbidden: Cannot update field ${field}` };
-                }
+            const denied = fieldUpdateError(ability, `admin.articles.${article.type}.${id}`, body);
+            if (denied) {
+                set.status = 403;
+                return { error: denied };
+            }
+
+            // Moving an article to the other section needs permission there too
+            if (body.type && body.type !== article.type && ability.cannot("create", `admin.articles.${body.type}`)) {
+                set.status = 403;
+                return { error: `Forbidden: Cannot move to ${body.type}` };
             }
 
             const updated = await articleRepository.update(id, body);

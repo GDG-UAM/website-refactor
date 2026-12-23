@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import { EventItem } from "#/providers/EventsProvider";
 import { ShareButton } from "#/components/Buttons";

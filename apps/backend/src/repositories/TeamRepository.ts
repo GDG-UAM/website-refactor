@@ -1,6 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import { type Team, type TeamSchema } from "./types";
-import { generatePassword } from "../lib/utils";
+import { escapeRegex, generatePassword } from "../lib/utils";
 import type { CertificateTemplateRepository } from "./CertificateTemplateRepository";
 
 export type TeamInput = {
@@ -114,7 +114,7 @@ export class TeamRepository {
         if (trackId && ObjectId.isValid(trackId)) filter.trackId = new ObjectId(trackId);
 
         if (search) {
-            filter.name = { $regex: search, $options: "i" };
+            filter.name = { $regex: escapeRegex(search), $options: "i" };
         }
 
         const sortMap: Record<TeamSortTypes, Sort> = {

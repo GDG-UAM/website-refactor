@@ -1,5 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Hackathon } from "./types";
+import { escapeRegex } from "../lib/utils";
 import type { CertificateTemplateRepository } from "./CertificateTemplateRepository";
 
 export type HackathonInput = {
@@ -118,7 +119,7 @@ export class HackathonRepository {
         if (!includeInactive) filter.isActive = true;
 
         if (search) {
-            filter.title = { $regex: search, $options: "i" };
+            filter.title = { $regex: escapeRegex(search), $options: "i" };
         }
 
         const sortMap: Record<HackathonSortTypes, Sort> = {

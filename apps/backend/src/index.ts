@@ -42,10 +42,28 @@ const betterAuthView = (context: Context) => {
 };
 
 const app = new Elysia({ prefix: "/api" })
-    .onError(({ error, set }) => {
+    .headers({ "X-Content-Type-Options": "nosniff" })
+    .onError(({ error, code, set }) => {
+        // MongoDB: unique index (slugs, template names…)
+        if ((code as unknown) === 11000) {
+            set.status = 409;
+            return { error: "Something with that name or slug already exists" };
+        }
+
         if (![403, 404].includes(set.status as number)) {
             Sentry.captureException(error);
             console.error(error);
+        }
+
+        // Only errors about the request keep Elysia's answer. For a response that doesn't match its schema it contains the whole
+        // database record, and for unexpected errors the internal message.
+        const aboutRequest =
+            code === "VALIDATION"
+                ? error.type !== "response"
+                : ["NOT_FOUND", "PARSE", "INVALID_COOKIE_SIGNATURE", "INVALID_FILE_TYPE"].includes(code as string);
+        if (!aboutRequest) {
+            set.status = 500;
+            return { error: "Internal server error" };
         }
     })
     .use(

@@ -1,6 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Event, EventStatus } from "./types";
-import { toSlug } from "../lib/utils";
+import { escapeRegex, toSlug } from "../lib/utils";
 import { generateBlurHash } from "../lib/blurhash";
 import { processMarkdownSave } from "../lib/markdownImages";
 
@@ -147,7 +147,7 @@ export class EventRepository {
         if (status) filter.status = status;
 
         if (search) {
-            filter.$or = [{ title: { $regex: search, $options: "i" } }, { slug: { $regex: search, $options: "i" } }];
+            filter.$or = [{ title: { $regex: escapeRegex(search), $options: "i" } }, { slug: { $regex: escapeRegex(search), $options: "i" } }];
         }
 
         if (dateStatus) {

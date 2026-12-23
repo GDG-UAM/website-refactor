@@ -1,26 +1,25 @@
 import { Elysia, t } from "elysia";
+import { rateLimited } from "../lib/rateLimit";
+import { safeFetch } from "../lib/safeFetch";
 
 export const miscRoutes = new Elysia({ prefix: "/misc" }).get(
     "/pageTitle",
-    async ({ query: { url }, set }) => {
-        if (!url) {
-            set.status = 400;
-            return { error: "URL parameter is required" };
+    async ({ query: { url }, request, set }) => {
+        if (await rateLimited(request.headers, "pageTitle", 60, 60)) {
+            set.status = 429;
+            return { error: "Too many requests" };
         }
 
         try {
-            // Validate URL
-            new URL(url);
-
-            const response = await fetch(url, {
+            const response = await safeFetch(url, {
                 headers: {
-                    "User-Agent": "Mozilla/5.0 (compatible; GDG-UAM-Bot/1.0; +https://gdguam.com)"
+                    "User-Agent": "Mozilla/5.0 (compatible; GDG-UAM-Bot/1.0; +https://gdguam.es)"
                 },
                 signal: AbortSignal.timeout(5000)
             });
 
             if (!response.ok) {
-                set.status = response.status as 400 | 404 | 500;
+                set.status = 404;
                 return { error: "Failed to fetch page" };
             }
 
@@ -87,12 +86,12 @@ export const miscRoutes = new Elysia({ prefix: "/misc" }).get(
     },
     {
         query: t.Object({
-            url: t.String()
+            url: t.String({ minLength: 1, maxLength: 2000 })
         }),
         response: {
             200: t.Object({ title: t.String() }),
-            400: t.Object({ error: t.String() }),
             404: t.Object({ error: t.String() }),
+            429: t.Object({ error: t.String() }),
             500: t.Object({ error: t.String() })
         },
         detail: {

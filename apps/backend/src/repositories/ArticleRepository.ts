@@ -1,6 +1,6 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Article, ArticleType, ArticleStatus } from "./types";
-import { toSlug } from "../lib/utils";
+import { escapeRegex, toSlug } from "../lib/utils";
 import { generateBlurHash } from "../lib/blurhash";
 import { processMarkdownSave } from "../lib/markdownImages";
 
@@ -184,8 +184,7 @@ export class ArticleRepository {
         if (search) {
             // Text search across title, excerpt, content locales
             // Note: MongoDB Atlas Search would be better, but for pure MongoDB we use regex on values
-            const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const regex = new RegExp(escaped, "i");
+            const regex = new RegExp(escapeRegex(search), "i");
 
             filter.$or = [
                 { "title.es": regex },

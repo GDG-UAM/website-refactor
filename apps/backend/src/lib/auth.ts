@@ -355,8 +355,9 @@ export const auth = betterAuth({
                     authorize: () => ({ success: false, error: "Not authorized" }),
                     statements: {}
                 },
+                // Organizers edit users through /api/admin/users, which doesn't let them go beyond their own permissions
                 organizer: {
-                    authorize: () => ({ success: true }),
+                    authorize: () => ({ success: false, error: "Not authorized" }),
                     statements: {}
                 },
                 admin: {

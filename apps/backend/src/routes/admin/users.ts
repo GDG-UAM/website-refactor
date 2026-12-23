@@ -1,6 +1,8 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { canChangePermissions, fieldUpdateError } from "../../lib/permissions";
+import { PermissionTemplateSchema } from "../../repositories/types";
 
 const AdminUserSchema = t.Object({
     _id: t.String(),
@@ -23,6 +25,15 @@ const AdminUserSchema = t.Object({
     createdAt: t.Optional(t.Union([t.Date(), t.String()])),
     updatedAt: t.Optional(t.Union([t.Date(), t.String()]))
 });
+
+// Only access can be edited here: a different email would let someone else sign in as that user
+const UserAccessSchema = t.Partial(
+    t.Object({
+        role: t.Union([t.Literal("user"), t.Literal("team"), t.Literal("organizer"), t.Literal("admin")]),
+        templatesUsed: t.Array(t.String()),
+        individualPermissions: PermissionTemplateSchema.properties.permissions
+    })
+);
 
 export const adminUsersRoutes = new Elysia({ prefix: "/users" })
     .use(permissionsPlugin)
@@ -115,14 +126,43 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
     )
     .patch(
         "/:id",
-        async ({ params: { id }, body, ability, set }) => {
-            if (ability.cannot("update", `admin.users.${id}`)) {
+        async ({ params: { id }, body, ability, user, set }) => {
+            const denied = fieldUpdateError(ability, `admin.users.${id}`, body);
+            if (denied) {
                 set.status = 403;
-                return { error: "Forbidden" };
+                return { error: denied };
             }
 
-            const { userRepository } = db.getRepositories();
-            const updated = await userRepository.update(id, body as any);
+            const { userRepository, permissionRepository } = db.getRepositories();
+            const target = await userRepository.findById(id);
+            if (!target) {
+                set.status = 404;
+                return { error: "Not found" };
+            }
+
+            // Nobody can hand out (or take away) more than they have themselves
+            const oldTemplates = target.templatesUsed ?? [];
+            const newTemplates = body.templatesUsed ?? oldTemplates;
+            const changedRoles = body.role && body.role !== target.role ? [body.role, target.role] : [];
+            const changedTemplates = (await permissionRepository.findTemplates({ includeInactive: true })).filter(
+                ({ _id, name }) =>
+                    oldTemplates.includes(_id!.toString()) !== newTemplates.includes(_id!.toString()) || changedRoles.some((role) => name === `role:${role}`)
+            );
+            const oldPermissions = target.individualPermissions ?? [];
+            if (
+                (user?.role !== "admin" && (target.role === "admin" || body.role === "admin")) ||
+                !canChangePermissions(ability, oldPermissions, body.individualPermissions ?? oldPermissions) ||
+                !canChangePermissions(
+                    ability,
+                    [],
+                    changedTemplates.flatMap((template) => template.permissions)
+                )
+            ) {
+                set.status = 403;
+                return { error: "Forbidden: You can't give or remove permissions you don't have" };
+            }
+
+            const updated = await userRepository.update(id, body);
 
             if (!updated) {
                 set.status = 404;
@@ -141,7 +181,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
         },
         {
             params: t.Object({ id: t.String() }),
-            body: t.Partial(t.Omit(AdminUserSchema, ["_id"])),
+            body: UserAccessSchema,
             response: {
                 200: AdminUserSchema,
                 403: t.Object({ error: t.String() }),

@@ -1,14 +1,14 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
-import { TeamSchema } from "../../repositories/types";
+import { fieldUpdateError } from "../../lib/permissions";
+import { TeamSchema, type Team } from "../../repositories/types";
 
 const AdminTeamSchema = t.Object({
     _id: t.String(),
     name: t.String(),
     hackathonId: t.String(),
     trackId: t.Optional(t.Nullable(t.String())),
-    password: t.String(),
     projectDescription: t.Optional(t.Nullable(t.String())),
     users: t.Array(t.String()),
     isActive: t.Boolean(),
@@ -28,45 +28,48 @@ const PaginatedTeamSchema = t.Object({
     pageSize: t.Number()
 });
 
+// The password is only served by /:id/password
+const toResponse = ({ password: _password, ...team }: Team) => ({
+    ...team,
+    _id: team._id.toString(),
+    hackathonId: team.hackathonId.toString(),
+    trackId: team.trackId?.toString() || null
+});
+
 export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
     .use(permissionsPlugin)
     .get(
         "/",
         async ({ query, ability, set }) => {
             const { hackathonId } = query;
-            if (hackathonId && ability.cannot("read", `admin.hackathons.${hackathonId}.teams`)) {
+            if (ability.cannot("read", `admin.hackathons.${hackathonId}.teams`)) {
                 set.status = 403;
                 return { error: "Forbidden" };
             }
 
             const { teamRepository } = db.getRepositories();
             const data = await teamRepository.list({
-                hackathonId: query.hackathonId,
+                hackathonId,
                 trackId: query.trackId,
                 search: query.search,
                 page: query.page,
                 pageSize: query.pageSize,
                 sort: query.sort as any,
-                includeInactive: query.includeInactive
+                includeInactive: query.includeInactive && ability.can("manage", `admin.hackathons.${hackathonId}.teams`)
             });
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
-                    ...item,
-                    _id: item._id.toString(),
-                    hackathonId: item.hackathonId.toString(),
-                    trackId: item.trackId?.toString() || null
-                }))
+                items: data.items.map(toResponse)
             };
         },
         {
             query: t.Object({
-                hackathonId: t.Optional(t.String()),
+                hackathonId: t.String({ pattern: "^[a-f0-9]{24}$" }),
                 trackId: t.Optional(t.String()),
                 search: t.Optional(t.String()),
                 page: t.Optional(t.Number({ default: 1, minimum: 1 })),
-                pageSize: t.Optional(t.Number({ default: 50, minimum: 1 })),
+                pageSize: t.Optional(t.Number({ default: 50, minimum: 1, maximum: 100 })),
                 sort: t.Optional(t.Union([t.Literal("newest"), t.Literal("oldest"), t.Literal("name_asc"), t.Literal("name_desc")], { default: "newest" })),
                 includeInactive: t.Optional(t.Boolean({ default: false }))
             }),
@@ -94,12 +97,7 @@ export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
                 return { error: "Forbidden" };
             }
 
-            return {
-                ...team,
-                _id: team._id.toString(),
-                hackathonId: team.hackathonId.toString(),
-                trackId: team.trackId?.toString() || null
-            };
+            return toResponse(team);
         },
         {
             params: t.Object({
@@ -125,12 +123,7 @@ export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
 
             const { teamRepository } = db.getRepositories();
             const team = await teamRepository.create(body as any, user!.id);
-            return {
-                ...team,
-                _id: team._id.toString(),
-                hackathonId: team.hackathonId.toString(),
-                trackId: team.trackId?.toString() || null
-            };
+            return toResponse(team);
         },
         {
             body: t.Omit(TeamSchema, ["_id", "password", "createdBy", "createdAt", "updatedAt"]),
@@ -154,12 +147,20 @@ export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
             }
 
             const resource = `admin.hackathons.${team.hackathonId.toString()}.teams.${team._id.toString()}`;
-            const fields = Object.keys(body as object);
-            for (const field of fields) {
-                if (ability.cannot("update", resource, { field })) {
-                    set.status = 403;
-                    return { error: `Forbidden: Cannot update field ${field}` };
-                }
+            const denied = fieldUpdateError(ability, resource, body);
+            if (denied) {
+                set.status = 403;
+                return { error: denied };
+            }
+
+            // Moving a team to another hackathon needs permission there too
+            if (
+                body.hackathonId &&
+                body.hackathonId !== team.hackathonId.toString() &&
+                ability.cannot("create", `admin.hackathons.${body.hackathonId}.teams`)
+            ) {
+                set.status = 403;
+                return { error: "Forbidden: Cannot move to that hackathon" };
             }
 
             const updated = await teamRepository.update(params.id, body as any);
@@ -168,12 +169,7 @@ export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
                 return { error: "Team not found" };
             }
 
-            return {
-                ...updated,
-                _id: updated._id.toString(),
-                hackathonId: updated.hackathonId.toString(),
-                trackId: updated.trackId?.toString() || null
-            };
+            return toResponse(updated);
         },
         {
             params: t.Object({

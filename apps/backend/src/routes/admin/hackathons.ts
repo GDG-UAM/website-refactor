@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { fieldUpdateError } from "../../lib/permissions";
 import { HackathonSchema } from "../../repositories/types";
 import type { HackathonSortTypes, HackathonInput } from "../../repositories/HackathonRepository";
 import { websocketsPlugin } from "../../plugins/websockets";
@@ -136,27 +137,21 @@ export const adminHackathonsRoutes = new Elysia({ prefix: "/hackathons" })
     .patch(
         "/:id",
         async ({ params: { id }, body, ability, set, publish }) => {
-            // Granular permission check
-            const fields = Object.keys(body);
-            for (const field of fields) {
-                if (field === "intermission" || field === "certificateDefaults") {
-                    // Special granularity for intermission and certificateDefaults sub-fields
-                    const subFields = body[field as "intermission" | "certificateDefaults"];
-                    if (subFields && typeof subFields === "object") {
-                        for (const subField of Object.keys(subFields as object)) {
-                            if (ability.cannot("update", `admin.hackathons.${id}.${field}`, { field: subField })) {
-                                set.status = 403;
-                                return { error: `Forbidden: Cannot update ${field} field ${subField}` };
-                            }
-                        }
-                    }
-                } else {
-                    // Check general field permission
-                    if (ability.cannot("update", `admin.hackathons.${id}`, { field })) {
-                        set.status = 403;
-                        return { error: `Forbidden: Cannot update field ${field}` };
-                    }
+            const { intermission, certificateDefaults, ...general } = body;
+            const sections = Object.entries({ intermission, certificateDefaults }).filter(([, value]) => value !== undefined);
+            let denied = sections.length > 0 && Object.keys(general).length === 0 ? null : fieldUpdateError(ability, `admin.hackathons.${id}`, general);
+            for (const [section, value] of sections) {
+                const resource = `admin.hackathons.${id}.${section}`;
+                if (value && Object.keys(value).length > 0) {
+                    denied ??= fieldUpdateError(ability, resource, value);
+                } else if (ability.cannot("update", resource)) {
+                    // Clearing a whole section touches every field in it
+                    denied ??= `Forbidden: Cannot clear ${section}`;
                 }
+            }
+            if (denied) {
+                set.status = 403;
+                return { error: denied };
             }
 
             const { hackathonRepository } = db.getRepositories();

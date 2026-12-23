@@ -2,26 +2,30 @@ import type { NextConfig } from "next";
 import path from "path";
 import { paraglide } from "@inlang/paraglide-next/plugin";
 import { withSentryConfig } from "@sentry/nextjs";
+import { IMAGE_HOSTS } from "./src/lib/imageHosts";
 
 const nextConfig: NextConfig = {
     output: "standalone",
+    poweredByHeader: false,
     compiler: {
         styledComponents: true
     },
     images: {
-        // Allow images from any remote source
-        // Security is handled by sanitizing markdown content
-        remotePatterns: [
-            {
-                protocol: "https",
-                hostname: "**"
-            },
-            {
-                protocol: "http",
-                hostname: "**"
-            }
-        ]
+        // Our server downloads and decodes these, so only hosts we use (see RemoteImage for the rest)
+        remotePatterns: IMAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname }))
     },
+    headers: async () => [
+        {
+            source: "/:path*",
+            headers: [
+                { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+                { key: "X-Frame-Options", value: "SAMEORIGIN" },
+                { key: "X-Content-Type-Options", value: "nosniff" },
+                { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+                { key: "Strict-Transport-Security", value: "max-age=31536000" }
+            ]
+        }
+    ],
     outputFileTracingRoot: path.join(__dirname, "../../")
 };
 

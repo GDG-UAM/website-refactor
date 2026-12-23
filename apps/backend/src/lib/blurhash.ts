@@ -1,5 +1,6 @@
 import { encode } from "blurhash";
 import type sharp from "sharp";
+import { safeFetch } from "./safeFetch";
 
 // Dynamic import for sharp to avoid loading issues during module initialization
 type SharpFn = typeof sharp;
@@ -36,7 +37,7 @@ export interface BlurHashResult {
  */
 export async function generateBlurHash(imageUrl: string, signal?: AbortSignal): Promise<BlurHashResult | null> {
     try {
-        const response = await fetch(imageUrl, { signal });
+        const response = await safeFetch(imageUrl, { signal: signal ?? AbortSignal.timeout(15000) });
         if (!response.ok) {
             console.error(`Failed to fetch image: ${response.status} ${response.statusText}`);
             return null;

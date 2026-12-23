@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import * as m from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
 import { ShareButton, SocialMedia } from "#/components/Buttons";

@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { canChangePermissions } from "../../lib/permissions";
 import { PermissionTemplateSchema } from "../../repositories/types";
 
 const AdminPermissionTemplateResponseSchema = t.Object({
@@ -19,6 +20,8 @@ const AdminPermissionTemplateResponseSchema = t.Object({
     createdAt: t.Union([t.Date(), t.String()]),
     updatedAt: t.Union([t.Date(), t.String()])
 });
+
+const BEYOND_OWN = { error: "Forbidden: You can't give or remove permissions you don't have" };
 
 export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
     .use(permissionsPlugin)
@@ -92,6 +95,10 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
                 set.status = 403;
                 return { error: "Forbidden" };
             }
+            if (!canChangePermissions(ability, [], body.permissions)) {
+                set.status = 403;
+                return BEYOND_OWN;
+            }
 
             const { permissionRepository } = db.getRepositories();
             const template = await permissionRepository.createTemplate(body);
@@ -123,6 +130,23 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
             }
 
             const { permissionRepository, userRepository } = db.getRepositories();
+            const current = await permissionRepository.findTemplateById(id);
+            if (!current) {
+                set.status = 404;
+                return { error: "Not found" };
+            }
+
+            // Renaming or (de)activating affects the whole template: role templates are found by name
+            const wholeTemplate =
+                (body.name !== undefined && body.name !== current.name) || (body.isActive !== undefined && body.isActive !== current.isActive);
+            if (
+                !canChangePermissions(ability, current.permissions, body.permissions ?? current.permissions) ||
+                (wholeTemplate && !canChangePermissions(ability, [], current.permissions))
+            ) {
+                set.status = 403;
+                return BEYOND_OWN;
+            }
+
             // We pass the user collection to automatically update users who have this template
             const template = await permissionRepository.updateTemplateById(id, body, userRepository["collection"] as any);
 
@@ -160,6 +184,20 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
             }
 
             const { permissionRepository, userRepository } = db.getRepositories();
+            const current = await permissionRepository.findTemplateById(id);
+            if (!current) {
+                set.status = 404;
+                return { error: "Not found" };
+            }
+            if (["role:team", "role:organizer"].includes(current.name)) {
+                set.status = 403;
+                return { error: "Forbidden: Role templates can't be deleted" };
+            }
+            if (!canChangePermissions(ability, current.permissions, [])) {
+                set.status = 403;
+                return BEYOND_OWN;
+            }
+
             const success = await permissionRepository.deleteTemplateById(id, userRepository["collection"] as any);
 
             if (!success) {

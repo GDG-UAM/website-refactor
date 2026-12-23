@@ -342,12 +342,24 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
     .patch(
         "/templates/:id",
         async ({ params: { id }, body, ability, user, set }) => {
-            if (ability.cannot("update", `admin.hackathons.${body.hackathonId}.teams.${body.teamId}.certificates.${id}`)) {
+            const { certificateTemplateRepository } = db.getRepositories();
+            const template = await certificateTemplateRepository.findById(id);
+            if (!template) {
+                set.status = 404;
+                return { error: "Not found" };
+            }
+
+            // Authorise against the stored template, and against the destination when it is being moved
+            const hackathonId = body.hackathonId ?? template.hackathonId;
+            const teamId = body.teamId ?? template.teamId;
+            if (
+                ability.cannot("update", `admin.hackathons.${template.hackathonId}.teams.${template.teamId}.certificates.${id}`) ||
+                ability.cannot("update", `admin.hackathons.${hackathonId}.teams.${teamId}.certificates.${id}`)
+            ) {
                 set.status = 403;
                 return { error: "Forbidden" };
             }
 
-            const { certificateTemplateRepository } = db.getRepositories();
             const updated = await certificateTemplateRepository.update(id, body as any, user!.id);
 
             if (!updated) {

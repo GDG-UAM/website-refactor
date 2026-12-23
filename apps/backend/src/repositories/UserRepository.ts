@@ -1,6 +1,7 @@
 import { Collection, ObjectId, Document } from "mongodb";
 import type { User, SerializablePermission } from "./types";
 import { updateUserSessions } from "../lib/auth";
+import { escapeRegex } from "../lib/utils";
 
 // Role template name constants
 const ROLE_TEMPLATE_PREFIX = "role:";
@@ -60,9 +61,9 @@ export class UserRepository {
 
         if (search) {
             query.$or = [
-                { name: { $regex: search, $options: "i" } },
-                { email: { $regex: search, $options: "i" } },
-                { displayName: { $regex: search, $options: "i" } }
+                { name: { $regex: escapeRegex(search), $options: "i" } },
+                { email: { $regex: escapeRegex(search), $options: "i" } },
+                { displayName: { $regex: escapeRegex(search), $options: "i" } }
             ];
         }
 
@@ -107,11 +108,7 @@ export class UserRepository {
 
         // Update the role
         const query: any = ObjectId.isValid(userId) ? { _id: new ObjectId(userId) } : { _id: userId };
-        const result = await this.collection.findOneAndUpdate(
-            query,
-            { $set: { role, updatedAt: new Date() } },
-            { returnDocument: "after" }
-        );
+        const result = await this.collection.findOneAndUpdate(query, { $set: { role, updatedAt: new Date() } }, { returnDocument: "after" });
 
         if (!result) {
             return null;
@@ -212,11 +209,7 @@ export class UserRepository {
      */
     async updateSettings(userId: string, updates: Record<string, unknown>): Promise<User | null> {
         const query: any = ObjectId.isValid(userId) ? { _id: new ObjectId(userId) } : { _id: userId };
-        const result = await this.collection.findOneAndUpdate(
-            query,
-            { $set: { ...updates, updatedAt: new Date() } },
-            { returnDocument: "after" }
-        );
+        const result = await this.collection.findOneAndUpdate(query, { $set: { ...updates, updatedAt: new Date() } }, { returnDocument: "after" });
 
         if (result) {
             await updateUserSessions(userId, result);
@@ -282,6 +275,7 @@ export class UserRepository {
             }
         }
 
-        return result;
+        // Read again: the steps above change templatesUsed and templatePermissions
+        return await this.findById(userId);
     }
 }

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import styled, { keyframes, css } from "styled-components";
-import Image from "next/image";
+import Image from "#/components/RemoteImage";
 import Link from "next/link";
 import { usePermissions } from "#/providers/PermissionsProvider";
 

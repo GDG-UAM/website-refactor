@@ -5,6 +5,7 @@ import { HackathonRepository } from "./HackathonRepository";
 import { TeamRepository } from "./TeamRepository";
 
 import { UserRepository } from "./UserRepository";
+import { escapeRegex } from "../lib/utils";
 
 export type CertificateTemplateInput = {
     recipients?: { name: string; userId?: string }[];
@@ -224,7 +225,7 @@ export class CertificateTemplateRepository {
         const filter: Filter<CertificateTemplate> = {};
         if (!includeInactive) filter.isActive = true;
         if (search) {
-            filter.title = { $regex: search, $options: "i" };
+            filter.title = { $regex: escapeRegex(search), $options: "i" };
         }
         if (teamId && ObjectId.isValid(teamId)) {
             filter.teamId = new ObjectId(teamId);

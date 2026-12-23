@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../../lib/db";
 import { permissionsPlugin } from "../../../plugins/permissions";
+import { fieldUpdateError } from "../../../lib/permissions";
 import { TrackSchema } from "../../../repositories/types";
 
 const AdminTrackResponseSchema = t.Object({
@@ -137,21 +138,16 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
     .patch(
         "/:trackId",
         async ({ params: { id, trackId }, body, ability, set }) => {
-            if (ability.cannot("update", `admin.hackathons.${id}.tracks.${trackId}`)) {
+            const denied = fieldUpdateError(ability, `admin.hackathons.${id}.tracks.${trackId}`, body);
+            if (denied) {
                 set.status = 403;
-                return { error: "Forbidden" };
-            }
-
-            // Granular check for fields
-            for (const field of Object.keys(body)) {
-                if (ability.cannot("update", `admin.hackathons.${id}.tracks.${trackId}`, { field })) {
-                    set.status = 403;
-                    return { error: `Forbidden: Cannot update field ${field}` };
-                }
+                return { error: denied };
             }
 
             const { trackRepository } = db.getRepositories();
-            const updated = await trackRepository.update(trackId, body);
+            // The permission above is for hackathon :id, so the track must really be in it
+            const track = await trackRepository.findById(trackId, { includeInactive: true });
+            const updated = track?.hackathonId.toString() === id ? await trackRepository.update(trackId, body) : null;
 
             if (!updated) {
                 set.status = 404;
@@ -186,7 +182,8 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
             }
 
             const { trackRepository } = db.getRepositories();
-            const success = await trackRepository.delete(trackId);
+            const track = await trackRepository.findById(trackId, { includeInactive: true });
+            const success = track?.hackathonId.toString() === id && (await trackRepository.delete(trackId));
 
             if (!success) {
                 set.status = 404;
@@ -271,7 +268,7 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
             const { teamRepository, evaluationRepository, userRepository } = db.getRepositories();
             const team = await teamRepository.findById(teamId);
 
-            if (!team || team.trackId?.toString() !== trackId) {
+            if (!team || team.trackId?.toString() !== trackId || team.hackathonId.toString() !== id) {
                 set.status = 404;
                 return { error: "Team not found" };
             }

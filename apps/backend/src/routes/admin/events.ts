@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { fieldUpdateError } from "../../lib/permissions";
 import type { EventStatus } from "../../repositories/types";
 
 const CreateEventSchema = t.Object({
@@ -155,13 +156,10 @@ export const adminEventsRoutes = new Elysia({ prefix: "/events" })
     .patch(
         "/:id",
         async ({ params: { id }, body, ability, set }) => {
-            // Granular permission check
-            const fields = Object.keys(body);
-            for (const field of fields) {
-                if (ability.cannot("update", `admin.events.${id}`, { field })) {
-                    set.status = 403;
-                    return { error: `Forbidden: Cannot update field ${field}` };
-                }
+            const denied = fieldUpdateError(ability, `admin.events.${id}`, body);
+            if (denied) {
+                set.status = 403;
+                return { error: denied };
             }
 
             const { eventRepository } = db.getRepositories();

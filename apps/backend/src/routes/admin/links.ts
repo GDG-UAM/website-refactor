@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
 import { permissionsPlugin } from "../../plugins/permissions";
+import { fieldUpdateError } from "../../lib/permissions";
 import { LinkSchema, LinkInputSchema, LinksListResponseSchema } from "../../repositories/types";
 
 // Using types from repositories to avoid duplication
@@ -122,13 +123,10 @@ export const adminLinksRoutes = new Elysia({ prefix: "/links" })
     .patch(
         "/:id",
         async ({ params: { id }, body, ability, set }) => {
-            // Granular permission check for updates
-            const fields = Object.keys(body);
-            for (const field of fields) {
-                if (ability.cannot("update", `admin.links.${id}`, { field })) {
-                    set.status = 403;
-                    return { error: `Forbidden: Cannot update field ${field}` };
-                }
+            const denied = fieldUpdateError(ability, `admin.links.${id}`, body);
+            if (denied) {
+                set.status = 403;
+                return { error: denied };
             }
 
             const { linkRepository } = db.getRepositories();

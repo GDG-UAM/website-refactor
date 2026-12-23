@@ -1,5 +1,6 @@
 import { Collection, ObjectId, type Filter } from "mongodb";
 import type { Track } from "./types";
+import { escapeRegex } from "../lib/utils";
 
 export type TrackInput = {
     hackathonId: string;
@@ -79,7 +80,7 @@ export class TrackRepository {
         if (!includeInactive) filter.isActive = true;
 
         if (search) {
-            filter.name = { $regex: search, $options: "i" };
+            filter.name = { $regex: escapeRegex(search), $options: "i" };
         }
 
         const total = await this.collection.countDocuments(filter);
