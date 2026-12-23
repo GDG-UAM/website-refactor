@@ -4,7 +4,7 @@ export const Outer = styled.div`
     padding: 40px 32px 80px;
     max-width: 1280px;
     margin: 0 auto;
-    @media (max-width: 1000px) {
+    @media (width < 900px) {
         padding: 16px 16px 64px;
     }
 `;
@@ -13,7 +13,7 @@ export const LayoutShell = styled.div`
     align-items: flex-start;
     gap: 32px;
     width: 100%;
-    @media (max-width: 1000px) {
+    @media (width < 900px) {
         max-width: 600px;
         flex-direction: column;
         gap: 20px;
@@ -42,7 +42,7 @@ export const Chip = styled.span`
     display: inline-block;
     font-size: 12px;
     padding: 2px 8px 3px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--settings-chip-bg);
     color: var(--settings-chip-text);
     font-weight: 500;

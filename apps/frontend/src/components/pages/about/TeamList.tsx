@@ -9,7 +9,7 @@ const TeamGrid = styled(motion.div)`
     flex-wrap: wrap;
     gap: 24px;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         justify-content: center;
     }
 `;

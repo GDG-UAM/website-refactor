@@ -12,7 +12,7 @@ export const CarouselPreview = styled.div`
     gap: 16px;
     padding: 12px 16px;
     background: #fff;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid #e9ecef;
     transition: all 0.2s;
 
@@ -46,7 +46,7 @@ export const DurationBadge = styled.div`
     background: #e7f5ff;
     color: #1971c2;
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.75rem;
     font-weight: 700;
     transition: all 0.2s;
@@ -67,7 +67,7 @@ export const ActionRow = styled.div`
     display: flex;
     gap: 8px;
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         display: none;
     }
 `;
@@ -75,7 +75,7 @@ export const ActionRow = styled.div`
 export const MobileActionTrigger = styled.div`
     display: none;
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         display: block;
     }
 `;
@@ -93,5 +93,5 @@ export const EmptyState = styled.div`
     color: #666;
     font-size: 0.875rem;
     border: 1px dashed #e0e0e0;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
 `;

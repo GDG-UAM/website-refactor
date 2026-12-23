@@ -23,7 +23,7 @@ export const ToastContainer = styled.div<{ type: ToastType; $isClosing?: boolean
     align-items: center;
     padding: 10px;
     margin-bottom: 10px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: white;
     background-color: color-mix(in srgb, ${({ type }) => toastColors[type]}, transparent 25%);
     border: 3px solid ${({ type }) => toastColors[type]};

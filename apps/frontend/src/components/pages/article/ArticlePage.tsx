@@ -58,7 +58,7 @@ export default async function ArticlePage({ type, article }: { type: ArticleType
                                 objectFit: "cover",
                                 width: "100%",
                                 height: "100%",
-                                borderRadius: 12
+                                borderRadius: "var(--radius-lg)"
                             }}
                         />
                     </ImageWrap>

@@ -112,7 +112,7 @@ const cardBase = css<{ $accent: string }>`
     width: 100%;
     box-sizing: border-box;
     padding: 12px 16px 12px 12px;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     background: var(--links-card-bg);
     border: 2px solid var(--links-card-border);
     box-shadow: var(--links-card-shadow);
@@ -147,7 +147,7 @@ export const IconBubble = styled.span`
     flex-shrink: 0;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -206,7 +206,7 @@ export const FeaturedImage = styled.span`
     flex-shrink: 0;
     width: 72px;
     height: 72px;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--links-avatar-bg);
 
@@ -219,7 +219,7 @@ export const FeaturedBadge = styled.span`
     align-self: flex-start;
     padding: 2px 8px;
     margin-bottom: 2px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.04em;

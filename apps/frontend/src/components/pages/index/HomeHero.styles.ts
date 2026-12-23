@@ -179,7 +179,7 @@ export const AfterTitle = styled.div`
 export const ColorUnderline = styled.span`
     display: block;
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     margin: 16px auto 0;
     width: 0%;
     background: linear-gradient(
@@ -219,7 +219,7 @@ export const ColorUnderline = styled.span`
         }
     }
 
-    @media (max-width: 480px) {
+    @media (width < 480px) {
         @keyframes grow {
             to {
                 width: 220px;
@@ -297,7 +297,7 @@ export const Subtitle = styled.h2`
     color: var(--color-gray-500);
     font-size: 18px;
 
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         font-size: 24px;
     }
 `;
@@ -310,7 +310,7 @@ export const Description = styled.p`
     font-size: 16px;
     line-height: 1.65;
 
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         font-size: 18px;
     }
 `;
@@ -322,7 +322,7 @@ export const ButtonStack = styled.div`
     justify-content: center;
     margin-top: 28px;
 
-    @media (min-width: 600px) {
+    @media (width >= 640px) {
         flex-direction: row;
     }
 `;

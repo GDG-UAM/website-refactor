@@ -12,7 +12,7 @@ export const SlideConfigRow = styled.div`
     gap: 16px;
     align-items: center;
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         flex-direction: column;
         align-items: stretch;
     }
@@ -23,7 +23,7 @@ export const MainGrid = styled.div`
     grid-template-columns: 1fr 1fr;
     gap: 24px;
 
-    @media (max-width: 900px) {
+    @media (width < 900px) {
         grid-template-columns: 1fr;
     }
 `;
@@ -34,7 +34,7 @@ export const LayoutTreePanel = styled.div`
     overflow-y: auto;
     overflow-x: auto;
     border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: #fff;
 `;
 
@@ -44,7 +44,7 @@ export const PropertyPanel = styled.div`
     flex-direction: column;
     gap: 20px;
     border: 1px solid #e0e0e0;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: #fff;
     position: sticky;
     top: 0;
@@ -70,7 +70,7 @@ export const TreeItem = styled.div<{ $selected?: boolean; $depth: number }>`
     padding: 10px 14px;
     margin-left: ${(props) => props.$depth * 28}px;
     background: ${(props) => (props.$selected ? "rgba(25, 118, 210, 0.08)" : "transparent")};
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all 0.2s;
     border: 1px solid ${(props) => (props.$selected ? "rgba(25, 118, 210, 0.3)" : "transparent")};
@@ -86,7 +86,7 @@ export const TreeItem = styled.div<{ $selected?: boolean; $depth: number }>`
 export const ElementTypeIcon = styled.div<{ $type: CarouselElementType }>`
     width: 32px;
     height: 32px;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;

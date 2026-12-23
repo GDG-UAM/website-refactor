@@ -38,7 +38,7 @@ export const Label = styled.label<{ $shrink: boolean; $disabled?: boolean; $erro
    the highlight layer have identical boxes and nothing moves when the focus ring appears. */
 export const Surface = styled.div<{ $disabled?: boolean; $error?: boolean }>`
     position: relative;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     border: 1px solid ${({ $error, $disabled }) => ($error ? "var(--google-red)" : $disabled ? "rgba(0, 0, 0, 0.26)" : "var(--google-extra-light-gray)")};
     transition:
         border-color 150ms,
@@ -126,7 +126,7 @@ export const HighlightLayer = styled.div<{ $disabled?: boolean }>`
     }
     .code {
         background: color-mix(in srgb, var(--foreground) 8%, transparent);
-        border-radius: 3px;
+        border-radius: var(--radius-sm);
     }
     .mark {
         background: color-mix(in srgb, var(--google-yellow) 40%, transparent);
@@ -152,7 +152,7 @@ export const HighlightLayer = styled.div<{ $disabled?: boolean }>`
     }
     .embed {
         color: transparent;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
     }
@@ -204,7 +204,7 @@ export const EmbedCover = styled.span<{ $clickable?: boolean }>`
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     pointer-events: ${({ $clickable }) => ($clickable ? "auto" : "none")};
     cursor: ${({ $clickable }) => ($clickable ? "pointer" : "default")};
 
@@ -230,7 +230,7 @@ export const Dropdown = styled.div`
     max-width: min(400px, 100%);
     background: var(--background);
     border: 1px solid var(--google-extra-light-gray);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
     padding: 8px;
     box-sizing: border-box;
@@ -240,7 +240,7 @@ export const Search = styled.input`
     width: 100%;
     padding: 8px 10px;
     border: 1px solid var(--google-extra-light-gray);
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     margin-bottom: 8px;
     box-sizing: border-box;
     background: transparent;
@@ -257,14 +257,14 @@ export const Item = styled.div<{ $active?: boolean }>`
     text-align: left;
     background: ${({ $active }) => ($active ? "var(--color-gray-100)" : "transparent")};
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     color: var(--foreground);
 `;
 
 export const Avatar = styled.img`
     width: 20px;
     height: 20px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     object-fit: cover;
 `;
 
@@ -278,7 +278,7 @@ export const PropInput = styled.input`
     width: 100%;
     padding: 8px 10px;
     border: 1px solid var(--google-extra-light-gray);
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     margin-bottom: 8px;
     font-size: 14px;
     box-sizing: border-box;

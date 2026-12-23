@@ -11,7 +11,7 @@ import { useRegisterBreadcrumbs } from "#/providers/BreadcrumbsProvider";
 const TeamInfo = styled.div`
     background: var(--card-bg);
     padding: 32px;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     margin-bottom: 40px;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
@@ -34,7 +34,7 @@ const TeamInfo = styled.div`
 const EvaluationCard = styled.div`
     background: var(--card-bg);
     padding: 28px;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     margin-bottom: 28px;
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
@@ -81,7 +81,7 @@ const EvaluationCard = styled.div`
             color: var(--primary-color);
             background: rgba(var(--primary-rgb), 0.08);
             padding: 6px 16px;
-            border-radius: 10px;
+            border-radius: var(--radius-md);
             font-variant-numeric: tabular-nums;
         }
     }
@@ -96,7 +96,7 @@ const EvaluationCard = styled.div`
     .score-item {
         background: rgba(0, 0, 0, 0.015);
         padding: 12px 16px;
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         border: 1px solid transparent;
         transition: border-color 0.2s ease;
 
@@ -122,7 +122,7 @@ const EvaluationCard = styled.div`
     .notes {
         background: rgba(var(--primary-rgb), 0.03);
         padding: 20px;
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
         font-style: italic;
         color: var(--text-secondary);
         font-size: 1rem;

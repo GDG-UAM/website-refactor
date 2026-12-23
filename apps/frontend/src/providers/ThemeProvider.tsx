@@ -26,6 +26,7 @@ const resolveColor = (color: keyof typeof COLOR_MAP, disabled?: boolean) => {
  */
 const theme = createTheme({
     cssVariables: true,
+    shape: { borderRadius: "var(--radius-md)" },
     typography: {
         allVariants: {
             fontFamily: "var(--font-body), sans-serif"
@@ -160,6 +161,7 @@ const theme = createTheme({
         MuiDialog: {
             styleOverrides: {
                 paper: {
+                    borderRadius: "var(--radius-lg)",
                     backgroundColor: "var(--color-white)"
                 }
             }

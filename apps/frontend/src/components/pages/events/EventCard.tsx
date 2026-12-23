@@ -82,7 +82,7 @@ export function EventCard({ event, skeleton, onShare }: EventCardProps) {
                         onClick={() => onShare?.(event)}
                         iconSize={20}
                         noBackground
-                        borderRadius={3.5}
+                        borderRadius={6}
                         hasBorder={false}
                         aria-label={`Share ${event.title}`}
                         style={{ marginTop: "-2px", marginLeft: "-2px" }}

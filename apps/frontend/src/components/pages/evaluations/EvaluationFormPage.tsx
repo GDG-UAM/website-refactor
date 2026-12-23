@@ -14,19 +14,19 @@ const TeamInfo = styled.div`
     background: var(--card-bg);
     padding: 32px;
     padding-top: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     margin-bottom: 32px;
     border: 1px solid var(--border-color);
-    
-    h3 { 
-        margin-bottom: 12px; 
+
+    h3 {
+        margin-bottom: 12px;
         font-size: 2rem;
         font-weight: 800;
         color: var(--text-primary);
     }
-    .description { 
-        margin-bottom: 16px; 
-        color: var(--text-secondary); 
+    .description {
+        margin-bottom: 16px;
+        color: var(--text-secondary);
         white-space: pre-wrap;
         line-height: 1.6;
         font-size: 1.1rem;
@@ -39,11 +39,12 @@ const RubricTable = styled.table`
     border-spacing: 0;
     margin-bottom: 40px;
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     overflow: hidden;
 
-    th, td {
+    th,
+    td {
         padding: 16px 24px;
         text-align: left;
         border-bottom: 1px solid var(--border-color);
@@ -58,18 +59,34 @@ const RubricTable = styled.table`
         letter-spacing: 0.1em;
     }
 
-    .weight-col { width: 120px; text-align: center; color: var(--text-secondary); }
-    .score-col { width: 140px; text-align: right; }
-    
-    tr:last-child td { border-bottom: none; }
+    .weight-col {
+        width: 120px;
+        text-align: center;
+        color: var(--text-secondary);
+    }
+    .score-col {
+        width: 140px;
+        text-align: right;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
 
     .total-row {
         background: rgba(0, 0, 0, 0.02);
         font-weight: 700;
-        
-        td { border-bottom: none; }
-        .label { text-align: right; text-transform: uppercase; font-size: 0.8rem; color: var(--text-secondary); }
-        .value { 
+
+        td {
+            border-bottom: none;
+        }
+        .label {
+            text-align: right;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .value {
             color: var(--primary-color);
             font-size: 1.4rem;
             font-variant-numeric: tabular-nums;
@@ -84,7 +101,7 @@ const InnerContainer = styled.div`
 
 const NotesSection = styled.div`
     margin-bottom: 40px;
-    
+
     label {
         display: block;
         font-weight: 700;
@@ -128,7 +145,7 @@ const linkify = (text?: string) => {
     });
 };
 
-export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathonId: string, trackId: string, teamId: string }) {
+export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathonId: string; trackId: string; teamId: string }) {
     const router = useRouter();
     const [team, setTeam] = useState<any>(null);
     const [rubric, setRubric] = useState<RubricEntry[]>([]);
@@ -143,14 +160,14 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
                 // Fetch track for rubric
                 const { data: trackData, error: trackError } = await api.evaluations.hackathons({ id: hackathonId }).tracks.get();
                 if (trackError || !trackData) throw new Error("Failed to load track data");
-                
+
                 const currentTrack = (trackData as any[]).find((t: any) => t._id === trackId);
                 if (currentTrack) setRubric(currentTrack.rubric);
 
                 // Fetch team info
                 const { data: teamsData, error: teamsError } = await api.evaluations.tracks({ trackId }).teams.get();
                 if (teamsError || !teamsData) throw new Error("Failed to load teams data");
-                
+
                 const currentTeam = (teamsData as any[]).find((t: any) => t._id === teamId);
                 if (currentTeam) setTeam(currentTeam);
 
@@ -182,9 +199,7 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
         try {
             // Ensure all scores are clamped to [0, 5] range before submission
             // Treat undefined scores as 0
-            const sanitizedScores = Object.fromEntries(
-                Object.entries(scores).map(([k, v]) => [k, Math.min(5, Math.max(0, v ?? 0))])
-            );
+            const sanitizedScores = Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, Math.min(5, Math.max(0, v ?? 0))]));
             const { error } = await api.evaluations.teams({ teamId }).evaluation.post({ scores: sanitizedScores, notes });
             if (!error) {
                 newSuccessToast(m["evaluations.form.toasts.submitSuccess"]());
@@ -219,9 +234,7 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
     if (!team) return <Container>{m["evaluations.form.teamNotFound"]()}</Container>;
 
     const totalWeight = rubric.reduce((acc, r) => acc + r.weight, 0);
-    const totalScore = totalWeight > 0 
-        ? rubric.reduce((acc, r) => acc + (scores[r.name] || 0) * r.weight, 0) / totalWeight
-        : 0;
+    const totalScore = totalWeight > 0 ? rubric.reduce((acc, r) => acc + (scores[r.name] || 0) * r.weight, 0) / totalWeight : 0;
 
     return (
         <Container>
@@ -249,7 +262,9 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
                         {rubric.map((item) => (
                             <tr key={item.name}>
                                 <td data-no-ai-translate>{item.name}</td>
-                                <td className="weight-col" data-no-ai-translate>{item.weight}</td>
+                                <td className="weight-col" data-no-ai-translate>
+                                    {item.weight}
+                                </td>
                                 <td className="score-col">
                                     <TextField
                                         type="number"
@@ -258,35 +273,35 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
                                         onChange={(e) => {
                                             let val = e.target.value;
                                             if (val === "") {
-                                                setScores(s => ({ ...s, [item.name]: undefined }));
+                                                setScores((s) => ({ ...s, [item.name]: undefined }));
                                                 return;
                                             }
-                                            
+
                                             // Handle leading zeros: 003 -> 3, 000.1 -> 0.1
                                             // We remove leading zeros only if they are followed by another digit
-                                            if (val.length > 1 && val.startsWith('0')) {
-                                                val = val.replace(/^0+(?=\d)/, '');
+                                            if (val.length > 1 && val.startsWith("0")) {
+                                                val = val.replace(/^0+(?=\d)/, "");
                                             }
 
                                             let num = Number(val);
                                             if (isNaN(num)) return;
-                                            
+
                                             // Silently clamp values to valid range [0, 5]
                                             if (num > 5) num = 5;
                                             if (num < 0) num = 0;
-                                            
-                                            setScores(s => ({ ...s, [item.name]: num }));
+
+                                            setScores((s) => ({ ...s, [item.name]: num }));
                                         }}
                                         onBlur={(e) => {
                                             // Ensure field is explicitly set to 0 if empty on exit
                                             if (e.target.value === "" || isNaN(Number(e.target.value))) {
-                                                setScores(s => ({ ...s, [item.name]: 0 }));
+                                                setScores((s) => ({ ...s, [item.name]: 0 }));
                                             }
                                         }}
                                         inputProps={{
                                             min: "0",
                                             max: "5",
-                                            step: "1",
+                                            step: "1"
                                         }}
                                         fullWidth
                                     />
@@ -294,7 +309,9 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
                             </tr>
                         ))}
                         <tr className="total-row">
-                            <td colSpan={2} className="label">{m["evaluations.form.totalScore"]()}</td>
+                            <td colSpan={2} className="label">
+                                {m["evaluations.form.totalScore"]()}
+                            </td>
                             <td className="value">{totalScore.toFixed(2)}</td>
                         </tr>
                     </tbody>
@@ -314,17 +331,9 @@ export function EvaluationFormPage({ hackathonId, trackId, teamId }: { hackathon
                 </NotesSection>
 
                 <Actions>
-                    <SaveButton onClick={handleSubmit}>
-                        {m["evaluations.form.submit"]()}
-                    </SaveButton>
-                    {hasExistingEvaluation && (
-                        <DeleteButton onClick={handleDelete}>
-                            {m["evaluations.form.delete"]()}
-                        </DeleteButton>
-                    )}
-                    <CancelButton onClick={() => router.back()}>
-                        {m["buttons.cancel"]()}
-                    </CancelButton>
+                    <SaveButton onClick={handleSubmit}>{m["evaluations.form.submit"]()}</SaveButton>
+                    {hasExistingEvaluation && <DeleteButton onClick={handleDelete}>{m["evaluations.form.delete"]()}</DeleteButton>}
+                    <CancelButton onClick={() => router.back()}>{m["buttons.cancel"]()}</CancelButton>
                 </Actions>
             </InnerContainer>
         </Container>

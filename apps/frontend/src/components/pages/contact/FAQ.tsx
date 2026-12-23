@@ -6,7 +6,7 @@ import Accordion from "#/components/Accordion";
 
 const Wrapper = styled.div`
     background: transparent;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     margin-top: 24px;
     gap: 12px;
     display: flex;

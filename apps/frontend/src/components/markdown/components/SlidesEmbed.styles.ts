@@ -15,7 +15,7 @@ export const Container = styled.figure`
 export const Frame = styled.div<{ $active: boolean }>`
     position: relative;
     aspect-ratio: 16 / 9;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--markdown-code-bg);
     box-shadow:
@@ -88,7 +88,7 @@ export const Notice = styled.div`
     margin: 1em 0;
     padding: 12px 16px;
     border: 2px dashed var(--color-gray-300);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     color: var(--markdown-base-text);
     font-size: 0.9rem;
 `;

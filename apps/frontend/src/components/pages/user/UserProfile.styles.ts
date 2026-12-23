@@ -13,7 +13,7 @@ export const HeaderWrap = styled.div`
     align-items: center;
     gap: 24px;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex-direction: row;
         align-items: flex-start;
     }
@@ -39,7 +39,7 @@ export const Name = styled.h1`
     font-weight: 800;
     color: var(--google-dark-gray);
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         text-align: center;
     }
 `;
@@ -50,7 +50,7 @@ export const NameRow = styled.div`
     gap: 20px;
     flex-wrap: wrap;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         justify-content: center;
         text-align: center;
         flex-direction: column-reverse;
@@ -73,7 +73,7 @@ export const TagsRow = styled.div`
     gap: 8px;
     align-items: center;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         justify-content: center;
     }
 `;
@@ -86,7 +86,7 @@ export const Tag = styled.span`
     font-size: 0.9rem;
     font-weight: 600;
     border: 2px solid var(--google-red);
-    border-radius: 1000px;
+    border-radius: var(--radius-full);
     padding: 4px 12px;
 
     svg {
@@ -103,7 +103,7 @@ export const SocialRow = styled.div`
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         justify-content: center;
     }
 `;
@@ -116,6 +116,6 @@ export const PrivateBadge = styled.span`
     font-size: 0.95rem;
     font-weight: 600;
     border: 2px solid var(--google-red);
-    border-radius: 1000px;
+    border-radius: var(--radius-full);
     padding: 3px 8px;
 `;

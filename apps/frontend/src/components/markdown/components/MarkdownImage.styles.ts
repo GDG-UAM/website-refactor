@@ -6,7 +6,7 @@ export const Container = styled.span<{ $aspectRatio?: string }>`
     position: relative;
     width: 100%;
     margin: 1em 0;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 
     ${({ $aspectRatio }) =>

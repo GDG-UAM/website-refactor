@@ -34,7 +34,7 @@ export const FieldWrapper = styled.div<{ $gridColumn?: string }>`
     gap: 4px;
     grid-column: ${(props) => props.$gridColumn || "span 12"};
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         grid-column: span 12 !important;
     }
 `;
@@ -45,7 +45,7 @@ export const Actions = styled.div`
     margin-top: 12px;
     grid-column: span 12;
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         flex-direction: column;
         & > * {
             width: 100%;
@@ -63,7 +63,7 @@ export const PreviewContainer = styled.div`
     margin-top: 16px;
     padding: 16px;
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: #f9fafb;
 `;
 

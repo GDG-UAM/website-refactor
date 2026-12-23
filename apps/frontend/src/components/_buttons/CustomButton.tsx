@@ -60,7 +60,7 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
     hoverColor,
     style,
     noBackground = false,
-    borderRadius = 8,
+    borderRadius,
     hasBorder,
     slim = false,
     noHover = false,

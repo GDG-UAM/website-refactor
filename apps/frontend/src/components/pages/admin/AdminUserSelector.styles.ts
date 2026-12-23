@@ -42,7 +42,7 @@ export const Control = styled.div<{ $disabled?: boolean; $error?: boolean; $focu
     min-height: 40px;
     border: ${({ $focused, $error }) =>
         $focused ? "2px solid var(--google-blue)" : $error ? "1px solid var(--google-red)" : "1px solid var(--google-extra-light-gray)"};
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     background-color: transparent;
     cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "text")};
 
@@ -72,7 +72,7 @@ export const Chip = styled.div<{ $disabled?: boolean }>`
     display: flex;
     align-items: center;
     background-color: ${({ $disabled }) => ($disabled ? "var(--color-gray-100)" : "var(--color-gray-200)")};
-    border-radius: 16px;
+    border-radius: var(--radius-full);
     padding: 2px 4px 2px 2px;
     font-size: 13px;
     color: ${({ $disabled }) => ($disabled ? "#6b7280" : "var(--foreground)")};
@@ -122,7 +122,7 @@ export const Dropdown = styled.div`
     z-index: 1000;
     background: white;
     border: 1px solid #e5e7eb;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-top: 4px;
     max-height: 240px;

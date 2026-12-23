@@ -13,7 +13,7 @@ export const PermissionRuleItem = styled.div`
     gap: 16px;
     padding: 12px 16px;
     background: #fff;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid #e9ecef;
     transition: all 0.2s;
     min-width: 0; // Allow it to shrink below content size
@@ -22,7 +22,7 @@ export const PermissionRuleItem = styled.div`
         background: var(--google-super-light-gray);
     }
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         gap: 12px;
         padding: 10px 12px;
     }
@@ -56,7 +56,7 @@ export const ActionBadge = styled.div`
     background: #e7f5ff;
     color: #1971c2;
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.75rem;
     font-weight: 700;
     transition: all 0.2s;
@@ -71,7 +71,7 @@ export const EffectBadge = styled.div<{ $allow?: boolean }>`
     background: ${(props) => (props.$allow ? "#ebfbee" : "#fff5f5")};
     color: ${(props) => (props.$allow ? "#2b8a3e" : "#fa5252")};
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.75rem;
     font-weight: 700;
     transition: all 0.2s;
@@ -96,7 +96,7 @@ export const ActionRow = styled.div`
     display: flex;
     gap: 8px;
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         display: none;
     }
 `;
@@ -104,7 +104,7 @@ export const ActionRow = styled.div`
 export const MobileActionTrigger = styled.div`
     display: none;
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         display: block;
     }
 `;
@@ -122,7 +122,7 @@ export const EmptyState = styled.div`
     color: #666;
     font-size: 0.875rem;
     border: 1px dashed #e0e0e0;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
 `;
 
 export const ModalFieldWrapper = styled.div`
@@ -138,7 +138,7 @@ export const ModalRow = styled.div`
     gap: 20px;
     margin-bottom: 20px;
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         grid-template-columns: 1fr;
     }
 `;
@@ -148,7 +148,7 @@ export const EffectToggleGroup = styled.div`
     gap: 12px;
     margin-bottom: 24px;
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         flex-direction: column;
 
         button {
@@ -172,7 +172,7 @@ export const ModalCaption = styled.div`
     color: #868e96;
     flex-shrink: 0;
 
-    @media (max-width: 600px) {
+    @media (width < 640px) {
         display: none;
     }
 `;
@@ -183,7 +183,7 @@ export const FlexBox = styled.div<{
     $alignItems?: string;
     $mt?: number;
     $p?: number;
-    $borderRadius?: number;
+    $rounded?: boolean;
     $bgcolor?: string;
     $border?: string;
     $direction?: "row" | "column";
@@ -196,7 +196,7 @@ export const FlexBox = styled.div<{
     margin-top: ${(props) => (props.$mt ? `${props.$mt * 8}px` : "0")};
     margin-bottom: ${(props) => (props.className?.includes("mb-1") ? "8px" : "0")};
     padding: ${(props) => (props.$p ? `${props.$p * 8}px` : "0")};
-    border-radius: ${(props) => (props.$borderRadius ? `${props.$borderRadius * 8}px` : "0")};
+    border-radius: ${(props) => (props.$rounded ? "var(--radius-lg)" : "0")};
     background: ${(props) => props.$bgcolor || "transparent"};
     border: ${(props) => props.$border || "none"};
 `;

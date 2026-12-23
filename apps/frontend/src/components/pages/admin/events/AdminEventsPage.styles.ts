@@ -4,7 +4,7 @@ export const EventImage = styled.img`
     width: 60px;
     height: 40px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
 `;
 
 export const EventDate = styled.div`

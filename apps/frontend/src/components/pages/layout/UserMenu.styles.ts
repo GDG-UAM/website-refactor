@@ -61,7 +61,7 @@ export const UserMenuList = styled.ul<{ $open: boolean }>`
     background: var(--navbar-user-menu-bg);
     border: 1px solid var(--navbar-user-menu-border);
     box-shadow: var(--navbar-user-menu-shadow);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     display: ${({ $open }) => ($open ? "block" : "none")};
     z-index: 1100;
     width: max-content;
@@ -77,7 +77,7 @@ export const UserMenuItem = styled.li`
         padding: 6px 10px;
         border: none;
         background: transparent;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         cursor: pointer;
         color: #3c4043;
         color: var(--navbar-user-menu-item-text);

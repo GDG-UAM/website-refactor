@@ -11,7 +11,7 @@ export const SignOutButton = styled.button`
     width: 100%;
     padding: 12px 24px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     background: var(--auth-logout-button-bg);
     color: var(--auth-logout-button-text);
     font-size: 16px;
@@ -44,7 +44,7 @@ export const CancelButton = styled.button`
     width: 100%;
     padding: 12px 24px;
     border: 2px solid var(--auth-logout-cancel-button-border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--auth-logout-cancel-button-bg);
     color: var(--auth-logout-cancel-button-text);
     font-size: 16px;
@@ -92,7 +92,7 @@ export const LoadingSpinnerContainer = styled.div`
 export const UserInfo = styled.div`
     background: var(--auth-logout-user-info-bg);
     padding: 16px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     margin-bottom: 24px;
     display: flex;
     align-items: center;

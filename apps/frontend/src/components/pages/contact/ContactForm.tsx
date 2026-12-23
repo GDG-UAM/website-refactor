@@ -97,7 +97,7 @@ export default function ContactForm({ gridRef, rightRef }: ContactFormProps) {
     useEffect(() => {
         const updateMinHeight = () => {
             if (gridRef && gridRef.current && rightRef && rightRef.current) {
-                const isDesktop = window.innerWidth > 768;
+                const isDesktop = window.innerWidth >= 768;
                 if (isDesktop) {
                     const rightHeight = rightRef.current.offsetHeight;
                     gridRef.current.style.minHeight = `${rightHeight}px`;

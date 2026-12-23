@@ -6,7 +6,7 @@ export const FABContainer = styled.div`
     right: 24px;
     z-index: 1000;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         display: none;
     }
 `;

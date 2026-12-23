@@ -31,7 +31,7 @@ import styled from "styled-components";
 
 const LabelGroupContainer = styled.div`
     border: 1px solid var(--admin-card-border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 16px;
     background: var(--admin-bg-secondary);
 `;
@@ -364,7 +364,7 @@ export const AdminPermissionsField: React.FC<AdminPermissionsFieldProps> = ({ va
                     <FlexBox
                         $mt={2}
                         $p={1.5}
-                        $borderRadius={2}
+                        $rounded
                         $bgcolor="var(--admin-bg-secondary)"
                         $border="1px solid var(--admin-card-border)"
                         $alignItems="center"

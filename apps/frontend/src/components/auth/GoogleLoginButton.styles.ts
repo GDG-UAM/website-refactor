@@ -9,7 +9,7 @@ export const Button = styled.button<{ $size: Size; $fullWidth: boolean }>`
     width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "auto")};
     padding: ${({ $size }) => ($size === "sm" ? "8px 12px" : "12px 24px")};
     border: 2px solid var(--auth-login-button-border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--auth-login-button-bg);
     color: var(--auth-login-button-text);
     font-size: ${({ $size }) => ($size === "sm" ? "14px" : "16px")};

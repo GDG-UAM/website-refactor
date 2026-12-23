@@ -27,6 +27,6 @@ export const ImageWrap = styled.div`
     width: 100%;
     max-height: 360px;
     margin-bottom: 16px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
 `;

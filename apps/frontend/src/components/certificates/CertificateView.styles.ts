@@ -11,23 +11,23 @@ export const ViewWrapper = styled.div`
 
 export const CertificateContainer = styled.div`
     background: white;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     padding: 24px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     width: 100%;
     box-sizing: border-box;
     overflow: hidden;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         padding: 8px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
     }
 `;
 
 export const StatusBanner = styled.div<{ $revoked?: boolean }>`
     background: ${({ $revoked }) => ($revoked ? "#fef2f2" : "#f0fdf4")};
     border: 1px solid ${({ $revoked }) => ($revoked ? "#fecaca" : "#bbf7d0")};
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 12px 16px;
     display: flex;
     align-items: center;
@@ -70,7 +70,7 @@ export const ActionsContainer = styled.div`
 
 export const VerificationInfo = styled.div`
     background: #f9fafb;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 16px;
     font-size: 0.875rem;
     color: #6b7280;
@@ -108,7 +108,7 @@ export const LinkContainer = styled.div`
     gap: 8px;
     background: #f3f4f6;
     padding: 4px 4px 4px 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     align-items: center;
     border: 1px solid #e5e7eb;
 `;

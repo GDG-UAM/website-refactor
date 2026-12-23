@@ -8,7 +8,7 @@ type StyledProps = { $color: string };
 
 const CardContainer = styled(motion.div)<StyledProps>`
     background: var(--color-white);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     padding: 0 32px 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     border: 2px solid transparent;

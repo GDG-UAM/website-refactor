@@ -41,7 +41,7 @@ export const Grid = styled.div`
         "left ."
         "faq .";
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
         grid-template-areas:
@@ -62,7 +62,7 @@ export const RightWrapper = styled.div`
     right: 0;
     top: 0;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         position: static;
         grid-area: right;
         width: 100%;

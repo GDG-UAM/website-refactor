@@ -66,7 +66,7 @@ export default function Navbar() {
     useEffect(() => {
         if (typeof window === "undefined") return;
         setMounted(true);
-        const handleResize = () => setIsDesktop(window.innerWidth > 767);
+        const handleResize = () => setIsDesktop(window.innerWidth >= 768);
         handleResize(); // Set initial value
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);

@@ -4,7 +4,7 @@ export const Container = styled.div`
     width: 100%;
     margin: 1em 0;
     border: 2px solid var(--color-gray-300);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--color-white, #fff);
 `;
@@ -20,7 +20,7 @@ export const TitleBar = styled.div<{ $showBorder: boolean }>`
     font-size: 0.9rem;
     color: var(--markdown-base-text);
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex-wrap: nowrap;
     }
 `;
@@ -33,7 +33,7 @@ export const TopRow = styled.div`
     min-width: 0;
     order: 1;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex: 0 0 auto;
         order: 1;
     }
@@ -59,7 +59,7 @@ export const FaviconPlaceholder = styled.div`
     height: 20px;
     flex-shrink: 0;
     background: var(--markdown-inline-code-border);
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
 `;
 
 export const TitleText = styled.span`
@@ -80,7 +80,7 @@ export const URLBar = styled.a`
     background: var(--color-white);
     border: 1px solid var(--markdown-table-border);
     border-bottom: 1px solid var(--markdown-table-border) !important;
-    border-radius: 16px;
+    border-radius: var(--radius-full);
     font-size: 0.85rem;
     color: var(--markdown-base-text);
     text-decoration: none;
@@ -96,7 +96,7 @@ export const URLBar = styled.a`
         border-color: var(--markdown-inline-code-border);
     }
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         width: auto;
         flex-basis: auto;
         order: 2;
@@ -111,12 +111,12 @@ export const RightSection = styled.div`
     padding: 8px;
     margin: -8px;
     margin-left: 0;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     transition: background 0.2s;
     order: 2;
     flex-shrink: 0;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         order: 3;
 
         &:hover {

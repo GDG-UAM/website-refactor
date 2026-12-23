@@ -364,7 +364,7 @@ const ProfileSection: React.FC<{
                                                 gap: 1.5,
                                                 border: "1px solid var(--settings-preview-box-border)",
                                                 borderLeft: "4px solid var(--settings-preview-box-border-accent)",
-                                                borderRadius: 1,
+                                                borderRadius: "var(--radius-md)",
                                                 p: 1,
                                                 background: "var(--color-white)"
                                             }}

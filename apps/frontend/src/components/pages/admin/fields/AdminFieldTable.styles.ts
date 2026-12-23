@@ -27,11 +27,11 @@ export const FieldTableWrapper = styled.div`
     max-height: 480px;
     background: #ffffff;
     border: 1px solid #e5e7eb;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     -webkit-overflow-scrolling: touch;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         &::-webkit-scrollbar {
             height: 8px;
         }
@@ -40,7 +40,7 @@ export const FieldTableWrapper = styled.div`
         }
         &::-webkit-scrollbar-thumb {
             background: #888;
-            border-radius: 4px;
+            border-radius: var(--radius-full);
         }
     }
 `;
@@ -68,7 +68,7 @@ export const FieldTable = styled.table<{ $disabled?: boolean }>`
         color: ${(props) => (props.$disabled ? "#9ca3af" : "inherit")};
     }
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         min-width: 700px;
     }
 `;

@@ -3,7 +3,7 @@ import styled, { css, keyframes } from "styled-components";
 
 export const Card = styled(motion.div)<{ $skeleton?: boolean }>`
     background-color: var(--color-white);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -53,7 +53,6 @@ export const Content = styled.div`
     gap: 8px;
     background: transparent;
     margin: 0;
-    border-radius: 0 0 32px 32px;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     height: 100%;
 `;
@@ -79,7 +78,7 @@ export const Title = styled.h3<{ $skeleton?: boolean }>`
             -webkit-box-orient: unset;
             > div {
                 height: 22px;
-                border-radius: 6px;
+                border-radius: var(--radius-sm);
                 background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                 background-size: 400% 100%;
                 animation: ${shimmer} 1.4s ease infinite;
@@ -112,7 +111,7 @@ export const Meta = styled.div<{ $skeleton?: boolean }>`
             -webkit-box-orient: unset;
             > div {
                 height: 18px;
-                border-radius: 6px;
+                border-radius: var(--radius-sm);
                 background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                 background-size: 400% 100%;
                 animation: ${shimmer} 1.4s ease infinite;
@@ -129,7 +128,7 @@ export const ShareButtonWrapper = styled.div<{ $iconSize?: number }>`
     height: ${({ $iconSize }) => ($iconSize || 24) * 2}px;
     background: var(--color-white);
     border: 2px solid var(--color-gray-300);
-    border-radius: 5px;
+    border-radius: var(--radius-md);
     z-index: 10;
     padding: 0;
 `;

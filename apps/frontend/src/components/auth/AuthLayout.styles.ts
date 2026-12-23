@@ -11,14 +11,14 @@ export const AuthContainer = styled.div`
 
 export const AuthCard = styled.div`
     background: white;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 48px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     max-width: 420px;
     width: 100%;
     text-align: center;
 
-    @media (max-width: 480px) {
+    @media (width < 480px) {
         padding: 32px 24px;
         margin: 16px;
     }

@@ -29,7 +29,7 @@ export const Mention = styled.span<{
 `;
 
 export const Avatar = styled(Image)`
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     object-fit: cover;
     margin: auto;
 `;

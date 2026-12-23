@@ -34,7 +34,7 @@ export const Grid = styled.div`
     align-items: start;
     padding: 0 clamp(16px, 3vw, 24px);
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         grid-template-columns: 1fr;
     }
 `;
@@ -59,7 +59,7 @@ export const Bullets = styled.ul`
 
 export const Card = styled.article`
     border: 1px solid var(--color-gray-200);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     padding: 36px 32px 20px;
     background: var(--color-white);
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
@@ -70,14 +70,14 @@ export const Card = styled.article`
     margin-top: -25px;
     overflow: hidden;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         margin-top: 0;
     }
 `;
 
 export const Badge = styled.span<{ $visible?: boolean; $past?: boolean }>`
     padding: 4px 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-weight: 700;
     font-size: 0.7rem;
     line-height: 1;
@@ -150,7 +150,7 @@ export const Timeline = styled.div`
     margin: 100px auto 0;
     position: relative;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         margin: 60px auto 0;
     }
 `;
@@ -171,7 +171,7 @@ export const VacationLine = styled.div<{ $color: string }>`
     top: -2px;
     height: 3px;
     background: ${(p) => p.$color};
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     z-index: 1;
     display: flex;
     align-items: center;
@@ -200,7 +200,7 @@ export const Tick = styled.i`
     width: 2px;
     height: 12px;
     background: var(--color-gray-200);
-    border-radius: 1px;
+    border-radius: var(--radius-full);
     transform: translateY(3px);
 `;
 
@@ -255,7 +255,7 @@ export const CursorLabel = styled.span`
     background: var(--color-white);
     border: 1px solid var(--color-gray-200);
     padding: 2px 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-weight: 700;
     font-size: 0.7rem;
     line-height: 1;
@@ -306,7 +306,7 @@ export const PointButton = styled.button<{ $color: BrandColor }>`
     transform: translate(-50%, 0) rotate(90deg);
     width: 12px;
     height: 12px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     cursor: pointer;
     color: currentColor;
     margin-top: 1.25px;

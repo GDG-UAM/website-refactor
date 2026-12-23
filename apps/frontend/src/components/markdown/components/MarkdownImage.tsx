@@ -27,7 +27,7 @@ export default function MarkdownImage({ src, alt, title, blur, width, height }: 
     }, [blur, imgWidth, imgHeight]);
 
     if (error) {
-        return <Image src={src} alt={alt} title={title} style={{ maxWidth: "100%", borderRadius: 6 }} loading="lazy" />;
+        return <Image src={src} alt={alt} title={title} style={{ maxWidth: "100%", borderRadius: "var(--radius-md)" }} loading="lazy" />;
     }
 
     const hasBlur = !!blurDataURL;

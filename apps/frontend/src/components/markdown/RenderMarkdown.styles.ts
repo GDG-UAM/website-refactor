@@ -72,14 +72,14 @@ export const Wrapper = styled.div`
         background: var(--markdown-inline-code-bg);
         border: 1px solid var(--markdown-inline-code-border);
         padding: 0.15em 0.35em;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
         font-size: 0.92em;
     }
     pre {
         background: var(--markdown-code-bg);
         color: var(--markdown-code-text);
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         padding: 12px 14px;
         overflow: auto;
         border: 1px solid var(--markdown-code-border);
@@ -171,7 +171,7 @@ export const Wrapper = styled.div`
     img {
         max-width: 100%;
         height: auto;
-        border-radius: 6px;
+        border-radius: var(--radius-md);
     }
 
     /* Custom callouts created by our Markdown extension */
@@ -179,7 +179,7 @@ export const Wrapper = styled.div`
         border: 1px solid var(--markdown-callout-border);
         border-left: 4px solid var(--markdown-callout-left);
         background: var(--markdown-callout-bg);
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         padding: 10px 12px;
         margin: 1em 0;
     }

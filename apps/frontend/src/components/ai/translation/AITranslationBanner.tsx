@@ -26,7 +26,7 @@ const Bar = styled.div`
     flex: 1;
     height: 6px;
     background: var(--navbar-translation-banner-bar-bg);
-    border-radius: 4px;
+    border-radius: var(--radius-full);
     overflow: hidden;
 `;
 
@@ -40,7 +40,7 @@ const BarFill = styled.div<{ $value?: number; $indeterminate?: boolean }>`
     top: 0;
     height: 100%;
     background: var(--navbar-translation-banner-bar-fill-bg);
-    border-radius: 4px;
+    border-radius: var(--radius-full);
     ${({ $indeterminate, $value }) =>
         $indeterminate
             ? css`

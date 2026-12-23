@@ -42,7 +42,7 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ bars = 100, mobileBar
     useEffect(() => {
         const checkIsMobile = () => {
             // Check if it's a phone (max-width: 640px, which is typical for phones in portrait)
-            const isPhone = window.matchMedia("(max-width: 640px)").matches;
+            const isPhone = window.matchMedia("(width < 640px)").matches;
             setIsMobile(isPhone);
         };
 
@@ -435,7 +435,7 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ bars = 100, mobileBar
                     padding: "8px 12px",
                     background: "transparent",
                     border: "2px solid var(--color-gray-300)",
-                    borderRadius: "12px",
+                    borderRadius: "var(--radius-lg)",
                     maxHeight: "80px",
                     width: "100%",
                     boxSizing: "border-box"
@@ -480,7 +480,7 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ bars = 100, mobileBar
                             width: "100%",
                             height: "40px",
                             cursor: audioBuffer ? "pointer" : "default",
-                            borderRadius: "4px",
+                            borderRadius: "var(--radius-sm)",
                             maxWidth: "100%",
                             display: "block"
                         }}

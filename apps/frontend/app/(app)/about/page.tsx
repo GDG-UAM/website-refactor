@@ -106,7 +106,7 @@ const Disclaimer = styled.div`
     padding: 24px;
     background-color: var(--google-super-light-gray);
     border-left: 4px solid var(--google-blue);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--google-light-gray);
     font-size: 0.9rem;
     max-width: 900px;

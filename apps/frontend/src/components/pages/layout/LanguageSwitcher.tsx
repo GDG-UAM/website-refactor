@@ -393,7 +393,7 @@ function LanguageSwitcher({ onCloseMobileNav }: Props) {
             <LangButton aria-label={m["navbar.lang.switchLanguage"]()} aria-haspopup="menu" aria-expanded={langOpen} onClick={() => setLangOpen((v) => !v)}>
                 {aiActive && aiTarget ? (
                     <>
-                        <Image src="/icons/gemini.svg" alt="AI" width={16} height={16} style={{ borderRadius: 4 }} />
+                        <Image src="/icons/gemini.svg" alt="AI" width={16} height={16} style={{ borderRadius: "var(--radius-sm)" }} />
                         <FlagImg src={flagUrl} alt={`${aiTarget} flag`} />
                     </>
                 ) : (
@@ -432,7 +432,7 @@ function LanguageSwitcher({ onCloseMobileNav }: Props) {
                                 setAiPickerOpen((v) => !v);
                             }}
                         >
-                            <Image src="/icons/gemini.svg" alt="AI" width={18} height={18} style={{ borderRadius: 4 }} />
+                            <Image src="/icons/gemini.svg" alt="AI" width={18} height={18} style={{ borderRadius: "var(--radius-sm)" }} />
                             <LangName>{aiActive ? m["navbar.ai.changeLanguage"]() : m["navbar.ai.translate"]()}</LangName>
                         </button>
                     </LangMenuItem>

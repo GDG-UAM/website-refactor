@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export const Card = styled(motion.div)<{ $skeleton?: boolean }>`
     background-color: var(--color-white);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -65,7 +65,7 @@ export const ImageWrapper = styled.div<{ $skeleton?: boolean }>`
         width: 160px;
         height: 160px;
         flex: 0 0 160px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
     }
 `;
 
@@ -77,14 +77,12 @@ export const Content = styled.div`
     gap: 8px;
     background: transparent;
     margin: 0;
-    border-radius: 0 0 32px 32px;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     height: 100%;
 
     /* list view content adjustments */
     [data-view="list"] & {
         padding: 8px 0 8px 0;
-        border-radius: 0;
         justify-content: flex-start;
         align-items: stretch;
         min-height: 100%;
@@ -111,7 +109,7 @@ export const Title = styled.h3<{ $skeleton?: boolean }>`
             -webkit-box-orient: unset;
             > div {
                 height: 22px;
-                border-radius: 6px;
+                border-radius: var(--radius-sm);
                 background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                 background-size: 400% 100%;
                 animation: ${shimmer} 1.4s ease infinite;
@@ -136,7 +134,7 @@ export const Title = styled.h3<{ $skeleton?: boolean }>`
             }
         `}
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         [data-view="list"] & {
             -webkit-line-clamp: 4;
         }
@@ -163,7 +161,7 @@ export const Meta = styled.div<{ $skeleton?: boolean }>`
             -webkit-box-orient: unset;
             > div {
                 height: 18px;
-                border-radius: 6px;
+                border-radius: var(--radius-sm);
                 background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                 background-size: 400% 100%;
                 animation: ${shimmer} 1.4s ease infinite;
@@ -195,7 +193,7 @@ export const Description = styled.div<{ $skeleton?: boolean }>`
             gap: 6px;
             > div {
                 height: 14px;
-                border-radius: 6px;
+                border-radius: var(--radius-sm);
                 background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                 background-size: 400% 100%;
                 animation: ${shimmer} 1.4s ease infinite;
@@ -210,7 +208,7 @@ export const Description = styled.div<{ $skeleton?: boolean }>`
             }
         `}
 
-    @media (max-width: 479px) {
+    @media (width < 480px) {
         [data-view="list"] & {
             display: none;
         }

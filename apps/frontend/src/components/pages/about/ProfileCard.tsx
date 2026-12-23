@@ -9,14 +9,14 @@ const ProfileCardLink = styled(Link)`
     text-decoration: none;
     color: inherit;
     width: fit-content;
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         margin: 0;
     }
 `;
 
 const ProfileCardContainer = styled(motion.div)<{ $skeleton?: boolean }>`
     background: var(--color-white);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     padding: 24px;
     text-align: center;
     position: relative;
@@ -25,7 +25,7 @@ const ProfileCardContainer = styled(motion.div)<{ $skeleton?: boolean }>`
     border: 2px solid transparent;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         margin: 0;
     }
 `;
@@ -92,7 +92,7 @@ const ProfileName = styled.h5<{ $skeleton?: boolean; $isLink?: boolean; $isDotte
                   height: 20px;
                   margin-bottom: 8px;
                   margin-top: 20px;
-                  border-radius: 6px;
+                  border-radius: var(--radius-sm);
                   background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
                   background-size: 400% 100%;
                   animation: ${shimmer} 1.4s ease infinite;

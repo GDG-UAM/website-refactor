@@ -27,7 +27,7 @@ export const Overview = styled.section`
     margin: 0 12px;
     background: #ffffff;
     border: 1px solid #e5e7eb;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     overflow: hidden;
 `;

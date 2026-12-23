@@ -20,7 +20,7 @@ export const Inner = styled.div`
     justify-content: space-between;
     padding: 16px 20px;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         padding: 16px 28px;
     }
 `;
@@ -44,14 +44,14 @@ export const Brand = styled(Link)`
 
     .brand-desktop {
         display: block;
-        @media (max-width: 450px) {
+        @media (width < 480px) {
             display: none;
         }
     }
 
     .brand-mobile {
         display: none;
-        @media (max-width: 450px) {
+        @media (width < 480px) {
             display: block;
         }
     }
@@ -65,7 +65,7 @@ export const DesktopNav = styled.ul`
     gap: 6px;
     align-items: center;
 
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         display: flex;
     }
 `;
@@ -77,7 +77,7 @@ export const MobileNav = styled.ul<{ $open?: boolean; $aiActive: boolean }>`
     display: none;
 
     ${({ $open, $aiActive }) => css`
-        @media (max-width: 899px) {
+        @media (width < 900px) {
             position: fixed;
             top: ${$aiActive ? "110" : "68"}px;
             left: 0;
@@ -101,7 +101,7 @@ export const MobileNav = styled.ul<{ $open?: boolean; $aiActive: boolean }>`
 
 // Overlay component for mobile menu
 export const Overlay = styled.div<{ $open: boolean }>`
-    @media (max-width: 899px) {
+    @media (width < 900px) {
         position: fixed;
         top: 0;
         left: 0;
@@ -116,7 +116,7 @@ export const Overlay = styled.div<{ $open: boolean }>`
         z-index: 1000;
     }
 
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         display: none;
     }
 `;
@@ -155,7 +155,7 @@ const navLinkStyles = css<{ $active?: boolean; href?: Url }>`
     display: inline-flex;
     align-items: center;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--navbar-link-text) !important;
     text-decoration: none;
     font-size: 1.02rem;
@@ -200,13 +200,13 @@ export const Actions = styled.div`
 
 export const DesktopSpacer = styled.div`
     width: 8px;
-    @media (max-width: 899px) {
+    @media (width < 900px) {
         display: none;
     }
 `;
 
 export const CollapsableMenuWrapper = styled.div`
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         display: none;
     }
 `;

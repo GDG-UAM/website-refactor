@@ -22,11 +22,11 @@ export const Grid = styled.div`
     grid-template-columns: 1fr;
     gap: 16px;
 
-    @media (min-width: 600px) {
+    @media (width >= 640px) {
         grid-template-columns: 1fr 1fr;
     }
 
-    @media (min-width: 900px) {
+    @media (width >= 900px) {
         grid-template-columns: 1fr 1fr 1fr;
     }
 `;

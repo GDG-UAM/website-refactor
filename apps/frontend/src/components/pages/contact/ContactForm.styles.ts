@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Right = styled.div`
     background: var(--color-white);
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     padding: 18px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     overflow: hidden;

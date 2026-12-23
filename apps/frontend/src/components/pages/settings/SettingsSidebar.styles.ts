@@ -10,14 +10,14 @@ export const SidebarContainer = styled.aside`
     flex-direction: column;
     position: sticky;
     top: calc(var(--navbar-height, 68px) + 16px);
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     padding: 8px;
     box-shadow:
         0 2px 4px rgba(0, 0, 0, 0.04),
         0 6px 18px rgba(0, 0, 0, 0.06);
     overflow-y: auto;
     scrollbar-width: thin;
-    @media (max-width: 1000px) {
+    @media (width < 900px) {
         display: none;
     }
 `;
@@ -26,7 +26,7 @@ export const DesktopWrapper = styled.div`
     position: sticky;
     top: calc(var(--navbar-height, 68px) + 40px);
     align-self: flex-start; /* ensure sticky works within flex parent */
-    @media (max-width: 1000px) {
+    @media (width < 900px) {
         position: static;
         top: auto;
     }
@@ -34,14 +34,14 @@ export const DesktopWrapper = styled.div`
 
 export const MobileBar = styled.div`
     display: none;
-    @media (max-width: 1000px) {
+    @media (width < 900px) {
         display: flex;
         align-items: center;
         gap: 8px;
         padding: 8px 12px;
         border: 1px solid rgba(0, 0, 0, 0.08);
         background: var(--settings-sidebar-container-bg);
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
         margin-bottom: 12px;
     }
@@ -65,7 +65,7 @@ export const Overlay = styled.div<{ $open: boolean }>`
         opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
         visibility 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1400;
-    @media (min-width: 1001px) {
+    @media (width >= 900px) {
         display: none;
     }
 `;
@@ -87,7 +87,7 @@ export const MobilePanel = styled.div<{ $open: boolean }>`
     z-index: 1450;
     margin: 12px 12px 24px;
     box-sizing: border-box;
-    @media (min-width: 1001px) {
+    @media (width >= 900px) {
         display: none;
     }
 
@@ -95,7 +95,7 @@ export const MobilePanel = styled.div<{ $open: boolean }>`
         background: var(--settings-sidebar-container-bg);
         border: 1px solid rgba(0, 0, 0, 0.08);
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-        border-radius: 14px;
+        border-radius: var(--radius-lg);
         width: 260px;
         padding: 8px;
         overflow-y: auto;
@@ -123,7 +123,7 @@ export const RestrictedPill = styled.span<{ $active?: boolean }>`
     display: inline-block;
     font-size: 10px;
     padding: 3px 7px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.3px;
@@ -149,7 +149,7 @@ export const ItemButton = styled.button<{ $active?: boolean }>`
     cursor: pointer;
     width: 100%;
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     font: inherit;
     font-size: 0.92rem;
     line-height: 1.1;
@@ -174,7 +174,7 @@ export const ActiveIndicator = styled(motion.div)`
     position: absolute;
     inset: 0;
     background: var(--settings-sidebar-item-bg-active);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     z-index: 0;
 `;
 

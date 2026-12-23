@@ -18,7 +18,7 @@ const PillContainer = styled(motion.div)`
     background: #ffffff;
     backdrop-filter: blur(12px);
     border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     padding: 0.35rem;
     display: flex;
     align-items: center;

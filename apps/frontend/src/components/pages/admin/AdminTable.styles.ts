@@ -11,7 +11,7 @@ export const Wrapper = styled.div`
 export const Card = styled.div`
     background: #ffffff;
     border: 1px solid #e5e7eb;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 `;
@@ -22,7 +22,7 @@ export const TableWrapper = styled.div`
     /* Prevent horizontal scrollbars during animations */
     overflow-y: hidden;
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         &::-webkit-scrollbar {
             height: 8px;
         }
@@ -31,7 +31,7 @@ export const TableWrapper = styled.div`
         }
         &::-webkit-scrollbar-thumb {
             background: #888;
-            border-radius: 4px;
+            border-radius: var(--radius-full);
         }
     }
 `;
@@ -43,14 +43,14 @@ export const Controls = styled.div`
     flex-wrap: wrap;
     padding: 8px 0;
 
-    @media (max-width: 900px) {
+    @media (width < 900px) {
         & > .search-field {
             flex: 1 1 100%;
             margin-left: 0 !important;
         }
     }
 
-    @media (max-width: 640px) {
+    @media (width < 640px) {
         & > * {
             flex: 1 1 100%;
             width: 100%;
@@ -75,7 +75,7 @@ export const Table = styled.table`
         white-space: nowrap;
     }
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         min-width: 700px;
         td {
             white-space: nowrap;

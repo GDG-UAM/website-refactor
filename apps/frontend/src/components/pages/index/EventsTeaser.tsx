@@ -183,7 +183,7 @@ export default function EventsTeaser({ events, periodMonths = 3, rotateMs = 3000
     const [screenWidth, setScreenWidth] = useState(1200);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia("(max-width: 768px)");
+        const mediaQuery = window.matchMedia("(width < 768px)");
         setIsSmallScreen(mediaQuery.matches);
         setScreenWidth(window.innerWidth);
 

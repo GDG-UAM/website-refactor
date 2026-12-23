@@ -23,7 +23,7 @@ export const StyledButton = styled.button<{
     gap: ${({ $iconSize }) => $iconSize / 2}px;
     padding: ${({ $isSlim, $iconSize }) => ($isSlim ? `${$iconSize / 2.5}px ${$iconSize / 2}px` : `${$iconSize / 2}px`)};
     border: ${({ $hasBorder, $buttonColor }) => ($hasBorder ? `3px color-mix(in srgb, ${$buttonColor}, transparent 75%) solid` : "none")};
-    border-radius: ${({ $borderRadius }) => $borderRadius}px;
+    border-radius: ${({ $borderRadius }) => ($borderRadius === undefined ? "var(--radius-md)" : `${$borderRadius}px`)};
     box-sizing: border-box;
     font-family: inherit;
     font-weight: 600;

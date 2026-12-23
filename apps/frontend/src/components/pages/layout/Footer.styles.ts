@@ -17,7 +17,7 @@ export const Inner = styled.div`
     flex-direction: column-reverse;
     gap: 30px;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex-direction: row;
         justify-content: space-between;
         gap: 40px;
@@ -29,7 +29,7 @@ export const DisclaimerSection = styled.div`
     flex-direction: column;
     gap: 12px;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex: 2;
         max-width: 400px;
     }
@@ -40,7 +40,7 @@ export const Section = styled.div`
     flex-direction: column;
     gap: 12px;
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
         flex: 1;
     }
 `;

@@ -39,7 +39,7 @@ export const HeaderGrid = styled.header`
         justify-self: end;
     }
 
-    @media (max-width: 768px) {
+    @media (width < 768px) {
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto;
         > :nth-child(2) {

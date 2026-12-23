@@ -78,7 +78,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
                                 width: "100%",
                                 maxHeight: 360,
                                 marginBottom: 16,
-                                borderRadius: 12,
+                                borderRadius: "var(--radius-lg)",
                                 overflow: "hidden",
                                 aspectRatio: event.imageWidth && event.imageHeight ? `${event.imageWidth} / ${event.imageHeight}` : "16 / 9"
                             }}
@@ -93,7 +93,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
                                     objectFit: "cover",
                                     width: "100%",
                                     height: "100%",
-                                    borderRadius: 12
+                                    borderRadius: "var(--radius-lg)"
                                 }}
                             />
                         </div>

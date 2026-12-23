@@ -23,7 +23,7 @@ export const LangMenu = styled.ul<{ $open: boolean }>`
     background: var(--navbar-lang-menu-bg);
     border: 1px solid var(--navbar-lang-menu-border);
     box-shadow: var(--navbar-lang-menu-shadow);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     /* no minimum width to let content define size */
     display: ${({ $open }) => ($open ? "block" : "none")};
     z-index: 1100;
@@ -35,7 +35,7 @@ export const LangButton = styled.button`
     background: transparent;
     color: var(--navbar-lang-button-text);
     padding: 6px 8px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     font-weight: 500;
     transition: background-color 0.15s ease-in-out;
@@ -63,7 +63,7 @@ export const LangMenuItem = styled.li`
         padding: 8px 10px;
         border: none;
         background: transparent;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         cursor: pointer;
         color: var(--navbar-lang-item-text);
         text-align: left;
@@ -88,7 +88,7 @@ export const SearchInput = styled.input`
     margin: 4px 6px 8px;
     padding: 8px 10px;
     border: 1px solid var(--navbar-search-input-border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     font-size: 0.95rem;
     outline: none;
     &:focus {
