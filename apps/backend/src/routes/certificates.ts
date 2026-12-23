@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../lib/db";
+import { withoutNulls } from "../lib/response";
 import { CertificateSchema } from "../repositories/types";
 
 export const publicCertificateRoutes = new Elysia({ prefix: "/certificates" }).get(
@@ -19,7 +20,7 @@ export const publicCertificateRoutes = new Elysia({ prefix: "/certificates" }).g
             return { error: "Certificate not found" };
         }
 
-        return {
+        return withoutNulls({
             ...certificate,
             _id: certificate._id.toString(),
             templateId: certificate.templateId?.toString(),
@@ -27,7 +28,7 @@ export const publicCertificateRoutes = new Elysia({ prefix: "/certificates" }).g
             endDate: certificate.endDate?.toISOString(),
             createdAt: certificate.createdAt.toISOString(),
             updatedAt: certificate.updatedAt.toISOString()
-        };
+        });
     },
     {
         params: t.Object({

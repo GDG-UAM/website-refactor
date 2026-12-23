@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { fieldUpdateError } from "../../lib/permissions";
 import type { EventStatus } from "../../repositories/types";
@@ -64,7 +65,7 @@ export const adminEventsRoutes = new Elysia({ prefix: "/events" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminEventSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString()
                 }))
@@ -104,10 +105,10 @@ export const adminEventsRoutes = new Elysia({ prefix: "/events" })
 
             const { eventRepository } = db.getRepositories();
             const event = await eventRepository.create(body, user!.id);
-            return {
+            return withoutNulls({
                 ...event,
                 _id: event._id.toString()
-            };
+            });
         },
         {
             body: CreateEventSchema,
@@ -136,10 +137,10 @@ export const adminEventsRoutes = new Elysia({ prefix: "/events" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...event,
                 _id: event._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -170,10 +171,10 @@ export const adminEventsRoutes = new Elysia({ prefix: "/events" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

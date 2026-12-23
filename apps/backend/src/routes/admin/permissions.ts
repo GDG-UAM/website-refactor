@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { canChangePermissions } from "../../lib/permissions";
 import { PermissionTemplateSchema } from "../../repositories/types";
@@ -36,7 +37,7 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
             const { permissionRepository } = db.getRepositories();
             const templates = await permissionRepository.findTemplates({ includeInactive: true });
 
-            return templates.map((t) => ({
+            return validItems(AdminPermissionTemplateResponseSchema, templates, (t) => ({
                 ...t,
                 _id: t._id?.toString() as string,
                 createdAt: t.createdAt || new Date(),
@@ -69,12 +70,12 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...template,
                 _id: template._id?.toString() as string,
                 createdAt: template.createdAt || new Date(),
                 updatedAt: template.updatedAt || new Date()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -103,12 +104,12 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
             const { permissionRepository } = db.getRepositories();
             const template = await permissionRepository.createTemplate(body);
 
-            return {
+            return withoutNulls({
                 ...template,
                 _id: template._id?.toString() as string,
                 createdAt: template.createdAt || new Date(),
                 updatedAt: template.updatedAt || new Date()
-            };
+            });
         },
         {
             body: t.Omit(PermissionTemplateSchema, ["_id", "createdAt", "updatedAt"]),
@@ -155,12 +156,12 @@ export const adminPermissionsRoutes = new Elysia({ prefix: "/permissions" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...template,
                 _id: template._id?.toString() as string,
                 createdAt: template.createdAt || new Date(),
                 updatedAt: template.updatedAt || new Date()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

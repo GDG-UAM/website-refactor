@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../lib/db";
+import { withoutNulls } from "../lib/response";
 import { LinkSchema } from "../repositories/types";
 import { trackView } from "../lib/views";
 
@@ -16,10 +17,10 @@ export const linksRoutes = new Elysia({ prefix: "/links" }).get(
 
         trackView(request.headers, `link:${link._id}`, () => linkRepository.incrementClicks(link._id.toString()));
 
-        return {
+        return withoutNulls({
             ...link,
             _id: link._id.toString()
-        };
+        });
     },
     {
         params: t.Object({

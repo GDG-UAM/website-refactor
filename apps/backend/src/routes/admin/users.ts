@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { canChangePermissions, fieldUpdateError } from "../../lib/permissions";
 import { PermissionTemplateSchema } from "../../repositories/types";
@@ -56,7 +57,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminUserSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString(),
                     image: item.image ?? undefined,
@@ -102,7 +103,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...user,
                 _id: user._id.toString(),
                 image: user.image ?? undefined,
@@ -110,7 +111,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
                 displayName: user.displayName ?? undefined,
                 templatesUsed: user.templatesUsed || [],
                 individualPermissions: user.individualPermissions || []
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -169,7 +170,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString(),
                 image: updated.image ?? undefined,
@@ -177,7 +178,7 @@ export const adminUsersRoutes = new Elysia({ prefix: "/users" })
                 displayName: updated.displayName ?? undefined,
                 templatesUsed: updated.templatesUsed || [],
                 individualPermissions: updated.individualPermissions || []
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../lib/db";
+import { validItems, withoutNulls } from "../lib/response";
 import type { EventSortTypes } from "../repositories/EventRepository";
 import { permissionsPlugin } from "../plugins/permissions";
 
@@ -49,7 +50,7 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
                 includeInactive: false
             });
 
-            const items = data.items.map((item) => ({
+            const items = validItems(ReducedEventResponseSchema, data.items, (item) => ({
                 ...item,
                 _id: item._id.toString()
             }));
@@ -98,10 +99,10 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
                 return { error: "Event not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...event,
                 _id: event._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

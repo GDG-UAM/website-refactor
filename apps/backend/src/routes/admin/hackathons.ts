@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { fieldUpdateError } from "../../lib/permissions";
 import { HackathonSchema } from "../../repositories/types";
@@ -46,7 +47,7 @@ export const adminHackathonsRoutes = new Elysia({ prefix: "/hackathons" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminHackathonResponseSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString()
                 }))
@@ -84,10 +85,10 @@ export const adminHackathonsRoutes = new Elysia({ prefix: "/hackathons" })
 
             const { hackathonRepository } = db.getRepositories();
             const hackathon = await hackathonRepository.create(body, user!.id);
-            return {
+            return withoutNulls({
                 ...hackathon,
                 _id: hackathon._id.toString()
-            };
+            });
         },
         {
             body: HackathonSchema,
@@ -116,10 +117,10 @@ export const adminHackathonsRoutes = new Elysia({ prefix: "/hackathons" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...hackathon,
                 _id: hackathon._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -166,10 +167,10 @@ export const adminHackathonsRoutes = new Elysia({ prefix: "/hackathons" })
                 publish(`hackathon-intermission-${updated.slug}`, body.intermission);
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

@@ -1,8 +1,9 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { fieldUpdateError } from "../../lib/permissions";
-import { LinkSchema, LinkInputSchema, LinksListResponseSchema } from "../../repositories/types";
+import { LinkSchema, LinkInputSchema, LinksListResponseSchema, ReturnLinkSchema } from "../../repositories/types";
 
 // Using types from repositories to avoid duplication
 const AdminLinkSchema = t.Composite([LinkSchema, t.Object({ _id: t.String() })]);
@@ -29,7 +30,7 @@ export const adminLinksRoutes = new Elysia({ prefix: "/links" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(ReturnLinkSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString()
                 }))
@@ -71,10 +72,10 @@ export const adminLinksRoutes = new Elysia({ prefix: "/links" })
             const { linkRepository } = db.getRepositories();
             const link = await linkRepository.create(body, user!.id);
 
-            return {
+            return withoutNulls({
                 ...link,
                 _id: link._id.toString()
-            };
+            });
         },
         {
             body: LinkInputSchema,
@@ -103,10 +104,10 @@ export const adminLinksRoutes = new Elysia({ prefix: "/links" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...link,
                 _id: link._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -137,10 +138,10 @@ export const adminLinksRoutes = new Elysia({ prefix: "/links" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { fieldUpdateError } from "../../lib/permissions";
 import { TeamSchema, type Team } from "../../repositories/types";
@@ -60,7 +61,7 @@ export const adminTeamsRoutes = new Elysia({ prefix: "/teams" })
 
             return {
                 ...data,
-                items: data.items.map(toResponse)
+                items: validItems(AdminTeamSchema, data.items, toResponse)
             };
         },
         {

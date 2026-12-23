@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../../lib/db";
+import { validItems, withoutNulls } from "../../../lib/response";
 import { permissionsPlugin } from "../../../plugins/permissions";
 import { fieldUpdateError } from "../../../lib/permissions";
 import { TrackSchema } from "../../../repositories/types";
@@ -44,7 +45,7 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminTrackResponseSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString(),
                     hackathonId: item.hackathonId.toString()
@@ -83,11 +84,11 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
 
             const { trackRepository } = db.getRepositories();
             const track = await trackRepository.create({ ...body, hackathonId: id }, user!.id);
-            return {
+            return withoutNulls({
                 ...track,
                 _id: track._id.toString(),
                 hackathonId: track.hackathonId.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -117,11 +118,11 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...track,
                 _id: track._id.toString(),
                 hackathonId: track.hackathonId.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String(), trackId: t.String() }),
@@ -154,11 +155,11 @@ export const adminTracksRoutes = new Elysia({ prefix: "/:id/tracks" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString(),
                 hackathonId: updated.hackathonId.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String(), trackId: t.String() }),

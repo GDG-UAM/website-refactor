@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { fieldUpdateError } from "../../lib/permissions";
 import type { ArticleType, ArticleStatus } from "../../repositories/types";
@@ -65,7 +66,7 @@ export const adminArticlesRoutes = new Elysia({ prefix: "/articles" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminArticleSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString()
                 }))
@@ -105,10 +106,10 @@ export const adminArticlesRoutes = new Elysia({ prefix: "/articles" })
 
             const { articleRepository } = db.getRepositories();
             const article = await articleRepository.create(body as any, user!.id);
-            return {
+            return withoutNulls({
                 ...article,
                 _id: article._id.toString()
-            };
+            });
         },
         {
             body: CreateArticleSchema,
@@ -137,10 +138,10 @@ export const adminArticlesRoutes = new Elysia({ prefix: "/articles" })
                 return { error: "Forbidden" };
             }
 
-            return {
+            return withoutNulls({
                 ...article,
                 _id: article._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -190,10 +191,10 @@ export const adminArticlesRoutes = new Elysia({ prefix: "/articles" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

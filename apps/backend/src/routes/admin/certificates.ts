@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../../lib/db";
+import { validItems, withoutNulls } from "../../lib/response";
 import { permissionsPlugin } from "../../plugins/permissions";
 import { CertificateSchema, CertificateTemplateSchema, CertificateRecipientSchema } from "../../repositories/types";
 
@@ -62,7 +63,7 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminCertificateResponseSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString(),
                     templateId: item.templateId?.toString()
@@ -105,11 +106,11 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
             const { certificateRepository } = db.getRepositories();
             const certificate = await certificateRepository.create(body as any, user!.id);
 
-            return {
+            return withoutNulls({
                 ...certificate,
                 _id: certificate._id.toString(),
                 templateId: certificate.templateId?.toString()
-            };
+            });
         },
         {
             body: CreateCertificateSchema,
@@ -138,11 +139,11 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...certificate,
                 _id: certificate._id.toString(),
                 templateId: certificate.templateId?.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -172,11 +173,11 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString(),
                 templateId: updated.templateId?.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -244,7 +245,7 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
 
             return {
                 ...data,
-                items: data.items.map((item) => ({
+                items: validItems(AdminCertificateTemplateResponseSchema, data.items, (item) => ({
                     ...item,
                     _id: item._id.toString(),
                     hackathonId: item.hackathonId?.toString(),
@@ -291,12 +292,12 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...template,
                 _id: template._id.toString(),
                 hackathonId: template.hackathonId?.toString(),
                 teamId: template.teamId?.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),
@@ -321,12 +322,12 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
             const { certificateTemplateRepository } = db.getRepositories();
             const template = await certificateTemplateRepository.create(body as any, user!.id);
 
-            return {
+            return withoutNulls({
                 ...template,
                 _id: template._id.toString(),
                 hackathonId: template.hackathonId?.toString(),
                 teamId: template.teamId?.toString()
-            };
+            });
         },
         {
             body: CreateCertificateTemplateSchema,
@@ -367,12 +368,12 @@ export const adminCertificatesRoutes = new Elysia({ prefix: "/certificates" })
                 return { error: "Not found" };
             }
 
-            return {
+            return withoutNulls({
                 ...updated,
                 _id: updated._id.toString(),
                 hackathonId: updated.hackathonId?.toString(),
                 teamId: updated.teamId?.toString()
-            };
+            });
         },
         {
             params: t.Object({ id: t.String() }),

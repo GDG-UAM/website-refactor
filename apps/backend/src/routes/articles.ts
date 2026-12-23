@@ -1,5 +1,6 @@
 import { Elysia, t } from "elysia";
 import db from "../lib/db";
+import { validItems, withoutNulls } from "../lib/response";
 import { localePlugin } from "../plugins/locale";
 import type { ArticleType } from "../repositories/types";
 import type { ArticleSortTypes } from "../repositories/ArticleRepository";
@@ -52,14 +53,14 @@ export const articlesRoutes = new Elysia({ prefix: "/articles" })
             });
 
             // Map each item to localized version
-            const items = data.items.map((item) => {
+            const items = validItems(ReducedLocalizedArticleSchema, data.items, (item) => {
                 const l = locale;
-                return {
+                return withoutNulls({
                     ...item,
                     _id: item._id.toString(),
                     title: item.title[l] || item.title["es"] || Object.values(item.title)[0] || "",
                     excerpt: item.excerpt ? item.excerpt[l] || item.excerpt["es"] || Object.values(item.excerpt)[0] || "" : ""
-                };
+                });
             });
 
             return { ...data, items };
@@ -100,13 +101,13 @@ export const articlesRoutes = new Elysia({ prefix: "/articles" })
             trackView(request.headers, `article:${article._id}`, () => articleRepository.incrementViews(article._id));
 
             const l = locale;
-            return {
+            return withoutNulls({
                 ...article,
                 _id: article._id.toString(),
                 title: article.title[l] || article.title["es"] || Object.values(article.title)[0] || "",
                 excerpt: article.excerpt ? article.excerpt[l] || article.excerpt["es"] || Object.values(article.excerpt)[0] || "" : "",
                 content: article.content[l] || article.content["es"] || Object.values(article.content)[0] || ""
-            };
+            });
         },
         {
             params: t.Object({ slug: t.String() }),
