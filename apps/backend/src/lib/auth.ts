@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth/minimal";
 import { admin } from "better-auth/plugins";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { client } from "./db";
-import { redis } from "./redis";
+import { increment, redis } from "./redis";
 import { ObjectId } from "mongodb";
 
 // Key prefix for tracking which session keys belong to which user
@@ -317,6 +317,11 @@ export const auth = betterAuth({
                       const cached = await redis.get(key);
                       return cached || null;
                   },
+                  getAndDelete: async (key) => {
+                      const results = await redis.multi().get(key).del(key).exec();
+                      return results?.[0]?.[1] ?? null;
+                  },
+                  increment,
                   set: async (key, value, ttl) => {
                       if (ttl) {
                           await redis.set(key, value, "EX", ttl);
@@ -355,9 +360,11 @@ export const auth = betterAuth({
                     authorize: () => ({ success: false, error: "Not authorized" }),
                     statements: {}
                 },
-                // Organizers edit users through /api/admin/users, which doesn't let them go beyond their own permissions
+                // Organizers can only impersonate. They edit users through /api/admin/users, which doesn't let them go beyond their
+                // own permissions, while these endpoints would let them set any role or password
                 organizer: {
-                    authorize: () => ({ success: false, error: "Not authorized" }),
+                    authorize: (request: object) =>
+                        JSON.stringify(request) === '{"user":["impersonate"]}' ? { success: true } : { success: false, error: "Not authorized" },
                     statements: {}
                 },
                 admin: {

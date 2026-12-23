@@ -21,6 +21,13 @@ redis.on("connect", () => {
     console.log(`[Redis] Connected to ${redis.options.host}:${redis.options.port}`);
 });
 
+/** Adds one to a counter that disappears `ttl` seconds after its first use. */
+export async function increment(key: string, ttl: number): Promise<number> {
+    const count = await redis.incr(key);
+    if (count === 1) await redis.expire(key, ttl);
+    return count;
+}
+
 /**
  * Helper to get a key with the internal prefix already applied by ioredis
  * Note: ioredis automatically handles the prefix if configured in the constructor

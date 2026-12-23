@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 import path from "path";
-import { paraglide } from "@inlang/paraglide-next/plugin";
 import { withSentryConfig } from "@sentry/nextjs";
 import { IMAGE_HOSTS } from "./src/lib/imageHosts";
 
@@ -29,15 +28,7 @@ const nextConfig: NextConfig = {
     outputFileTracingRoot: path.join(__dirname, "../../")
 };
 
-const config = paraglide({
-    paraglide: {
-        project: "./project.inlang",
-        outdir: "./src/paraglide"
-    },
-    ...nextConfig
-});
-
-export default withSentryConfig(config, {
+export default withSentryConfig(nextConfig, {
     // For all available options, see:
     // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 
