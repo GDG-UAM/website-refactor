@@ -38,7 +38,7 @@ export const Lockup = styled.div`
     @keyframes reveal {
         to {
             opacity: 1;
-            transform: translateY(-30) scale(1);
+            transform: none;
         }
     }
 `;

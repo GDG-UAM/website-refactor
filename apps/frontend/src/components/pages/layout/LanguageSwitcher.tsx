@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { setLocale, getLocale, locales as availableLanguageTags } from "#/paraglide/runtime";
+import { getLocale, locales as availableLanguageTags } from "#/paraglide/runtime";
+import { changeLocale } from "#/lib/locale";
 import * as m from "#/paraglide/messages";
 import { useSession } from "#/providers/SessionProvider";
 import { useAITranslation } from "#/components/ai/translation/AITranslationProvider";
@@ -44,15 +45,13 @@ type Availability = "available" | "downloadable" | "downloading" | "unavailable"
 
 interface Props {
     onCloseMobileNav?: () => void;
-    initialLocale?: string;
 }
 
-function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
+function LanguageSwitcher({ onCloseMobileNav }: Props) {
     const locale = getLocale();
     const { data: session } = useSession();
     const { active: aiActive, supported: aiSupported, enable: enableAi, disable, targetLang: aiTarget, isBusy: aiBusy } = useAITranslation();
     const [langOpen, setLangOpen] = useState(false);
-    const [displayLocale, setDisplayLocale] = useState(initialLocale || locale);
     const [isMounted, setIsMounted] = useState(false);
     const [search, setSearch] = useState("");
     const [aiPickerOpen, setAiPickerOpen] = useState(false);
@@ -88,7 +87,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
     const flagUrl =
         aiActive && aiTarget
             ? `https://hatscripts.github.io/circle-flags/flags/language/${aiTarget}.svg`
-            : `https://hatscripts.github.io/circle-flags/flags/language/${displayLocale}.svg`;
+            : `https://hatscripts.github.io/circle-flags/flags/language/${locale}.svg`;
 
     const renderLangLabel = useCallback((label: string, forceShowNative?: boolean) => {
         const m = label.match(/^(.*)\s*\((.*)\)\s*$/);
@@ -114,10 +113,6 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
         return () => document.removeEventListener("mousedown", handleClick);
     }, []);
     useEffect(() => {
-        if (locale !== displayLocale) setDisplayLocale(locale);
-    }, [locale, displayLocale]);
-
-    useEffect(() => {
         setIsMounted(true);
     }, []);
 
@@ -138,7 +133,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
             try {
                 await enableAi({
                     targetLang: code,
-                    sourceLang: displayLocale,
+                    sourceLang: locale,
                     save: opts?.save
                 });
                 if (prevStatus !== "available" && prevStatus !== "unavailable") {
@@ -161,7 +156,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                 throw e;
             }
         },
-        [aiSupported, aiUiEnabled, enableAi, displayLocale, availMap, onCloseMobileNav]
+        [aiSupported, aiUiEnabled, enableAi, locale, availMap, onCloseMobileNav]
     );
 
     // Initial capability probe: only enables AI UI after a successful translate() sanity check when availability reports 'available'.
@@ -270,7 +265,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                 if (availMap.has(l.code)) continue;
                 try {
                     const available = await g.Translator.availability({
-                        sourceLanguage: displayLocale,
+                        sourceLanguage: locale,
                         targetLanguage: l.code
                     });
                     updates.set(l.code, available);
@@ -288,7 +283,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
         return () => {
             cancelled = true;
         };
-    }, [aiUiEnabled, aiPickerOpen, baseCandidates, displayLocale, availMap, manualLocalesSet]);
+    }, [aiUiEnabled, aiPickerOpen, baseCandidates, locale, availMap, manualLocalesSet]);
 
     useEffect(() => {
         let cancelled = false;
@@ -313,7 +308,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                     transitional.map(async (code) => {
                         try {
                             const st = await availability({
-                                sourceLanguage: displayLocale,
+                                sourceLanguage: locale,
                                 targetLanguage: code
                             });
                             return [code, st] as const;
@@ -334,25 +329,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
         return () => {
             cancelled = true;
         };
-    }, [aiBusy, aiUiEnabled, availMap, displayLocale]);
-
-    useEffect(() => {
-        if (initializedRef.current) return;
-        if (typeof window === "undefined") return;
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const paramLang = params.get("lang") || "";
-            if (paramLang && manualLocalesSet.has(paramLang)) {
-                if (aiActive) disable();
-                setDisplayLocale(paramLang as typeof locale);
-                try {
-                    document.cookie = `PARAGLIDE_LOCALE=${paramLang}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=lax`;
-                } catch {}
-                setTimeout(() => setLocale(paramLang as typeof locale), 0);
-                initializedRef.current = true;
-            }
-        } catch {}
-    }, [manualLocalesSet, aiActive, disable]);
+    }, [aiBusy, aiUiEnabled, availMap, locale]);
 
     useEffect(() => {
         if (initializedRef.current) return;
@@ -381,7 +358,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
             if (typeof availabilityFn === "function") {
                 try {
                     status = await availabilityFn({
-                        sourceLanguage: displayLocale,
+                        sourceLanguage: locale,
                         targetLanguage: desired
                     });
                 } catch {
@@ -401,17 +378,10 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                 }
             } else {
                 if (aiActive) disable();
-                if (displayLocale !== defaultManual) {
-                    setDisplayLocale(defaultManual as typeof locale);
-                    try {
-                        document.cookie = `PARAGLIDE_LOCALE=${defaultManual}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=lax`;
-                    } catch {}
-                    setTimeout(() => setLocale(defaultManual), 0);
-                }
                 initializedRef.current = true;
             }
         })();
-    }, [aiUiEnabled, sanityChecked, selectAiLanguage, displayLocale, defaultManual, manualLocalesSet, aiActive, disable]);
+    }, [aiUiEnabled, sanityChecked, selectAiLanguage, locale, manualLocalesSet, aiActive, disable]);
 
     return (
         <LangDropdown ref={langRefMobile}>
@@ -422,7 +392,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                         <FlagImg src={flagUrl} alt={`${aiTarget} flag`} />
                     </>
                 ) : (
-                    <FlagImg src={flagUrl} alt={`${displayLocale} flag`} />
+                    <FlagImg src={flagUrl} alt={`${locale} flag`} />
                 )}
                 <ChevronDown />
             </LangButton>
@@ -439,14 +409,7 @@ function LanguageSwitcher({ onCloseMobileNav, initialLocale }: Props) {
                                 try {
                                     localStorage.removeItem("ai-target-lang");
                                 } catch {}
-                                setDisplayLocale(code as typeof locale);
-                                // First set the cookie so subsequent requests see it
-                                try {
-                                    document.cookie = `PARAGLIDE_LOCALE=${code}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=lax`;
-                                } catch {}
-                                // Set locale and reload page to apply translations
-                                setLocale(code as typeof locale);
-                                window.location.reload();
+                                changeLocale(code as typeof locale);
                             }}
                         >
                             <FlagImg src={`https://hatscripts.github.io/circle-flags/flags/language/${code}.svg`} alt={`${code} flag`} />

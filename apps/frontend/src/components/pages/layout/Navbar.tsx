@@ -3,8 +3,9 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import "#/lib/locale";
 import * as m from "#/paraglide/messages";
-import { getLocale, setLocale, locales as availableLocales } from "#/paraglide/runtime";
+import { getLocale } from "#/paraglide/runtime";
 import { CollapsableMenuButton } from "#/components/Buttons";
 import { AITranslationBanner } from "#/components/ai/translation/AITranslationBanner";
 import { useAITranslation } from "#/components/ai/translation/AITranslationProvider";
@@ -23,6 +24,7 @@ import {
     NavLinkDiv,
     Overlay
 } from "./Navbar.styles";
+import { LinkPending } from "#/components/LinkPending";
 import LanguageSwitcher from "./LanguageSwitcher";
 import UserMenu from "./UserMenu";
 import { useSession } from "#/providers/SessionProvider";
@@ -53,11 +55,10 @@ function useLocaleLabels() {
     return { labels, locale } as const;
 }
 
-export default function Navbar({ locale: initialLocale }: { locale?: (typeof availableLocales)[number] }) {
+export default function Navbar() {
     const { data: session } = useSession();
     const isLoggedIn = !!session?.user;
     const pathname = usePathname();
-    setLocale(initialLocale || "en");
     const { labels } = useLocaleLabels();
     const [open, setOpen] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
@@ -112,6 +113,7 @@ export default function Navbar({ locale: initialLocale }: { locale?: (typeof ava
                         <NavItem role="none" key={it.key}>
                             <NavLinkA role="menuitem" href={it.href} $active={active} onClick={() => setOpen(false)}>
                                 {it.label}
+                                <LinkPending />
                             </NavLinkA>
                         </NavItem>
                     );
@@ -148,6 +150,7 @@ export default function Navbar({ locale: initialLocale }: { locale?: (typeof ava
                                 <NavItem role="none" key={it.key}>
                                     <NavLinkA role="menuitem" href={it.href} $active={active}>
                                         {it.label}
+                                        <LinkPending />
                                     </NavLinkA>
                                 </NavItem>
                             );
@@ -159,7 +162,7 @@ export default function Navbar({ locale: initialLocale }: { locale?: (typeof ava
                         <CollapsableMenuWrapper>
                             <CollapsableMenuButton onClick={() => setOpen((v) => !v)} iconSize={18} dontUseContext />
                         </CollapsableMenuWrapper>
-                        <LanguageSwitcher onCloseMobileNav={() => setOpen(false)} initialLocale={initialLocale} />
+                        <LanguageSwitcher onCloseMobileNav={() => setOpen(false)} />
                         <UserMenu />
                     </Actions>
                 </Inner>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
-import { cookies } from "next/headers";
+import { connection } from "next/server";
+import "#/lib/locale";
+import { getLocale } from "#/paraglide/runtime";
 import { ButtonProvider } from "#/components/Buttons";
 import { ToastProvider } from "#/components/Toast";
 import { AITranslationProvider } from "#/components/ai/translation/AITranslationProvider";
@@ -13,12 +14,12 @@ import Navbar from "#/components/pages/layout/Navbar";
 import { SessionProvider } from "#/providers/SessionProvider";
 import { PermissionProvider } from "#/providers/PermissionsProvider";
 import { SettingsProvider } from "#/providers/SettingsProvider";
-import { setLocale, locales as availableLanguageTags } from "#/paraglide/runtime";
 import { CustomThemeProvider } from "#/providers/ThemeProvider";
 import { ArticlesProvider } from "#/providers/ArticlesProvider";
 import { EventsProvider } from "#/providers/EventsProvider";
 import { getServerSession } from "#/lib/auth-server";
-import { AccessibilityAttributes, accessibilityScript } from "#/components/AccessibilityAttributes";
+import { AccessibilityAttributes } from "#/components/AccessibilityAttributes";
+import { accessibilityScript } from "#/lib/accessibilityScript";
 import { ImpersonationPill } from "#/components/ImpersonationPill";
 
 // Self-hosted (latin subset) so builds never depend on Google Fonts (see vercel/next.js#99114)
@@ -40,21 +41,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const cookieStore = await cookies();
-    const locale = (cookieStore.get("PARAGLIDE_LOCALE")?.value as any) || "en";
-
-    // Set paraglide locale for server-side rendering of client components
-    if (availableLanguageTags.includes(locale)) {
-        setLocale(locale);
-    }
+    // Every page depends on who asks for it (language and session), so none can be generated at build time
+    await connection();
 
     // Fetch session server-side for faster initial load
     const { data: session } = await getServerSession();
+    const locale = getLocale();
 
     return (
         <html lang={locale} className={`${openSans.className} ${poppins.className} ${roboto.className} ${lexend.className}`} suppressHydrationWarning>
             <body>
-                <Script id="accessibility-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: accessibilityScript }} />
+                <script dangerouslySetInnerHTML={{ __html: accessibilityScript }} />
                 <StyledComponentsRegistry>
                     <SessionProvider initialSession={session}>
                         <PermissionProvider>
@@ -66,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                                                 <AccessibilityAttributes />
                                                 <CustomThemeProvider>
                                                     <AITranslationProvider sourceLang={locale}>
-                                                        <Navbar locale={locale} />
+                                                        <Navbar />
                                                         <main>{children}</main>
                                                         <Footer />
                                                         <ImpersonationPill />

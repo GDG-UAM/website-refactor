@@ -33,21 +33,17 @@ export function middleware(request: NextRequest) {
         return NextResponse.redirect(`https://${host.split(":")[0]}${pathname}${search}`, 308);
     }
 
+    const isSupported = (lang?: string | null) => lang === "en" || lang === "es";
     const cookieLang = request.cookies.get("PARAGLIDE_LOCALE")?.value;
+    const paramLang = request.nextUrl.searchParams.get("lang");
 
-    // If cookie exists and is valid, use it
-    if (cookieLang && ["en", "es"].includes(cookieLang)) {
-        return NextResponse.next();
-    }
-
-    // Otherwise, determine from Accept-Language header
-    const acceptLanguage = request.headers.get("accept-language");
-    const bestLang = getBestMatchingLanguage(acceptLanguage);
-
+    // ?lang= in the address wins, then the cookie, then the browser's language
+    const lang = isSupported(paramLang) ? paramLang! : isSupported(cookieLang) ? cookieLang! : getBestMatchingLanguage(request.headers.get("accept-language"));
     const response = NextResponse.next();
+    if (lang === cookieLang) return response;
 
-    // Set cookie with the determined language
-    response.cookies.set("PARAGLIDE_LOCALE", bestLang, {
+    // Also seen by this same request, so the page already comes out in this language
+    response.cookies.set("PARAGLIDE_LOCALE", lang, {
         path: "/",
         maxAge: 60 * 60 * 24 * 365 // 1 year
     });

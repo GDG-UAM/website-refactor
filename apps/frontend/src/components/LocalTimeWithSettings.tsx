@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useSettings } from "#/providers/SettingsProvider";
 import * as m from "#/paraglide/messages";
 import { getLocale } from "#/paraglide/runtime";
@@ -13,13 +14,27 @@ type Props = {
     timeZone?: string;
 };
 
+const subscribe = () => () => {};
+
+/**
+ * The visitor's time zone. The server can't know it, so the first render uses Madrid's: if the text changed between the
+ * server and the browser, React would throw away the page and draw it again.
+ */
+const useTimeZone = () =>
+    useSyncExternalStore(
+        subscribe,
+        () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+        () => "Europe/Madrid"
+    );
+
 export default function LocalTimeWithSettings({ iso, dateOnly = true, compact = false, fullMonth = false, locale: propLocale, timeZone: propTimeZone }: Props) {
     const { settings } = useSettings();
     const hour12 = (settings.general.timeFormat ?? "24h") === "12h";
+    const visitorTimeZone = useTimeZone();
+    const timeZone = propTimeZone ?? visitorTimeZone;
+    const locale = propLocale ?? getLocale();
 
     if (compact) {
-        const locale = propLocale;
-        const timeZone = propTimeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "Europe/Madrid";
         const d = new Date(iso);
         const dow = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone }).format(d);
         const day = new Intl.DateTimeFormat(locale, { day: "2-digit", timeZone }).format(d);
@@ -39,8 +54,6 @@ export default function LocalTimeWithSettings({ iso, dateOnly = true, compact = 
     }
 
     // Format as "2 nov 2025, 09:00"
-    const locale = propLocale ?? getLocale();
-    const timeZone = propTimeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "Europe/Madrid";
     const d = new Date(iso);
 
     // Get day (without leading zero)

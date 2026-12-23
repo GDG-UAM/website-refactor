@@ -3,6 +3,7 @@
 import { memo, useMemo } from "react";
 import Link from "next/link";
 import Image from "#/components/RemoteImage";
+import { LinkPending } from "#/components/LinkPending";
 import { ArticleType, Article } from "#/providers/ArticlesProvider";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import { blurHashToDataURL, isValidBlurHash } from "#/lib/utils/blurhashClient";
@@ -69,6 +70,7 @@ function ArticleCardImpl({ type, article, skeleton }: ArticleCardProps) {
                             placeholder={blurDataURL ? "blur" : "empty"}
                             blurDataURL={blurDataURL}
                         />
+                        <LinkPending />
                     </Link>
                 ) : null}
             </ImageWrapper>
@@ -115,6 +117,7 @@ function ArticleCardImpl({ type, article, skeleton }: ArticleCardProps) {
                         </Description>
                     )}
                 </Content>
+                <LinkPending />
             </Link>
         </Card>
     );

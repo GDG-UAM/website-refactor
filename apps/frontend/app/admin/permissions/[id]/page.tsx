@@ -5,7 +5,7 @@ import { api } from "#/lib/eden";
 import { useEffect, useState } from "react";
 import { useParams, notFound } from "next/navigation";
 import { newErrorToast } from "#/components/Toast";
-import Loading from "#app/loading.tsx";
+import Loading from "#/components/Loading";
 
 export default function Page() {
     const { id } = useParams() as { id: string };

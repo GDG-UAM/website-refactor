@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { LoadingContainer, Loader } from "./loading.styles";
+import { LoadingContainer, Loader } from "./Loading.styles";
 
 const Loading: React.FC = () => {
     return (

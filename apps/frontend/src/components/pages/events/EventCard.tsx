@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import Image from "#/components/RemoteImage";
+import { LinkPending } from "#/components/LinkPending";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import { EventItem } from "#/providers/EventsProvider";
 import { ShareButton } from "#/components/Buttons";
@@ -70,6 +71,7 @@ export function EventCard({ event, skeleton, onShare }: EventCardProps) {
                             placeholder={blurDataURL ? "blur" : "empty"}
                             blurDataURL={blurDataURL}
                         />
+                        <LinkPending />
                     </Link>
                 ) : null}
             </ImageWrapper>
@@ -121,6 +123,7 @@ export function EventCard({ event, skeleton, onShare }: EventCardProps) {
                         )}
                     </Meta>
                 </Content>
+                <LinkPending />
             </Link>
         </Card>
     );
