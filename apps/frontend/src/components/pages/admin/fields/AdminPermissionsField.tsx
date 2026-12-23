@@ -69,7 +69,7 @@ const getExplorerLevels = (resource: string): ExplorerLevel[] => {
     const levels: ExplorerLevel[] = [];
 
     let currentChildren: any = RESOURCE_TREE;
-    let pathAcc: string[] = [];
+    const pathAcc: string[] = [];
 
     // Level 0: Root nodes
     levels.push({

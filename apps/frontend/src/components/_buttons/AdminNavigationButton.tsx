@@ -46,7 +46,7 @@ export const AdminNavigationButton: React.FC<
     }
 > = ({ type, ariaLabel, color = "primary", ...props }) => {
     return (
-        // @ts-ignore
+        // @ts-expect-error: the key is built here, so its type isn't known
         <CustomButton path={AdminButtonPaths[type]} color={color} ariaLabel={ariaLabel ?? m[`admin.navigation.${type}`]()} justify="flex-start" {...props} />
     );
 };

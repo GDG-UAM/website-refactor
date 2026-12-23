@@ -45,19 +45,17 @@ export function AdminHackathonsFormPage({ id, initialData }: AdminHackathonsForm
     const [submitting, setSubmitting] = useState(false);
     const isEdit = !!id;
 
-    if (isEdit) {
-        useRegisterBreadcrumbs(
-            data.title
-                ? [
-                      {
-                          label: data.title,
-                          href: `/admin/hackathons/edit/${id}`,
-                          warning: initialData?.isActive === false ? m["admin.hackathons.form.deletedWarning"]() : undefined
-                      }
-                  ]
-                : []
-        );
-    }
+    useRegisterBreadcrumbs(
+        isEdit && data.title
+            ? [
+                  {
+                      label: data.title,
+                      href: `/admin/hackathons/edit/${id}`,
+                      warning: initialData?.isActive === false ? m["admin.hackathons.form.deletedWarning"]() : undefined
+                  }
+              ]
+            : []
+    );
 
     const fields: FieldConfig<HackathonFormData>[] = [
         {

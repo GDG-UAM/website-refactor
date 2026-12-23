@@ -42,19 +42,17 @@ export function AdminTrackFormPage({ hackathonId, trackId, initialData, hackatho
     const resource = isCreate ? resourceBase : `${resourceBase}.${trackId}`;
     const isEdit = !!trackId;
 
-    if (isEdit) {
-        useRegisterBreadcrumbs(
-            data.name
-                ? [
-                      {
-                          label: data.name,
-                          href: `/admin/hackathons/${hackathonId}/tracks/${trackId}`,
-                          warning: initialData?.isActive === false ? m["admin.hackathons.tracks.deletedWarning"]() : undefined
-                      }
-                  ]
-                : []
-        );
-    }
+    useRegisterBreadcrumbs(
+        isEdit && data.name
+            ? [
+                  {
+                      label: data.name,
+                      href: `/admin/hackathons/${hackathonId}/tracks/${trackId}`,
+                      warning: initialData?.isActive === false ? m["admin.hackathons.tracks.deletedWarning"]() : undefined
+                  }
+              ]
+            : []
+    );
 
     const fields: FieldConfig<TrackFormData>[] = [
         {

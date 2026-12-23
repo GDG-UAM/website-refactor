@@ -120,9 +120,9 @@ function SvgIcon({ path, viewBox = "0 -960 960 960", isPathElement }: Icon) {
 }
 
 function LinkCard({ item }: { item: LinkItem }) {
-    // @ts-ignore
+    // @ts-expect-error: the key is built here, so its type isn't known
     const title: string = m[`links.items.${item.key}.title`]();
-    // @ts-ignore
+    // @ts-expect-error: the key is built here, so its type isn't known
     const description: string = m[`links.items.${item.key}.description`]();
 
     const content = (

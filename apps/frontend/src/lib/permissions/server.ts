@@ -29,7 +29,7 @@ export async function enforcePathAccess(currentPath: string) {
     const { ability } = buildAbilityForUser(session?.data?.user);
 
     const fullOriginalPath = currentPath.split("/").filter(Boolean);
-    let pathParts = [...fullOriginalPath];
+    const pathParts = [...fullOriginalPath];
     let attempts = 0;
     const maxAttempts = 10;
 

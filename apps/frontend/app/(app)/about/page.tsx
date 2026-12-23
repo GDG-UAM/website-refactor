@@ -193,9 +193,9 @@ export default function AboutPage() {
                     <Grid variants={containerVariants}>
                         {Array.from({ length: 4 }, (_, index) => (
                             <InfoCard key={index} color={missionColors[index]}>
-                                {/* @ts-ignore */}
+                                {/* @ts-expect-error: the key is built here, so its type isn't known */}
                                 <CardTitle>{m[`about.mission._${index}.title`]()}</CardTitle>
-                                {/* @ts-ignore */}
+                                {/* @ts-expect-error: the key is built here, so its type isn't known */}
                                 <CardText>{m[`about.mission._${index}.text`]()}</CardText>
                             </InfoCard>
                         ))}
@@ -209,9 +209,9 @@ export default function AboutPage() {
                     <Grid variants={containerVariants}>
                         {Array.from({ length: 4 }, (_, index) => (
                             <InfoCard key={index} color={whatWeDoColors[index]}>
-                                {/* @ts-ignore */}
+                                {/* @ts-expect-error: the key is built here, so its type isn't known */}
                                 <CardTitle>{m[`about.whatWeDo._${index}.title`]()}</CardTitle>
-                                {/* @ts-ignore */}
+                                {/* @ts-expect-error: the key is built here, so its type isn't known */}
                                 <CardText>{m[`about.whatWeDo._${index}.description`]()}</CardText>
                             </InfoCard>
                         ))}

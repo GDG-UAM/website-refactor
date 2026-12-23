@@ -51,19 +51,17 @@ export function AdminTeamsFormPage({ hackathonId, id, initialData }: AdminTeamsF
         loadTracks();
     }, [loadTracks]);
 
-    if (isEdit) {
-        useRegisterBreadcrumbs(
-            data.name
-                ? [
-                      {
-                          label: data.name,
-                          href: `/admin/hackathons/${hackathonId}/teams/${id}`,
-                          warning: initialData?.isActive === false ? m["admin.hackathons.teams.deletedWarning"]() : undefined
-                      }
-                  ]
-                : []
-        );
-    }
+    useRegisterBreadcrumbs(
+        isEdit && data.name
+            ? [
+                  {
+                      label: data.name,
+                      href: `/admin/hackathons/${hackathonId}/teams/${id}`,
+                      warning: initialData?.isActive === false ? m["admin.hackathons.teams.deletedWarning"]() : undefined
+                  }
+              ]
+            : []
+    );
 
     const fields: FieldConfig<TeamFormData>[] = [
         {

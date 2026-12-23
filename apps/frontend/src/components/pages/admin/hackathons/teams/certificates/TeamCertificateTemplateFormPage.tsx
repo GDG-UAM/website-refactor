@@ -96,15 +96,17 @@ export function TeamCertificateTemplateFormPage({ hackathonId, teamId, templateI
         setData(newData);
     };
 
-    if (isEdit && initialData) {
-        useRegisterBreadcrumbs([
-            {
-                label: m[`admin.certificates.types.${initialData.type as CertificateType}`](),
-                href: `${baseUrl}/${templateId}`,
-                warning: !initialData.isActive ? m["admin.hackathons.teams.certificates.deletedWarning"]() : undefined
-            }
-        ]);
-    }
+    useRegisterBreadcrumbs(
+        isEdit && initialData
+            ? [
+                  {
+                      label: m[`admin.certificates.types.${initialData.type as CertificateType}`](),
+                      href: `${baseUrl}/${templateId}`,
+                      warning: !initialData.isActive ? m["admin.hackathons.teams.certificates.deletedWarning"]() : undefined
+                  }
+              ]
+            : []
+    );
 
     const getExtraFields = (): FieldConfig<TemplateFormData>[] => {
         const extra: FieldConfig<TemplateFormData>[] = [];

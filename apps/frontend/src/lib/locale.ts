@@ -13,9 +13,9 @@ let getPageLocale: () => string | undefined;
 if (typeof window === "undefined") {
     // ponytail: Next internals, because cookies() is async and doesn't work in client components. If an update moves this file the
     // build fails; the alternative is passing the locale to every message
+    type Storage = typeof import("next/dist/server/app-render/work-unit-async-storage.external");
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { workUnitAsyncStorage } =
-        require("next/dist/server/app-render/work-unit-async-storage.external") as typeof import("next/dist/server/app-render/work-unit-async-storage.external");
+    const { workUnitAsyncStorage }: Storage = require("next/dist/server/app-render/work-unit-async-storage.external");
     getPageLocale = () => {
         const store = workUnitAsyncStorage.getStore();
         return store?.type === "request" ? store.cookies.get(cookieName)?.value : undefined;

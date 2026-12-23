@@ -15,16 +15,16 @@ const TeamInfo = styled.div`
     margin-bottom: 40px;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    
-    h3 { 
-        margin-bottom: 16px; 
+
+    h3 {
+        margin-bottom: 16px;
         font-size: 2.2rem;
         font-weight: 900;
         color: var(--text-primary);
         letter-spacing: -0.02em;
     }
-    .description { 
-        color: var(--text-secondary); 
+    .description {
+        color: var(--text-secondary);
         white-space: pre-wrap;
         line-height: 1.7;
         font-size: 1.15rem;
@@ -38,7 +38,9 @@ const EvaluationCard = styled.div`
     margin-bottom: 28px;
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 
     &:hover {
         transform: translateY(-2px);
@@ -149,7 +151,17 @@ interface TeamDetail {
     evaluations: EvaluationDetail[];
 }
 
-export function AdminTeamLeaderboardDetailPage({ hackathonId, trackId, teamId, trackName }: { hackathonId: string, trackId: string, teamId: string, trackName?: string }) {
+export function AdminTeamLeaderboardDetailPage({
+    hackathonId,
+    trackId,
+    teamId,
+    trackName
+}: {
+    hackathonId: string;
+    trackId: string;
+    teamId: string;
+    trackName?: string;
+}) {
     const [data, setData] = useState<TeamDetail | null>(null);
     const [loading, setLoading] = useState(true);
 
@@ -207,7 +219,9 @@ export function AdminTeamLeaderboardDetailPage({ hackathonId, trackId, teamId, t
 
             <InnerContainer>
                 <TeamInfo>
-                    <h3 style={{ marginTop: 0 }} data-no-ai-translate>{data.name}</h3>
+                    <h3 style={{ marginTop: 0 }} data-no-ai-translate>
+                        {data.name}
+                    </h3>
                     <div className="description" data-no-ai-translate>
                         {linkify(data.description)}
                     </div>
@@ -218,21 +232,17 @@ export function AdminTeamLeaderboardDetailPage({ hackathonId, trackId, teamId, t
                 </h2>
 
                 {data.evaluations.length === 0 ? (
-                    <div style={{ textAlign: "center", padding: "40px", opacity: 0.5 }}>
-                        {m["evaluations.notEvaluated"]()}
-                    </div>
+                    <div style={{ textAlign: "center", padding: "40px", opacity: 0.5 }}>{m["evaluations.notEvaluated"]()}</div>
                 ) : (
                     data.evaluations.map((evalItem, idx) => (
                         <EvaluationCard key={idx}>
                             <div className="judge-header">
                                 <div className="judge-info">
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img 
-                                        src={evalItem.judgeImage || "/logo/32x32.webp"} 
-                                        alt={evalItem.judgeName} 
-                                        className="judge-avatar" 
-                                    />
-                                    <div className="judge-name" data-no-ai-translate>{evalItem.judgeName}</div>
+                                    <img src={evalItem.judgeImage || "/logo/32x32.webp"} alt={evalItem.judgeName} className="judge-avatar" />
+                                    <div className="judge-name" data-no-ai-translate>
+                                        {evalItem.judgeName}
+                                    </div>
                                 </div>
                                 <div className="total-score">{evalItem.totalScore.toFixed(2)} ★</div>
                             </div>
@@ -240,7 +250,9 @@ export function AdminTeamLeaderboardDetailPage({ hackathonId, trackId, teamId, t
                             <div className="scores-grid">
                                 {Object.entries(evalItem.scores).map(([criterion, score]) => (
                                     <div className="score-item" key={criterion}>
-                                        <div className="label" data-no-ai-translate>{criterion}</div>
+                                        <div className="label" data-no-ai-translate>
+                                            {criterion}
+                                        </div>
                                         <div className="value">{score} / 5</div>
                                     </div>
                                 ))}
@@ -248,7 +260,7 @@ export function AdminTeamLeaderboardDetailPage({ hackathonId, trackId, teamId, t
 
                             {evalItem.notes && (
                                 <div className="notes" data-no-ai-translate>
-                                    "{evalItem.notes}"
+                                    &quot;{evalItem.notes}&quot;
                                 </div>
                             )}
                         </EvaluationCard>

@@ -31,8 +31,8 @@ import { AdminPermissionsField } from "./fields/AdminPermissionsField";
 
 const getShortLanguageName = (locale: string) => {
     const langKey = `navbar.lang.manualLanguages.${locale}` as keyof typeof m;
-    const fullLangName = typeof m[langKey] === "function" ? (m[langKey] as Function)() : locale.toUpperCase();
-    return (fullLangName as string).split(" (")[0];
+    const fullLangName = typeof m[langKey] === "function" ? (m[langKey] as () => string)() : locale.toUpperCase();
+    return fullLangName.split(" (")[0];
 };
 
 export type FieldConfig<T> = {

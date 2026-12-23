@@ -7,6 +7,7 @@
         "build": "bun run paraglide:compile && next build",
         "start": "next start",
         "type-check": "tsc --noEmit",
+        "lint": "eslint .",
         "paraglide:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide"
     },
     "imports": {

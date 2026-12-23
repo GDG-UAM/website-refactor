@@ -8,7 +8,8 @@
     ],
     "lint-staged": {
         "apps/frontend/**/*.{ts,tsx}": [
-            "bun x prettier --write"
+            "bun x prettier --write",
+            "bun x eslint --fix --config apps/frontend/eslint.config.mjs"
         ],
         "apps/backend/**/*.{ts,tsx}": [
             "bun x prettier --write",

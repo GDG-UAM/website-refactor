@@ -39,9 +39,9 @@ export default function Page() {
                         <FAQ
                             items={Array.from({ length: 4 }).map((_, i) => ({
                                 id: `faq_${i}`,
-                                // @ts-ignore
+                                // @ts-expect-error: the key is built here, so its type isn't known
                                 question: m[`contact.faq.items._${i}.q`](),
-                                // @ts-ignore
+                                // @ts-expect-error: the key is built here, so its type isn't known
                                 answer: m[`contact.faq.items._${i}.a`]()
                             }))}
                         />
