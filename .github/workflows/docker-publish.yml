@@ -9,7 +9,24 @@ env:
     REGISTRY: ghcr.io
 
 jobs:
+    test:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version-file: package.json
+            - run: bun install --frozen-lockfile
+            - run: bun run --cwd apps/frontend paraglide:compile # The type-check needs the generated messages
+            - run: bun x turbo run type-check
+            - run: bun test --cwd packages/permissions
+            - run: bun test --cwd apps/backend
+            - run: bun test --cwd apps/frontend
+
     build-and-push:
+        needs: test
         runs-on: ubuntu-latest
         environment: build
         permissions:

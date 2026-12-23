@@ -3,6 +3,7 @@ import type { Event, EventStatus } from "./types";
 import { escapeRegex, toSlug } from "../lib/utils";
 import { generateBlurHash } from "../lib/blurhash";
 import { processMarkdownSave } from "../lib/markdownImages";
+import { uniqueWhileActive } from "../lib/indexes";
 
 export type EventInput = {
     title: string;
@@ -174,7 +175,7 @@ export class EventRepository {
     }
 
     async createIndexes(): Promise<void> {
-        await this.collection.createIndex({ slug: 1, isActive: 1 }, { unique: true });
+        await uniqueWhileActive(this.collection, { slug: 1 }, "slug_1_isActive_1");
         await this.collection.createIndex({ status: 1, isActive: 1 });
         await this.collection.createIndex({ date: 1 });
         await this.collection.createIndex({ createdBy: 1 });

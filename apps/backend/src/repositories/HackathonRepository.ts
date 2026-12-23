@@ -2,6 +2,7 @@ import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Hackathon } from "./types";
 import { escapeRegex } from "../lib/utils";
 import type { CertificateTemplateRepository } from "./CertificateTemplateRepository";
+import { uniqueWhileActive } from "../lib/indexes";
 
 export type HackathonInput = {
     title: string;
@@ -141,6 +142,7 @@ export class HackathonRepository {
     }
 
     async createIndexes(): Promise<void> {
+        await uniqueWhileActive(this.collection, { slug: 1 });
         await this.collection.createIndex({ date: -1 });
         await this.collection.createIndex({ title: 1 });
         await this.collection.createIndex({ isActive: 1 });

@@ -6,6 +6,7 @@ import RenderMarkdown from "#/components/markdown/RenderMarkdown";
 import { redirect, notFound } from "next/navigation";
 import * as m from "#/paraglide/messages";
 import { serverApi } from "#/lib/eden-server";
+import { dataOrNull } from "#/lib/apiData";
 import { cache } from "react";
 import PageReveal from "#/components/PageReveal";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
@@ -13,11 +14,7 @@ import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 export const revalidate = 60;
 
 const getEventData = cache(async (slug: string) => {
-    const { data, error } = await serverApi.events({ id: slug }).get();
-    if (error) {
-        return null;
-    }
-    return data;
+    return dataOrNull(await serverApi.events({ id: slug }).get());
 });
 
 function isValidSlug(slug: string) {

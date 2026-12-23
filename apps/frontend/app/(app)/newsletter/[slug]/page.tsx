@@ -1,15 +1,12 @@
 import ArticlePage from "#/components/pages/article/ArticlePage";
 import { serverApi } from "#/lib/eden-server";
+import { dataOrNull } from "#/lib/apiData";
 import { buildSectionMetadata } from "#/lib/metadata";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
 const getArticleBySlug = cache(async (slug: string) => {
-    const { data, error } = await serverApi.articles({ slug }).get({ query: { type: "newsletter" } });
-    if (error) {
-        return null;
-    }
-    return data;
+    return dataOrNull(await serverApi.articles({ slug }).get({ query: { type: "newsletter" } }));
 });
 
 function isValidSlug(slug: string) {

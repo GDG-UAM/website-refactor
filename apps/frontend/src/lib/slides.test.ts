@@ -60,10 +60,10 @@ describe("<slides /> in markdown", () => {
 describe("<div style> in markdown", () => {
     it("keeps whitelisted layout styles and drops the rest", async () => {
         const { html } = await renderMarkdown(
-            '<div style="display: flex; gap: 20px; max-width: 400px; margin: 0 auto; position: fixed; background: url(https://evil.example)">\n\nhi\n\n</div>'
+            '<div style="display: flex; gap: 20px; max-width: 400px; margin: 0 auto; cursor: wait; background: url(https://evil.example)">\n\nhi\n\n</div>'
         );
         expect(html).toContain('style="display:flex;gap:20px;max-width:400px;margin:0 auto"');
-        expect(html).not.toContain("fixed");
+        expect(html).not.toContain("cursor");
         expect(html).not.toContain("evil");
     });
 

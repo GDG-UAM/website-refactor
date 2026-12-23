@@ -49,7 +49,8 @@ export const articlesRoutes = new Elysia({ prefix: "/articles" })
                 page,
                 pageSize,
                 sort: (sort as ArticleSortTypes) || "newest",
-                includeInactive: false
+                includeInactive: false,
+                onlyReleased: true
             });
 
             // Map each item to localized version

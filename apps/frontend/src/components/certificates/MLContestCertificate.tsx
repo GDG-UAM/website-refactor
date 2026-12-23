@@ -30,7 +30,7 @@ const RULER_PATH = GRID_XS.map(
 
 const formatPeriod = (period?: CertificateData["period"]): string => {
     try {
-        const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+        const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", month: "short", day: "numeric", year: "numeric" });
         const start = period?.startDate ? new Date(period.startDate) : new Date();
         const end = period?.endDate ? new Date(period.endDate) : undefined;
         return end && end > start ? fmt.formatRange(start, end) : fmt.format(start);

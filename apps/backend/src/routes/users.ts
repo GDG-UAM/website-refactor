@@ -1,4 +1,5 @@
 import { Elysia, t } from "elysia";
+import { BSON } from "mongodb";
 import db from "../lib/db";
 import { permissionsPlugin } from "../plugins/permissions";
 
@@ -60,7 +61,7 @@ export const userRoutes = new Elysia({ prefix: "/users" })
                 }
 
                 // Check permissions: read on users.{userId} or users.*
-                if (!user.showProfilePublicly && ability.cannot("read", `users.${userId}`)) {
+                if (!(user.showProfilePublicly ?? true) && ability.cannot("read", `users.${userId}`)) {
                     set.status = 403;
                     return { error: "Forbidden" };
                 }
@@ -80,6 +81,7 @@ export const userRoutes = new Elysia({ prefix: "/users" })
                     customTags: user.customTags || []
                 };
             } catch (error) {
+                if (BSON.BSONError.isBSONError(error)) throw error; // Malformed id: answered as 404 in index.ts
                 console.error("Error fetching user profile:", error);
                 set.status = 500;
                 return { error: "Internal Server Error" };
@@ -124,7 +126,7 @@ export const userRoutes = new Elysia({ prefix: "/users" })
                 }
 
                 if (
-                    !user.allowMentionBlog &&
+                    !(user.allowMentionBlog ?? true) &&
                     !(ignoreBlogMentions && (ability.can("read", `users.${user._id.toString()}`) || ability.can("read", `admin.users.${user._id.toString()}`)))
                 ) {
                     return { _id: user._id.toString() }; // Found but disallows blog mentions
@@ -136,7 +138,8 @@ export const userRoutes = new Elysia({ prefix: "/users" })
                     image: user.image || "",
                     showProfilePublicly: user.showProfilePublicly ?? true
                 };
-            } catch {
+            } catch (error) {
+                if (BSON.BSONError.isBSONError(error)) throw error;
                 set.status = 500;
                 return { error: "Internal Server Error" };
             }

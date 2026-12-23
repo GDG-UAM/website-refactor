@@ -34,6 +34,7 @@ const formatDate = (dateStr?: string) => {
     if (!dateStr) return "";
     try {
         return new Date(dateStr).toLocaleDateString("en-US", {
+            timeZone: "Europe/Madrid",
             year: "numeric",
             month: "long",
             day: "numeric"

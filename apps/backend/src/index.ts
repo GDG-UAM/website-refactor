@@ -1,4 +1,5 @@
 import { Elysia, Context, t } from "elysia";
+import { BSON } from "mongodb";
 import { cors } from "@elysiajs/cors";
 import { swagger } from "@elysiajs/swagger";
 import { csrfPlugin } from "./plugins/csrf";
@@ -48,6 +49,13 @@ const app = new Elysia({ prefix: "/api" })
         if ((code as unknown) === 11000) {
             set.status = 409;
             return { error: "Something with that name or slug already exists" };
+        }
+
+        // Malformed id in the address: new ObjectId() doesn't take it, so there is nothing with that id
+        const isMalformedId: boolean = BSON.BSONError.isBSONError(error);
+        if (isMalformedId) {
+            set.status = 404;
+            return { error: "Not found" };
         }
 
         if (![403, 404].includes(set.status as number)) {

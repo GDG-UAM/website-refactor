@@ -82,17 +82,8 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
         "/:id",
         async ({ params: { id }, set }) => {
             const { eventRepository } = db.getRepositories();
-            // Try slug first
-            let event = await eventRepository.findBySlug(id);
-            if (!event) {
-                try {
-                    // Try by ID if not found by slug
-                    event = await eventRepository.findById(id);
-                } catch {
-                    set.status = 500;
-                    return { error: "Internal server error" };
-                }
-            }
+            // By slug, or by id
+            const event = (await eventRepository.findBySlug(id)) ?? (await eventRepository.findById(id));
 
             if (!event || event.status === "draft") {
                 set.status = 404;
@@ -108,8 +99,7 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
             params: t.Object({ id: t.String() }),
             response: {
                 200: EventResponseSchema,
-                404: t.Object({ error: t.String() }),
-                500: t.Object({ error: t.String() })
+                404: t.Object({ error: t.String() })
             },
             detail: {
                 tags: ["Events"]

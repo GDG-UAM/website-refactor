@@ -3,6 +3,7 @@ import type { Article, ArticleType, ArticleStatus } from "./types";
 import { escapeRegex, toSlug } from "../lib/utils";
 import { generateBlurHash } from "../lib/blurhash";
 import { processMarkdownSave } from "../lib/markdownImages";
+import { uniqueWhileActive } from "../lib/indexes";
 
 export type ArticleInput = {
     type: ArticleType;
@@ -173,13 +174,16 @@ export class ArticleRepository {
         pageSize?: number;
         sort?: ArticleSortTypes;
         includeInactive?: boolean;
+        /** Leaves out articles whose publication date hasn't come yet */
+        onlyReleased?: boolean;
     }): Promise<{ items: Article[]; total: number; page: number; pageSize: number }> {
-        const { type, status, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false } = params;
+        const { type, status, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false, onlyReleased = false } = params;
 
         const filter: Filter<Article> = {};
         if (!includeInactive) filter.isActive = true;
         if (type) filter.type = type;
         if (status) filter.status = status;
+        if (onlyReleased) filter.publishedAt = { $not: { $gt: new Date() } }; // Also matches articles without a date
 
         if (search) {
             // Text search across title, excerpt, content locales
@@ -214,7 +218,7 @@ export class ArticleRepository {
     }
 
     async createIndexes(): Promise<void> {
-        await this.collection.createIndex({ slug: 1, type: 1, isActive: 1 }, { unique: true });
+        await uniqueWhileActive(this.collection, { slug: 1, type: 1 }, "slug_1_type_1_isActive_1");
         await this.collection.createIndex({ status: 1, isActive: 1 });
         await this.collection.createIndex({ type: 1, isActive: 1 });
         await this.collection.createIndex({ createdBy: 1 });

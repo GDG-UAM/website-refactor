@@ -1,6 +1,7 @@
 import { Collection, ObjectId, type Filter, type Sort } from "mongodb";
 import type { Link } from "./types";
 import { escapeRegex, toSlug } from "../lib/utils";
+import { uniqueWhileActive } from "../lib/indexes";
 
 export type LinkInput = {
     slug: string;
@@ -118,7 +119,7 @@ export class LinkRepository {
     }
 
     async createIndexes(): Promise<void> {
-        await this.collection.createIndex({ slug: 1 }, { unique: true });
+        await uniqueWhileActive(this.collection, { slug: 1 }, "slug_1");
         await this.collection.createIndex({ isActive: 1 });
         await this.collection.createIndex({ order: 1 });
         await this.collection.createIndex({ createdBy: 1 });

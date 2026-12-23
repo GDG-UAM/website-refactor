@@ -31,7 +31,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
             <body>
                 <ErrorContainer>
                     <ErrorTitle>{m.title}</ErrorTitle>
-                    <ErrorMessage>{error?.message || m.unexpected}</ErrorMessage>
+                    <ErrorMessage>{m.unexpected}</ErrorMessage>
                 </ErrorContainer>
             </body>
         </html>

@@ -1,6 +1,7 @@
 import { Collection, ObjectId } from "mongodb";
 import type { PermissionTemplate } from "./types";
 import { updateUserSessions } from "../lib/auth";
+import { uniqueWhileActive } from "../lib/indexes";
 
 export class PermissionRepository {
     constructor(private collection: Collection<PermissionTemplate>) {}
@@ -140,8 +141,7 @@ export class PermissionRepository {
      * Create indexes for permission template collection
      */
     async createIndexes(): Promise<void> {
-        // Unique index on name
-        await this.collection.createIndex({ name: 1 }, { unique: true });
+        await uniqueWhileActive(this.collection, { name: 1 }, "name_1");
 
         // Single field indexes
         await this.collection.createIndex({ isActive: 1 });
