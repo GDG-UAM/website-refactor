@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "#/components/RemoteImage";
 import { LinkPending } from "#/components/LinkPending";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
-import { EventItem } from "#/providers/EventsProvider";
+import type { EventItem } from "#/lib/lists";
 import { ShareButton } from "#/components/Buttons";
 import { blurHashToDataURL, isValidBlurHash } from "#/lib/utils/blurhashClient";
 import { Card, ImageWrapper, ShareButtonWrapper, Content, Title, Meta } from "./EventCard.styles";

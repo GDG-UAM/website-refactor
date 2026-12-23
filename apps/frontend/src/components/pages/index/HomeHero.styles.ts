@@ -166,7 +166,7 @@ export const AfterTitle = styled.div`
     opacity: 0;
     transform: translateY(6px);
     animation: afterIn 500ms ease forwards;
-    animation-delay: 2100ms;
+    animation-delay: 700ms;
 
     @keyframes afterIn {
         to {

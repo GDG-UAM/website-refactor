@@ -1,22 +1,19 @@
-"use client";
-
-import { useRef } from "react";
-import RenderMarkdown from "#/components/markdown/RenderMarkdown";
+import "#/lib/locale";
+import { renderMarkdown } from "#/lib/markdown";
+import MarkdownContent from "#/components/markdown/MarkdownContent";
 import UserMention from "#/components/markdown/components/UserMention";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
-import type { FullArticle, ArticleType } from "#/providers/ArticlesProvider";
+import type { FullArticle, ArticleType } from "#/lib/lists";
 import CoverImage from "#/components/CoverImage";
 import { PageContainer, Title, Meta, ImageWrap } from "./ArticlePage.styles";
 import { m } from "#/paraglide/messages";
 import { RichText } from "#/components/RichText";
 
-export default function ArticlePage({ type, article }: { type: ArticleType; article: FullArticle }) {
-    const articleRef = useRef<HTMLDivElement | null>(null);
-    const pageRef = useRef<HTMLElement | null>(null);
+export default async function ArticlePage({ type, article }: { type: ArticleType; article: FullArticle }) {
+    const { html } = await renderMarkdown(article.content);
 
     return (
-        <PageContainer ref={pageRef}>
-            {/* <ReadingProgress containerRef={articleRef} pageContainerRef={pageRef} /> */}
+        <PageContainer>
             <article>
                 <Title>{article.title}</Title>
                 <Meta>
@@ -66,9 +63,7 @@ export default function ArticlePage({ type, article }: { type: ArticleType; arti
                         />
                     </ImageWrap>
                 ) : null}
-                <div ref={articleRef}>
-                    <RenderMarkdown markdown={article.content} />
-                </div>
+                <MarkdownContent html={html} />
             </article>
         </PageContainer>
     );

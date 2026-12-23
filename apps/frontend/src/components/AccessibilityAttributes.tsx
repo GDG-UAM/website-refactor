@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import * as m from "#/paraglide/messages";
 import { useSettings } from "#/providers/SettingsProvider";
 import { useSession } from "#/providers/SessionProvider";
 import { AccessibilityButton } from "#/components/Buttons";
-import Modal from "#/components/Modal";
-import AccesibilitySection from "#/components/pages/settings/sections/AccesibilitySection";
 import type { UserSettings } from "#/providers/SettingsProvider";
 import { FABContainer } from "./AccessibilityAttributes.styles";
 
@@ -30,7 +29,7 @@ function getSavedPrefs(): Prefs {
     return saved;
 }
 
-function savePrefs(prefs: Prefs) {
+export function savePrefs(prefs: Prefs) {
     saved = prefs;
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
@@ -45,7 +44,7 @@ const subscribe = (listener: () => void) => {
     return () => listeners.delete(listener);
 };
 
-const useSavedPrefs = () => useSyncExternalStore(subscribe, getSavedPrefs, () => DEFAULTS);
+export const useSavedPrefs = () => useSyncExternalStore(subscribe, getSavedPrefs, () => DEFAULTS);
 
 function applyPrefs({ highContrast, reducedMotion, dyslexicFont, daltonismMode }: Prefs) {
     const doc = document.documentElement;
@@ -66,7 +65,7 @@ export function AccessibilityAttributes() {
     const prefs = useSavedPrefs();
     const [modalOpen, setModalOpen] = useState(false);
 
-    // Copy of the account's settings, so that the script below has them on the next visit
+    // Copy of the account's settings, so that accessibilityScript has them on the next visit
     useEffect(() => {
         if (isLoggedIn) savePrefs(settings.accessibility);
     }, [isLoggedIn, settings.accessibility]);
@@ -92,12 +91,8 @@ export function AccessibilityAttributes() {
     );
 }
 
-export function AccessibilityModal({ modalOpen, setModalOpen }: { modalOpen: boolean; setModalOpen: (open: boolean) => void }) {
-    const prefs = useSavedPrefs();
+const LazyModal = dynamic(() => import("#/components/AccessibilityModal"));
 
-    return (
-        <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={m["buttons.accessibility"]()} width="sm">
-            <AccesibilitySection value={prefs} onChange={(changes) => savePrefs({ ...prefs, ...changes })} />
-        </Modal>
-    );
+export function AccessibilityModal({ modalOpen, setModalOpen }: { modalOpen: boolean; setModalOpen: (open: boolean) => void }) {
+    return modalOpen ? <LazyModal onClose={() => setModalOpen(false)} /> : null;
 }

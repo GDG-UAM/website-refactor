@@ -1,24 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { PropsWithChildren } from "react";
+import styled, { keyframes } from "styled-components";
 
-const revealVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        transition: {
-            duration: 0.6,
-            ease: "easeOut"
-        }
+const reveal = keyframes`
+    from {
+        transform: translateY(20px);
+        opacity: 0;
     }
-} as const;
+`;
 
-export default function PageReveal({ children }: PropsWithChildren) {
-    return (
-        <motion.div initial="hidden" animate="visible" variants={revealVariants}>
-            {children}
-        </motion.div>
-    );
-}
+/** Content that fades in. In CSS, so that it doesn't wait for the JavaScript to show what is already in the page. */
+const PageReveal = styled.div`
+    animation: ${reveal} 0.6s ease-out backwards;
+`;
+
+export default PageReveal;

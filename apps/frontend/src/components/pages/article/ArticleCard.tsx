@@ -4,7 +4,7 @@ import { memo, useMemo } from "react";
 import Link from "next/link";
 import Image from "#/components/RemoteImage";
 import { LinkPending } from "#/components/LinkPending";
-import { ArticleType, Article } from "#/providers/ArticlesProvider";
+import type { ArticleType, Article } from "#/lib/lists";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import { blurHashToDataURL, isValidBlurHash } from "#/lib/utils/blurhashClient";
 import { Card, Content, Description, EnsureWidth, ImageWrapper, Meta, Title } from "./ArticleCard.styles";

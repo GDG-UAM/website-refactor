@@ -1,29 +1,9 @@
-"use client";
-
-import { useMemo } from "react";
 import HomeHero from "#/components/pages/index/HomeHero";
-import EventsTeaser from "#/components/pages/index/EventsTeaser";
-import { useEvents } from "#/providers/EventsProvider";
+import HomeEvents from "#/components/pages/index/HomeEvents";
+import { getEvents } from "#/lib/lists";
 
-export default function HomePage() {
-    const { upcoming, past } = useEvents();
-
-    const combineEvents = useMemo(() => {
-        return [...upcoming.items, ...past.items];
-    }, [upcoming.items, past.items]);
-
-    const isLoading = upcoming.isLoading || past.isLoading;
-
-    // Map backend event structure to EventsTeaser structure
-    const mappedEvents = combineEvents.map((event) => ({
-        slug: event.slug,
-        title: event.title,
-        description: event.description,
-        start: event.date,
-        location: event.location,
-        moreInfoURL: `/events/${event.slug}`,
-        joinURL: event.url
-    }));
+export default async function HomePage() {
+    const [upcoming, past] = await Promise.all([getEvents("upcoming"), getEvents("past")]);
 
     return (
         <>
@@ -32,7 +12,7 @@ export default function HomePage() {
                 aboutHref="/about"
                 nextSectionId="home-events"
             />
-            {!isLoading && <EventsTeaser events={mappedEvents} />}
+            <HomeEvents events={upcoming && past && [...upcoming, ...past]} />
         </>
     );
 }

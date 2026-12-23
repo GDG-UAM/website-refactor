@@ -15,23 +15,23 @@ import { SessionProvider } from "#/providers/SessionProvider";
 import { PermissionProvider } from "#/providers/PermissionsProvider";
 import { SettingsProvider } from "#/providers/SettingsProvider";
 import { CustomThemeProvider } from "#/providers/ThemeProvider";
-import { ArticlesProvider } from "#/providers/ArticlesProvider";
-import { EventsProvider } from "#/providers/EventsProvider";
 import { getServerSession } from "#/lib/auth-server";
 import { AccessibilityAttributes } from "#/components/AccessibilityAttributes";
 import { accessibilityScript } from "#/lib/accessibilityScript";
 import { ImpersonationPill } from "#/components/ImpersonationPill";
 
 // Self-hosted (latin subset) so builds never depend on Google Fonts (see vercel/next.js#99114)
-const openSans = localFont({ src: "../src/fonts/open-sans-400-600.woff2", weight: "400 600" });
+// Used through their variables: the family names Next gives them aren't the real ones
+const openSans = localFont({ src: "../src/fonts/open-sans-400-600.woff2", weight: "400 600", variable: "--font-open-sans" });
 const poppins = localFont({
     src: [
         { path: "../src/fonts/poppins-600.woff2", weight: "600" },
         { path: "../src/fonts/poppins-700.woff2", weight: "700" }
-    ]
+    ],
+    variable: "--font-poppins"
 });
-const roboto = localFont({ src: "../src/fonts/roboto-400-500.woff2", weight: "400 500" });
-const lexend = localFont({ src: "../src/fonts/lexend-400-500.woff2", weight: "400 500" });
+// Only with the dyslexia-friendly option on
+const lexend = localFont({ src: "../src/fonts/lexend-400-500.woff2", weight: "400 500", variable: "--font-lexend", preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
     return {
@@ -49,31 +49,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     const locale = getLocale();
 
     return (
-        <html lang={locale} className={`${openSans.className} ${poppins.className} ${roboto.className} ${lexend.className}`} suppressHydrationWarning>
+        <html lang={locale} className={`${openSans.variable} ${poppins.variable} ${lexend.variable}`} suppressHydrationWarning>
             <body>
                 <script dangerouslySetInnerHTML={{ __html: accessibilityScript }} />
                 <StyledComponentsRegistry>
                     <SessionProvider initialSession={session}>
                         <PermissionProvider>
-                            <ArticlesProvider>
-                                <EventsProvider>
-                                    <SettingsProvider>
-                                        <ButtonProvider>
-                                            <ToastProvider>
-                                                <AccessibilityAttributes />
-                                                <CustomThemeProvider>
-                                                    <AITranslationProvider sourceLang={locale}>
-                                                        <Navbar />
-                                                        <main>{children}</main>
-                                                        <Footer />
-                                                        <ImpersonationPill />
-                                                    </AITranslationProvider>
-                                                </CustomThemeProvider>
-                                            </ToastProvider>
-                                        </ButtonProvider>
-                                    </SettingsProvider>
-                                </EventsProvider>
-                            </ArticlesProvider>
+                            <SettingsProvider>
+                                <ButtonProvider>
+                                    <ToastProvider>
+                                        <AccessibilityAttributes />
+                                        <CustomThemeProvider>
+                                            <AITranslationProvider sourceLang={locale}>
+                                                <Navbar />
+                                                <main>{children}</main>
+                                                <Footer />
+                                                <ImpersonationPill />
+                                            </AITranslationProvider>
+                                        </CustomThemeProvider>
+                                    </ToastProvider>
+                                </ButtonProvider>
+                            </SettingsProvider>
                         </PermissionProvider>
                     </SessionProvider>
                 </StyledComponentsRegistry>

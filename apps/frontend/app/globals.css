@@ -3,8 +3,8 @@
 :root {
     --background: #ffffff;
     --foreground: #171717;
-    --font-body: "Open Sans", "Roboto", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-    --font-title: "Poppins", "Open Sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-body: var(--font-open-sans), "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-title: var(--font-poppins), var(--font-open-sans), "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 
     /* Global Colors */
     --color-white: #ffffff;
@@ -353,7 +353,7 @@
 
 /* Accessibility */
 :root[data-dyslexic-font] {
-    --font-body: "OpenDyslexic", "Atkinson Hyperlegible", "Lexend", var(--font-body);
+    --font-body: "OpenDyslexic", "Atkinson Hyperlegible", var(--font-lexend), sans-serif;
 }
 :root[data-reduce-motion] * {
     transition: none !important;

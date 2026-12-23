@@ -2,7 +2,8 @@ import { buildSectionMetadata } from "#/lib/metadata";
 import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import Link from "next/link";
 import CoverImage from "#/components/CoverImage";
-import RenderMarkdown from "#/components/markdown/RenderMarkdown";
+import { renderMarkdown } from "#/lib/markdown";
+import MarkdownContent from "#/components/markdown/MarkdownContent";
 import { redirect, notFound } from "next/navigation";
 import * as m from "#/paraglide/messages";
 import { serverApi } from "#/lib/eden-server";
@@ -52,6 +53,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
     }
 
     const iso = event.date.toISOString();
+    const { html } = await renderMarkdown(event.markdownContent);
 
     return (
         <main
@@ -96,7 +98,7 @@ export default async function EventPublicPage(context: { params: Promise<{ slug:
                             />
                         </div>
                     ) : null}
-                    <RenderMarkdown markdown={event.markdownContent} />
+                    <MarkdownContent html={html} />
                     {event.url ? (
                         <div style={{ marginTop: 20 }}>
                             <Link href={event.url} target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb", fontWeight: 600 }}>

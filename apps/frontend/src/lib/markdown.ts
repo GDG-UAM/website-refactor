@@ -825,14 +825,15 @@ export async function renderMarkdown(markdown: string): Promise<MarkdownResult> 
     const { cleaned, defs } = extractFootnotes(markdown || "");
     currentFootnotes = defs;
     usedFootnoteOrder = [];
-    const rawHtml = await marked.parse(cleaned);
+    // No awaits until the end: the footnotes are kept in variables that every call shares
+    const rawHtml = marked.parse(cleaned, { async: false });
     // Append footnotes section if any were used
     let combined = typeof rawHtml === "string" ? rawHtml : String(rawHtml);
     if (usedFootnoteOrder.length > 0) {
         const items: string[] = [];
         for (const id of usedFootnoteOrder) {
             const contentMd = defs.get(id) || "";
-            const rendered = await marked.parse(contentMd);
+            const rendered = marked.parse(contentMd, { async: false });
             const inner = typeof rendered === "string" ? rendered : String(rendered);
             items.push(`<li id="fn-${escapeHtml(id)}">${inner}<a href="#fnref-${escapeHtml(id)}" class="footnote-backref">↩</a></li>`);
         }

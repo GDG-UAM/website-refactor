@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import type { PressEvent as HeroUIPressEvent } from "@heroui/button";
 import Tooltip from "@mui/material/Tooltip";
 import { useButtonContext } from "./ButtonProvider";
 import * as m from "#/paraglide/messages";
 import { StyledButton, CustomSpinner, getColor } from "./CustomButton.styles";
 
-export type PressEvent = HeroUIPressEvent;
+export type PressEvent = React.MouseEvent<HTMLButtonElement>;
 
 export const DEFAULT_CONFIRMATION_TIME = 750;
 export type CustomButtonColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -178,6 +177,16 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
         setLoading(isLoading);
     }, [isLoading]);
 
+    const holdHandlers = needsConfirmation && {
+        onPointerDown: (event: React.PointerEvent) => event.button === 0 && startHold(),
+        onPointerUp: endHold,
+        onPointerLeave: endHold,
+        onPointerCancel: endHold,
+        onKeyDown: (event: React.KeyboardEvent) => !event.repeat && (event.key === "Enter" || event.key === " ") && startHold(),
+        onKeyUp: endHold,
+        onBlur: endHold
+    };
+
     const isActuallyDisabled = disabled || loading || disableAllEffective;
     const buttonColor = getColor(color, isActuallyDisabled);
 
@@ -186,16 +195,16 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
     const buttonEl = (
         <StyledButton
             id={id}
-            isIconOnly={!children}
+            type="button"
             aria-label={ariaLabel}
-            isDisabled={isActuallyDisabled}
-            onPressStart={startHold}
-            onPressEnd={endHold}
-            onPress={handlePress}
+            disabled={isActuallyDisabled}
+            onClick={(event) => {
+                event.stopPropagation(); // Many are inside cards that are links or can be clicked too
+                handlePress(event);
+            }}
+            {...holdHandlers}
             className={className}
-            disableRipple
-            iconSize={iconSize}
-            viewBox={viewBox}
+            $iconSize={iconSize}
             style={style}
             $holdProgress={holdProgress}
             $buttonColor={showColorDisabled ? buttonColor : disabled ? "var(--button-disabled-bg)" : buttonColor}

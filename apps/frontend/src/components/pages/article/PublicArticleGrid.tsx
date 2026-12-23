@@ -6,31 +6,21 @@ import { ArticleCard } from "./ArticleCard";
 import { GridViewButton, ListViewButton, SearchButton } from "#/components/Buttons";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import { Article, ArticleType, useArticles } from "#/providers/ArticlesProvider";
+import LoadError from "#/components/LoadError";
+import type { Article, ArticleType } from "#/lib/lists";
 import { PageWrapper, HeaderGrid, Title, Controls, Grid, ListContainer } from "./PublicArticleGrid.styles";
 import { m } from "#/paraglide/messages";
-import { motion, AnimatePresence } from "framer-motion";
+import PageReveal from "#/components/PageReveal";
 
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1
-        }
-    }
-} as const;
-
-export default function PublicArticleGrid({ type }: { type: ArticleType }) {
+export default function PublicArticleGrid({ type, articles: allArticles }: { type: ArticleType; articles: Article[] | null }) {
     const fetchOnType = true;
 
-    const { items: providerArticles, isLoading: providerLoading, error: providerError } = useArticles(type);
     const [searchResults, setSearchResults] = useState<Article[]>([]);
     const [isSearching, setIsSearching] = useState(false);
+    const [searchFailed, setSearchFailed] = useState(false);
     const searchCache = useRef<Record<string, Article[]>>({});
 
     const [view, setView] = useState<"grid" | "list">("grid");
-    const [viewLoaded, setViewLoaded] = useState(false);
     const [query, setQuery] = useState<string>("");
     const debounceRef = useRef<number | null>(null);
 
@@ -38,6 +28,7 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
 
     const loadArticles = useCallback(
         async (q?: string) => {
+            setSearchFailed(false);
             const trimmedQuery = q?.trim();
             if (!trimmedQuery) {
                 setSearchResults([]);
@@ -52,13 +43,14 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
 
             setIsSearching(true);
             try {
-                const { data } = await api.articles.get({
+                const { data, error } = await api.articles.get({
                     query: {
                         type,
                         q: trimmedQuery
                     }
                 });
 
+                if (error) throw error;
                 if (data && "items" in data) {
                     const items = data.items;
                     searchCache.current[cacheKey] = items;
@@ -66,6 +58,7 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
                 }
             } catch (err) {
                 console.error("Failed to load articles:", err);
+                setSearchFailed(true);
             } finally {
                 setIsSearching(false);
             }
@@ -73,15 +66,9 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
         [type]
     );
 
-    const articles = useMemo(() => {
-        if (!query.trim()) return providerArticles;
-        if (searchResults.length > 0) return searchResults;
-        if (isSearching) return providerArticles;
-        return searchResults;
-    }, [query, providerArticles, searchResults, isSearching]);
-
-    const isLoading = query.trim() ? isSearching : providerLoading;
-    const error = query.trim() ? null : providerError;
+    // While a search is on its way, what was there before stays
+    const articles = query.trim() && (searchResults.length > 0 || !isSearching) ? searchResults : (allArticles ?? []);
+    const failed = query.trim() ? searchFailed : !allArticles;
 
     useEffect(() => {
         try {
@@ -93,8 +80,6 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
             else setView("grid");
         } catch {
             setView("grid");
-        } finally {
-            setViewLoaded(true);
         }
     }, [type]);
 
@@ -126,8 +111,10 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
         });
     }, [articles]);
 
+    const List = view === "grid" ? Grid : ListContainer;
+
     return (
-        <PageWrapper data-view={viewLoaded ? view : undefined}>
+        <PageWrapper data-view={view}>
             <HeaderGrid>
                 <Title>{m[`${type}.title`]()}</Title>
 
@@ -180,62 +167,18 @@ export default function PublicArticleGrid({ type }: { type: ArticleType }) {
                 </Controls>
             </HeaderGrid>
 
-            {/* Preserve previous articles while loading; only show skeletons when we have none and are not searching */}
-            <AnimatePresence mode="popLayout">
-                {isLoading &&
-                    !query.trim() &&
-                    viewLoaded &&
-                    articles.length === 0 &&
-                    (view === "grid" ? (
-                        <Grid as={motion.div} key="grid-skeleton" initial="hidden" animate="visible" variants={containerVariants}>
-                            {Array.from({ length: 6 }).map((_, i) => (
-                                <ArticleCard key={`skeleton-${i}`} skeleton />
-                            ))}
-                        </Grid>
-                    ) : (
-                        <ListContainer as={motion.div} key="list-skeleton" initial="hidden" animate="visible" variants={containerVariants}>
-                            {Array.from({ length: 3 }).map((_, i) => (
-                                <ArticleCard key={`skeleton-${i}`} skeleton />
-                            ))}
-                        </ListContainer>
-                    ))}
-            </AnimatePresence>
+            {failed && <LoadError onRetry={query.trim() ? () => loadArticles(query) : undefined} />}
 
-            {/* {error && <p style={{ color: "var(--google-error-red)" }}>Error: {error}</p>} */}
-            {error && <p>{m[`${type}.noArticlesToShow`]()}</p>}
+            {!isSearching && !failed && sorted.length === 0 && <p>{m[`${type}.noArticlesToShow`]()}</p>}
 
-            {!isLoading && !error && sorted.length === 0 && <p>{m[`${type}.noArticlesToShow`]()}</p>}
-
-            {(!isLoading || query.trim()) && !error && viewLoaded && (
-                <AnimatePresence mode="popLayout">
-                    {view === "grid" ? (
-                        <Grid
-                            as={motion.div}
-                            key={`grid-${type}-${query}`}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.05 }}
-                            variants={containerVariants}
-                        >
-                            {sorted.map((article) => (
-                                <ArticleCard key={article.slug} article={article} type={type} />
-                            ))}
-                        </Grid>
-                    ) : (
-                        <ListContainer
-                            as={motion.div}
-                            key={`list-${type}-${query}`}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.05 }}
-                            variants={containerVariants}
-                        >
-                            {sorted.map((article) => (
-                                <ArticleCard key={article.slug} article={article} type={type} />
-                            ))}
-                        </ListContainer>
-                    )}
-                </AnimatePresence>
+            {!failed && (
+                <PageReveal key={view}>
+                    <List>
+                        {sorted.map((article) => (
+                            <ArticleCard key={article.slug} article={article} type={type} />
+                        ))}
+                    </List>
+                </PageReveal>
             )}
         </PageWrapper>
     );

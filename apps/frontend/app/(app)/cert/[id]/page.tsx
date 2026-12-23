@@ -1,4 +1,6 @@
-import { api } from "#/lib/eden";
+import { cache } from "react";
+import { serverApi } from "#/lib/eden-server";
+import { dataOrNull } from "#/lib/apiData";
 import { buildSectionMetadata } from "#/lib/metadata";
 import { notFound } from "next/navigation";
 import CertificateView from "#/components/certificates/CertificateView";
@@ -6,6 +8,8 @@ import type { CertificateData } from "#/components/certificates/types";
 import { Metadata } from "next";
 
 export const revalidate = 60;
+
+const getCertificate = cache(async (id: string) => dataOrNull(await serverApi.certificates({ id }).get()));
 
 function isValidId(id: string) {
     return /^[a-f0-9]{24}$/.test(id);
@@ -15,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const { id } = await params;
     if (!isValidId(id)) return buildSectionMetadata("certificates");
 
-    const { data: certificate } = await api.certificates({ id }).get();
+    const certificate = await getCertificate(id);
     if (!certificate) return buildSectionMetadata("certificates");
 
     const entityName = ("title" in certificate && certificate.title) || "Certificate";
@@ -30,8 +34,8 @@ export default async function CertificatePublicPage({ params }: { params: Promis
         notFound();
     }
 
-    const { data: certificate, error } = await api.certificates({ id }).get();
-    if (error || !certificate) {
+    const certificate = await getCertificate(id);
+    if (!certificate) {
         notFound();
     }
 

@@ -14,7 +14,16 @@ if (devSessionEmail) {
 }
 
 /** Better Auth's getSession, replaced by the dev session when DEV_SESSION_EMAIL is active. */
-export async function getSession(headers: Headers): Promise<Session> {
+export function getSession(headers: Headers): Promise<Session> {
+    let session = sessions.get(headers);
+    if (!session) sessions.set(headers, (session = loadSession(headers)));
+    return session;
+}
+
+// Several plugins ask for the session of the same request
+const sessions = new WeakMap<Headers, Promise<Session>>();
+
+async function loadSession(headers: Headers): Promise<Session> {
     if (!devSessionEmail) return auth.api.getSession({ headers });
 
     const doc = await client.db().collection("user").findOne({ email: devSessionEmail });

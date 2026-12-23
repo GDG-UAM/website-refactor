@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useEffect, useState, useCallback, useLayoutEffect } from "react";
 import { PlayButton, PauseButton } from "#/components/Buttons";
 

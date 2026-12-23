@@ -9,6 +9,18 @@ const findJudgedTrack = async (trackId: string, userId: string) => {
     return track?.judges.includes(userId) ? track : null;
 };
 
+/** Hackathons happening now where this user judges some track */
+const findJudgedHackathons = async (userId: string) => {
+    const { hackathonRepository, trackRepository } = db.getRepositories();
+    const { items } = await hackathonRepository.list({ pageSize: 100 });
+    const now = new Date();
+    const active = items.filter((h) =>
+        h.endDate ? now >= new Date(h.date) && now <= new Date(h.endDate) : new Date(h.date).toDateString() === now.toDateString()
+    );
+    const judged = await Promise.all(active.map(async (h) => (await trackRepository.listByHackathon(h._id.toString())).some((t) => t.judges.includes(userId))));
+    return active.filter((_, i) => judged[i]);
+};
+
 export const evaluationsRoutes = new Elysia({ prefix: "/evaluations" })
     .derive(async ({ request }) => {
         const session = await getSession(request.headers);
@@ -20,75 +32,16 @@ export const evaluationsRoutes = new Elysia({ prefix: "/evaluations" })
             return { error: "Unauthorized" };
         }
     })
-    .get(
-        "/is-judge",
-        async ({ user }) => {
-            const { hackathonRepository, trackRepository } = db.getRepositories();
-
-            // Find all active hackathons
-            const now = new Date();
-            const { items: hackathons } = await hackathonRepository.list({ pageSize: 100 });
-
-            const activeHackathons = hackathons.filter((h) => {
-                const start = new Date(h.date);
-                const end = h.endDate ? new Date(h.endDate) : start;
-                // Set time to midnight for comparison if no end date
-                if (!h.endDate) {
-                    const today = new Date();
-                    today.setHours(0, 0, 0, 0);
-                    start.setHours(0, 0, 0, 0);
-                    return start.getTime() === today.getTime();
-                }
-                return now >= start && now <= end;
-            });
-
-            if (activeHackathons.length === 0) return { isJudge: false };
-
-            // Check if user is a judge in any track of these hackathons
-            for (const h of activeHackathons) {
-                const tracks = await trackRepository.listByHackathon(h._id.toString());
-                if (tracks.some((t) => t.judges.includes(user!.id))) {
-                    return { isJudge: true };
-                }
-            }
-
-            return { isJudge: false };
-        },
-        {
-            detail: { tags: ["Evaluations"] }
-        }
-    )
-    .get("/hackathons", async ({ user }) => {
-        const { hackathonRepository, trackRepository } = db.getRepositories();
-        const now = new Date();
-        const { items: hackathons } = await hackathonRepository.list({ pageSize: 100 });
-
-        const activeHackathons = hackathons.filter((h) => {
-            const start = new Date(h.date);
-            const end = h.endDate ? new Date(h.endDate) : start;
-            if (!h.endDate) {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                start.setHours(0, 0, 0, 0);
-                return start.getTime() === today.getTime();
-            }
-            return now >= start && now <= end;
-        });
-
-        const judgeHackathons = [];
-        for (const h of activeHackathons) {
-            const tracks = await trackRepository.listByHackathon(h._id.toString());
-            if (tracks.some((t) => t.judges.includes(user!.id))) {
-                judgeHackathons.push({
-                    _id: h._id.toString(),
-                    title: h.title,
-                    slug: h.slug
-                });
-            }
-        }
-
-        return judgeHackathons;
+    .get("/is-judge", async ({ user }) => ({ isJudge: (await findJudgedHackathons(user!.id)).length > 0 }), {
+        detail: { tags: ["Evaluations"] }
     })
+    .get("/hackathons", async ({ user }) =>
+        (await findJudgedHackathons(user!.id)).map((h) => ({
+            _id: h._id.toString(),
+            title: h.title,
+            slug: h.slug
+        }))
+    )
     .get("/hackathons/:id", async ({ params: { id }, user, set }) => {
         const { hackathonRepository, trackRepository } = db.getRepositories();
         const hackathon = await hackathonRepository.findById(id);

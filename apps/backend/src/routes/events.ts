@@ -47,7 +47,8 @@ export const eventsRoutes = new Elysia({ prefix: "/events" })
                 page,
                 pageSize,
                 sort: (sort as EventSortTypes) || "newest",
-                includeInactive: false
+                includeInactive: false,
+                forPublic: true
             });
 
             const items = validItems(ReducedEventResponseSchema, data.items, (item) => ({

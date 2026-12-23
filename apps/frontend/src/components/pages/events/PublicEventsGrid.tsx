@@ -1,27 +1,18 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import { EventCard } from "./EventCard";
 import { CopyButton, PlainButton, RightArrowButton } from "#/components/Buttons";
 import Modal from "#/components/Modal";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { PageWrapper, Header, Title, Filters, EventsGrid, EmptyState } from "./PublicEventsGrid.styles";
 import { getLocale } from "#/paraglide/runtime";
-import { useEvents, EventItem } from "#/providers/EventsProvider";
+import LoadError from "#/components/LoadError";
+import type { EventItem } from "#/lib/lists";
 import { m } from "#/paraglide/messages";
-import { motion, AnimatePresence } from "framer-motion";
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1
-        }
-    }
-} as const;
+import PageReveal from "#/components/PageReveal";
 
 type DateStatus = "upcoming" | "past";
 
@@ -31,63 +22,26 @@ const isUpcoming = (iso: string): boolean => {
     return t > Date.now();
 };
 
-export function PublicEventsGrid() {
+export function PublicEventsGrid({ upcoming, past }: Record<DateStatus, EventItem[] | null>) {
     const locale = getLocale();
     const searchParams = useSearchParams();
-    const router = useRouter();
-    const initialStatus = (searchParams?.get("status") as DateStatus) || "upcoming";
-    const [dateStatus, setDateStatus] = useState<DateStatus>(initialStatus);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [dateStatus, setDateStatus] = useState<DateStatus>(searchParams?.get("status") === "past" ? "past" : "upcoming");
     const [shareModal, setShareModal] = useState<{ isOpen: boolean; event: EventItem | null }>({
         isOpen: false,
         event: null
     });
 
-    const { upcoming, past, fetchEvents } = useEvents();
-    const currentData = dateStatus === "upcoming" ? upcoming : past;
-    const { items: cachedEvents, isLoading: cacheLoading, error: cacheError } = currentData;
+    const events = dateStatus === "upcoming" ? upcoming : past;
 
-    const ensureLoaded = useCallback(async () => {
-        try {
-            await Promise.all([fetchEvents("upcoming"), fetchEvents("past")]);
-        } catch (e) {
-            throw e;
-        }
-    }, [fetchEvents]);
-
-    // keep URL in sync when status changes
-    useEffect(() => {
-        const params = new URLSearchParams(searchParams?.toString() || "");
-        params.set("status", dateStatus);
-        router.replace(`?${params.toString()}`);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dateStatus]);
-
-    // Ensure cache is loaded once on first mount
-    useEffect(() => {
-        let active = true;
-        (async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                await ensureLoaded();
-            } catch (e) {
-                const message = e instanceof Error ? e.message : "Unknown error";
-                if (active) setError(message);
-            } finally {
-                if (active) setLoading(false);
-            }
-        })();
-        return () => {
-            active = false;
-        };
-    }, [ensureLoaded]);
+    // Only the address changes: going through the router would ask the server for the page again
+    const showStatus = (status: DateStatus) => {
+        setDateStatus(status);
+        window.history.replaceState(null, "", `?status=${status}`);
+    };
 
     const filteredEvents = useMemo(() => {
-        const source = (cachedEvents ?? []) as EventItem[];
-        return source.filter((e) => (dateStatus === "upcoming" ? isUpcoming(e.date.toISOString()) : !isUpcoming(e.date.toISOString())));
-    }, [cachedEvents, dateStatus]);
+        return (events ?? []).filter((e) => (dateStatus === "upcoming" ? isUpcoming(e.date.toISOString()) : !isUpcoming(e.date.toISOString())));
+    }, [events, dateStatus]);
 
     const sortedEvents = useMemo(() => {
         if (dateStatus === "upcoming") {
@@ -96,8 +50,8 @@ export function PublicEventsGrid() {
         return [...filteredEvents].sort((a, b) => b.date.getTime() - a.date.getTime());
     }, [filteredEvents, dateStatus]);
 
-    const upcomingCount = useMemo(() => upcoming.items.filter((e) => isUpcoming(e.date.toISOString())).length, [upcoming.items]);
-    const pastCount = useMemo(() => past.items.filter((e) => !isUpcoming(e.date.toISOString())).length, [past.items]);
+    const upcomingCount = useMemo(() => (upcoming ?? []).filter((e) => isUpcoming(e.date.toISOString())).length, [upcoming]);
+    const pastCount = useMemo(() => (past ?? []).filter((e) => !isUpcoming(e.date.toISOString())).length, [past]);
 
     const handleShareClick = (event: EventItem) => setShareModal({ isOpen: true, event });
     const handleCloseModal = () => setShareModal({ isOpen: false, event: null });
@@ -111,7 +65,7 @@ export function PublicEventsGrid() {
                         noBackground
                         style={{ fontSize: "1rem" }}
                         color={dateStatus === "upcoming" ? "primary" : "default"}
-                        onClick={() => setDateStatus("upcoming")}
+                        onClick={() => showStatus("upcoming")}
                     >
                         {m["events.filters.upcoming"]({ count: upcomingCount })}
                     </PlainButton>
@@ -119,29 +73,21 @@ export function PublicEventsGrid() {
                         noBackground
                         style={{ fontSize: "1rem" }}
                         color={dateStatus === "past" ? "primary" : "default"}
-                        onClick={() => setDateStatus("past")}
+                        onClick={() => showStatus("past")}
                     >
                         {m["events.filters.past"]({ count: pastCount })}
                     </PlainButton>
                 </Filters>
             </Header>
 
-            <AnimatePresence mode="popLayout">
-                {(loading || cacheLoading) && (
-                    <EventsGrid as={motion.div} key={`skeleton-${dateStatus}`} variants={containerVariants} initial="hidden" animate="visible">
-                        {Array.from({ length: dateStatus === "upcoming" ? 3 : 6 }).map((_, i) => (
-                            <EventCard key={`skeleton-${i}`} skeleton />
-                        ))}
-                    </EventsGrid>
-                )}
-            </AnimatePresence>
+            {!events && <LoadError />}
 
-            {!loading && !error && !cacheLoading && !cacheError && sortedEvents.length === 0 && (
+            {events && sortedEvents.length === 0 && (
                 <EmptyState>
                     {dateStatus === "upcoming" ? (
                         <>
                             <p>{m["events.noUpcomingEvents.text"]()}</p>
-                            <RightArrowButton onClick={() => setDateStatus("past")} color="secondary">
+                            <RightArrowButton onClick={() => showStatus("past")} color="secondary">
                                 {m["events.noUpcomingEvents.button"]()}
                             </RightArrowButton>
                         </>
@@ -151,21 +97,14 @@ export function PublicEventsGrid() {
                 </EmptyState>
             )}
 
-            {!loading && !error && !cacheLoading && !cacheError && (
-                <AnimatePresence mode="popLayout">
-                    <EventsGrid
-                        as={motion.div}
-                        key={`grid-${dateStatus}`}
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.05 }}
-                    >
+            {events && (
+                <PageReveal key={dateStatus}>
+                    <EventsGrid>
                         {sortedEvents.map((event) => (
                             <EventCard key={event.slug} event={event} onShare={handleShareClick} />
                         ))}
                     </EventsGrid>
-                </AnimatePresence>
+                </PageReveal>
             )}
 
             <Modal isOpen={shareModal.isOpen} onClose={handleCloseModal} title={m["events.share.title"]()}>

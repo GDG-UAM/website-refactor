@@ -1,5 +1,6 @@
 import styled, { createGlobalStyle, css } from "styled-components";
 import { motion } from "framer-motion";
+import PageReveal from "#/components/PageReveal";
 import Link from "next/link";
 
 // Standalone page: hide the global navbar and footer
@@ -33,13 +34,13 @@ export const PageContainer = styled.div`
     margin: 0 auto;
 `;
 
-export const Column = styled(motion.div)`
+export const Column = styled(PageReveal)`
     display: flex;
     flex-direction: column;
     gap: 28px;
 `;
 
-export const Profile = styled(motion.header)`
+export const Profile = styled.header`
     position: relative;
     display: flex;
     flex-direction: column;
@@ -87,7 +88,7 @@ export const Bio = styled.p`
     color: var(--links-bio-text);
 `;
 
-export const Section = styled(motion.section)`
+export const Section = styled.section`
     display: flex;
     flex-direction: column;
     gap: 12px;

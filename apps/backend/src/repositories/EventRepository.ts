@@ -140,8 +140,10 @@ export class EventRepository {
         pageSize?: number;
         sort?: EventSortTypes;
         includeInactive?: boolean;
+        /** For the public lists: without the content */
+        forPublic?: boolean;
     }): Promise<{ items: Event[]; total: number; page: number; pageSize: number }> {
-        const { status, dateStatus, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false } = params;
+        const { status, dateStatus, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false, forPublic = false } = params;
 
         const filter: Filter<Event> = {};
         if (!includeInactive) filter.isActive = true;
@@ -163,13 +165,15 @@ export class EventRepository {
             title_desc: { title: -1 }
         };
 
-        const total = await this.collection.countDocuments(filter);
-        const items = await this.collection
-            .find(filter)
-            .sort(sortMap[sort])
-            .skip((page - 1) * pageSize)
-            .limit(pageSize)
-            .toArray();
+        const [total, items] = await Promise.all([
+            this.collection.countDocuments(filter),
+            this.collection
+                .find(filter, forPublic ? { projection: { markdownContent: 0 } } : undefined)
+                .sort(sortMap[sort])
+                .skip((page - 1) * pageSize)
+                .limit(pageSize)
+                .toArray()
+        ]);
 
         return { items, total, page, pageSize };
     }

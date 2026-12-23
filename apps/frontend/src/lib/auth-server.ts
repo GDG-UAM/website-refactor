@@ -1,13 +1,14 @@
 import { auth } from "backend/src/lib/auth";
 import { headers } from "next/headers";
+import { cache } from "react";
 
 const baseURL = process.env.INTERNAL_BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3002";
 
 /**
  * Server-side session fetcher for Better Auth
- * Use this in Server Components to fetch the session
+ * Use this in Server Components to fetch the session. Asked only once per page, however many use it
  */
-export async function getServerSession() {
+export const getServerSession = cache(async () => {
     try {
         const headersList = await headers();
         const cookie = headersList.get("cookie") || "";
@@ -30,4 +31,4 @@ export async function getServerSession() {
         console.error("Failed to fetch server session:", error);
         return { data: null, error };
     }
-}
+});

@@ -6,29 +6,7 @@ import * as m from "#/paraglide/messages";
 import { OpenSocialButton } from "#/components/Buttons";
 import { useRef } from "react";
 import { Grid, Left, PageContainer, RightWrapper, Title, Intro, FAQSection, FAQTitle } from "./page.styles";
-import { motion } from "framer-motion";
 import PageReveal from "#/components/PageReveal";
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.15
-        }
-    }
-} as const;
-
-const itemVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            duration: 0.6,
-            ease: "easeOut"
-        }
-    }
-} as const;
 
 export default function Page() {
     const gridRef = useRef<HTMLDivElement>(null!);
@@ -37,8 +15,8 @@ export default function Page() {
     return (
         <PageReveal>
             <PageContainer>
-                <Grid ref={gridRef} as={motion.div} initial="hidden" animate="visible" variants={containerVariants}>
-                    <Left as={motion.div} variants={itemVariants}>
+                <Grid ref={gridRef}>
+                    <Left>
                         <Title>
                             {m["contact.title"]()}
                             <div style={{ display: "flex", gap: "8px" }}>
@@ -52,11 +30,11 @@ export default function Page() {
                         <Intro>{m["contact.intro"]()}</Intro>
                     </Left>
 
-                    <RightWrapper ref={rightRef} as={motion.div} variants={itemVariants}>
+                    <RightWrapper ref={rightRef}>
                         <ContactForm gridRef={gridRef} rightRef={rightRef} />
                     </RightWrapper>
 
-                    <FAQSection as={motion.div} variants={itemVariants}>
+                    <FAQSection>
                         <FAQTitle>{m["contact.faq.title"]()}</FAQTitle>
                         <FAQ
                             items={Array.from({ length: 4 }).map((_, i) => ({

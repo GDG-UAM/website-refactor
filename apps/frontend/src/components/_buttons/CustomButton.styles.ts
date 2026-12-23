@@ -1,8 +1,7 @@
 import styled, { keyframes } from "styled-components";
-import { Button } from "@heroui/button";
 
-export const StyledButton = styled(Button)<{
-    iconSize: number;
+export const StyledButton = styled.button<{
+    $iconSize: number;
     $holdProgress: number;
     $buttonColor: string;
     $hoverColor?: string;
@@ -16,13 +15,13 @@ export const StyledButton = styled(Button)<{
     $justify: "center" | "flex-start" | "flex-end" | "space-between" | "space-around";
 }>`
     background-color: ${({ $noBackground, $buttonColor }) => ($noBackground ? "transparent" : `color-mix(in srgb, ${$buttonColor}, transparent 92.5%)`)};
-    min-width: ${({ iconSize }) => iconSize * 2}px;
+    min-width: ${({ $iconSize }) => $iconSize * 2}px;
     ${({ $fullWidth }) => $fullWidth && `width: 100%;`}
     height: fit-content;
-    min-height: ${({ $isSlim, iconSize }) => ($isSlim ? iconSize : iconSize * 2)}px;
+    min-height: ${({ $isSlim, $iconSize }) => ($isSlim ? $iconSize : $iconSize * 2)}px;
     color: ${({ $buttonColor }) => $buttonColor};
-    gap: ${({ iconSize }) => iconSize / 2}px;
-    padding: ${({ $isSlim, iconSize }) => ($isSlim ? `${iconSize / 2.5}px ${iconSize / 2}px` : `${iconSize / 2}px`)};
+    gap: ${({ $iconSize }) => $iconSize / 2}px;
+    padding: ${({ $isSlim, $iconSize }) => ($isSlim ? `${$iconSize / 2.5}px ${$iconSize / 2}px` : `${$iconSize / 2}px`)};
     border: ${({ $hasBorder, $buttonColor }) => ($hasBorder ? `3px color-mix(in srgb, ${$buttonColor}, transparent 75%) solid` : "none")};
     border-radius: ${({ $borderRadius }) => $borderRadius}px;
     box-sizing: border-box;
@@ -32,6 +31,7 @@ export const StyledButton = styled(Button)<{
     align-items: center;
     position: relative;
     overflow: hidden;
+    user-select: none; /* Holding it down on a phone would select its text */
     pointer-events: ${({ $canClick }) => ($canClick ? "auto" : "none")};
     transition:
         background-color 0.2s ease-in-out,
@@ -44,14 +44,6 @@ export const StyledButton = styled(Button)<{
       background-color: ${$noBackground ? `color-mix(in srgb, ${$buttonColor}, transparent 95%)` : `color-mix(in srgb, ${$buttonColor}, transparent 87.5%)`};
     }
   `}
-
-    .nextui-ripple {
-        display: none !important;
-    }
-
-    & .nextui-button-icon {
-        color: currentColor;
-    }
 
     &::before {
         content: "";

@@ -9,13 +9,14 @@ import TeamList from "#/components/pages/about/TeamList";
 import { RichText } from "#/components/RichText";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import PageReveal from "#/components/PageReveal";
 
 const PageContainer = styled.div`
     min-height: 100vh;
     padding: 40px 32px 80px;
 `;
 
-const ContentWrapper = styled(motion.div)`
+const ContentWrapper = styled.div`
     max-width: 1280px;
     margin: 0 auto;
 `;
@@ -24,20 +25,21 @@ const Section = styled(motion.section)`
     margin-bottom: 72px;
 `;
 
-const MainTitle = styled(motion.h1)`
+const MainTitle = styled(PageReveal)`
     font-size: 2rem;
     margin-bottom: 12px;
     margin-top: 0;
 `;
 
-const MainSubtitle = styled(motion.h2)`
+const MainSubtitle = styled(PageReveal)`
+    animation-delay: 0.15s;
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 24px;
     color: var(--google-light-gray);
 `;
 
-const StyledParagraph = styled(motion.p)`
+const StyledParagraph = styled.p`
     font-size: 1.1rem;
     line-height: 1.7;
     color: var(--google-dark-gray);
@@ -57,18 +59,6 @@ const containerVariants = {
         opacity: 1,
         transition: {
             staggerChildren: 0.15
-        }
-    }
-} as const;
-
-const headerVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-        y: 0,
-        opacity: 1,
-        transition: {
-            duration: 0.6,
-            ease: "easeOut"
         }
     }
 } as const;
@@ -181,9 +171,9 @@ export default function AboutPage() {
 
     return (
         <PageContainer>
-            <ContentWrapper initial="hidden" animate="visible" variants={containerVariants}>
-                <MainTitle variants={headerVariants}>{m["about.title"]()}</MainTitle>
-                <MainSubtitle variants={headerVariants} data-no-ai-translate>
+            <ContentWrapper>
+                <MainTitle as="h1">{m["about.title"]()}</MainTitle>
+                <MainSubtitle as="h2" data-no-ai-translate>
                     <RichText
                         text={m["about.subtitle"]()}
                         components={{
@@ -192,7 +182,9 @@ export default function AboutPage() {
                         }}
                     />
                 </MainSubtitle>
-                <StyledParagraph variants={headerVariants}>{m["about.intro"]()}</StyledParagraph>
+                <PageReveal style={{ animationDelay: "0.3s" }}>
+                    <StyledParagraph>{m["about.intro"]()}</StyledParagraph>
+                </PageReveal>
 
                 <Divider />
 

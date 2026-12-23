@@ -174,16 +174,16 @@ export class ArticleRepository {
         pageSize?: number;
         sort?: ArticleSortTypes;
         includeInactive?: boolean;
-        /** Leaves out articles whose publication date hasn't come yet */
-        onlyReleased?: boolean;
+        /** For the public lists: without the content, nor the articles whose publication date hasn't come yet */
+        forPublic?: boolean;
     }): Promise<{ items: Article[]; total: number; page: number; pageSize: number }> {
-        const { type, status, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false, onlyReleased = false } = params;
+        const { type, status, search, page = 1, pageSize = 10, sort = "newest", includeInactive = false, forPublic = false } = params;
 
         const filter: Filter<Article> = {};
         if (!includeInactive) filter.isActive = true;
         if (type) filter.type = type;
         if (status) filter.status = status;
-        if (onlyReleased) filter.publishedAt = { $not: { $gt: new Date() } }; // Also matches articles without a date
+        if (forPublic) filter.publishedAt = { $not: { $gt: new Date() } }; // Also matches articles without a date
 
         if (search) {
             // Text search across title, excerpt, content locales
@@ -206,13 +206,15 @@ export class ArticleRepository {
             views: { views: -1 }
         };
 
-        const total = await this.collection.countDocuments(filter);
-        const items = await this.collection
-            .find(filter)
-            .sort(sortMap[sort])
-            .skip((page - 1) * pageSize)
-            .limit(pageSize)
-            .toArray();
+        const [total, items] = await Promise.all([
+            this.collection.countDocuments(filter),
+            this.collection
+                .find(filter, forPublic ? { projection: { content: 0 } } : undefined)
+                .sort(sortMap[sort])
+                .skip((page - 1) * pageSize)
+                .limit(pageSize)
+                .toArray()
+        ]);
 
         return { items, total, page, pageSize };
     }

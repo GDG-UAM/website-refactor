@@ -29,27 +29,21 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import UserMenu from "./UserMenu";
 import { useSession } from "#/providers/SessionProvider";
 
-type NavItemDef = { href: string; key: string };
-
-const NAV_ITEMS: NavItemDef[] = [
-    { href: "/", key: "home" },
-    { href: "/events", key: "events" },
-    { href: "/newsletter", key: "newsletter" },
-    { href: "/blog", key: "blog" },
-    { href: "/about", key: "about" },
-    { href: "/contact", key: "contact" }
+const NAV_ITEMS = [
+    { href: "/", key: "home", label: m["navbar.home"] },
+    { href: "/events", key: "events", label: m["navbar.events"] },
+    { href: "/newsletter", key: "newsletter", label: m["navbar.newsletter"] },
+    { href: "/blog", key: "blog", label: m["navbar.blog"] },
+    { href: "/about", key: "about", label: m["navbar.about"] },
+    { href: "/contact", key: "contact", label: m["navbar.contact"] }
 ];
 function useLocaleLabels() {
     const locale = getLocale();
     const labels = useMemo(() => {
-        const getLabel = (key: string) => {
-            const messageKey = `navbar.${key}` as keyof typeof m;
-            return m[messageKey] ? (m[messageKey] as () => string)() : key;
-        };
         return NAV_ITEMS.map((it) => ({
             href: it.href,
             key: it.key,
-            label: getLabel(it.key)
+            label: it.label()
         }));
     }, [locale]);
     return { labels, locale } as const;

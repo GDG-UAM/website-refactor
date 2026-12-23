@@ -11,17 +11,14 @@ const getCookie = (name: string) => {
 
 const baseURL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3002";
 
-let csrfReady: Promise<void> | null = null;
-
-if (typeof window !== "undefined") {
-    csrfReady = (async () => {
-        const hasCookie = document.cookie.includes("XSRF-TOKEN");
-        if (!hasCookie) {
-            await fetch(`${baseURL}/api/csrf`, {
-                credentials: "include"
-            });
-        }
-    })();
+// Only changes need the token, so it's asked for with the first one
+let csrfRequest: Promise<unknown> | null = null;
+async function getCsrfToken() {
+    if (!getCookie("XSRF-TOKEN")) {
+        csrfRequest ??= fetch(`${baseURL}/api/csrf`, { credentials: "include" }).finally(() => (csrfRequest = null));
+        await csrfRequest;
+    }
+    return getCookie("XSRF-TOKEN");
 }
 
 // Client-side API instance
@@ -30,14 +27,10 @@ export const api = treaty<App>(baseURL, {
         credentials: "include"
     },
     onRequest: async (path, options) => {
-        if (csrfReady) {
-            await csrfReady;
-        }
+        if (["GET", "HEAD", "OPTIONS"].includes(options.method?.toUpperCase() || "GET")) return;
 
-        const token = getCookie("XSRF-TOKEN");
-        const isMutation = !["GET", "HEAD", "OPTIONS"].includes(options.method || "");
-
-        if (token && isMutation) {
+        const token = await getCsrfToken();
+        if (token) {
             options.headers = {
                 ...options.headers,
                 "x-xsrf-token": token

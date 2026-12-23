@@ -1,6 +1,7 @@
 "use client";
 
-import { AdminNavigationTypes, AdminNavigationButton, OpenLinkButton } from "#/components/Buttons";
+import { OpenLinkButton } from "#/components/Buttons";
+import { type AdminNavigationTypes, AdminNavigationButton } from "#/components/_buttons/AdminNavigationButton";
 import { useRouter } from "next/navigation";
 import { Container, Content, Grid, Title, Category, CategoryTitle, ButtonList, ButtonRow } from "./AdminNavigation.styles";
 
@@ -49,7 +50,7 @@ export default function AdminContent({ title, categories }: AdminContentProps) {
         router.push(href);
     };
 
-    console.log(categories)
+    console.log(categories);
 
     return (
         <Container>

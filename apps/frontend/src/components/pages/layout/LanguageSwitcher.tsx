@@ -47,6 +47,15 @@ interface Props {
     onCloseMobileNav?: () => void;
 }
 
+const MANUAL_LANGUAGES = { en: m["navbar.lang.manualLanguages.en"], es: m["navbar.lang.manualLanguages.es"] };
+
+/** A language's name in the site's language, e.g. "Catalan" */
+function languageName(code: string) {
+    const locale = getLocale();
+    const name = new Intl.DisplayNames(locale, { type: "language" }).of(code) ?? code;
+    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+}
+
 function LanguageSwitcher({ onCloseMobileNav }: Props) {
     const locale = getLocale();
     const { data: session } = useSession();
@@ -69,11 +78,7 @@ function LanguageSwitcher({ onCloseMobileNav }: Props) {
     const langRefMobile = useRef<HTMLDivElement | null>(null);
 
     const baseCandidates = useMemo(() => {
-        const getLabel = (code: string) => {
-            // @ts-ignore
-            return m[`navbar.lang.aiLanguages.${code}`]?.() || code;
-        };
-        return searchLanguages(search, getLabel).filter((l) => !manualLocalesSet.has(l.code));
+        return searchLanguages(search, languageName).filter((l) => !manualLocalesSet.has(l.code));
     }, [search, manualLocalesSet]);
 
     const filtered = useMemo(() => {
@@ -413,8 +418,7 @@ function LanguageSwitcher({ onCloseMobileNav }: Props) {
                             }}
                         >
                             <FlagImg src={`https://hatscripts.github.io/circle-flags/flags/language/${code}.svg`} alt={`${code} flag`} />
-                            {/* @ts-ignore */}
-                            <LangName>{renderLangLabel(m[`navbar.lang.manualLanguages.${code}`]() || code, aiActive)}</LangName>
+                            <LangName>{renderLangLabel(MANUAL_LANGUAGES[code as typeof locale](), aiActive)}</LangName>
                         </button>
                     </LangMenuItem>
                 ))}
@@ -445,8 +449,7 @@ function LanguageSwitcher({ onCloseMobileNav }: Props) {
                         </li>
                         <AiList>
                             {filtered.map((l) => {
-                                // @ts-ignore
-                                const langName = m[`navbar.lang.aiLanguages.${l.code}`]() || l.code;
+                                const langName = languageName(l.code);
                                 const status = availMap.get(l.code);
                                 const disabled = aiBusy || !status || status === "unavailable";
                                 return (
