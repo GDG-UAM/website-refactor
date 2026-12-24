@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Url } from "next/dist/shared/lib/router/router";
 import styled, { css } from "styled-components";
 import AwarenessRibbon from "#/components/AwarenessRibbon";
+import Carnations from "#/components/Carnations";
 
 export const Bar = styled.nav`
     position: sticky;
@@ -65,6 +66,15 @@ export const LogoRibbon = styled(AwarenessRibbon)`
     top: 13px;
     left: 22.5px;
     width: 17px;
+`;
+
+// Tucked into the top right corner of the logo
+export const LogoCarnations = styled(Carnations)`
+    position: absolute;
+    top: -5px;
+    left: 17px;
+    width: 24px;
+    pointer-events: none;
 `;
 
 export const DesktopNav = styled.ul`

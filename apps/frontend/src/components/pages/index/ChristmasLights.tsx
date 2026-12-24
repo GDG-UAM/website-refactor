@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { closeness, hangLights, push, settle, step } from "#/lib/lightString";
+import { createLoop } from "#/lib/loop";
 import { Garland } from "./ChristmasLights.styles";
 
 const COLORS = ["blue", "red", "yellow", "green"].map((name) => `var(--google-${name})`);
@@ -40,9 +41,6 @@ export default function ChristmasLights({ drop }: { /** Fall into place, instead
 
         const string = hangLights(size.width, size.height);
         let pointer: { x: number; y: number } | undefined;
-        let frame = 0;
-        let lastTime = 0;
-        let pending = 0;
 
         const draw = () => {
             // Curves between the middles of the segments, or the corners would show
@@ -68,20 +66,7 @@ export default function ChristmasLights({ drop }: { /** Fall into place, instead
             return changing;
         };
 
-        // The same speed on every screen, whatever its refresh rate, and it stops when nothing moves
-        const tick = (time: number) => {
-            pending = Math.min(pending + (time - lastTime) * 0.06, 4);
-            lastTime = time;
-            let moving = true;
-            for (; pending >= 1; pending--) moving = step(string);
-            const changing = draw();
-            frame = moving || changing ? requestAnimationFrame(tick) : 0;
-        };
-        const wake = () => {
-            if (frame) return;
-            lastTime = performance.now();
-            frame = requestAnimationFrame(tick);
-        };
+        const { wake, stop } = createLoop(() => step(string), draw);
 
         const onMove = (e: PointerEvent) => {
             const box = svg.getBoundingClientRect();
@@ -113,7 +98,7 @@ export default function ChristmasLights({ drop }: { /** Fall into place, instead
         document.documentElement.addEventListener("pointerleave", onLeave);
         svg.addEventListener("click", onClick);
         return () => {
-            cancelAnimationFrame(frame);
+            stop();
             window.removeEventListener("pointermove", onMove);
             document.documentElement.removeEventListener("pointerleave", onLeave);
             svg.removeEventListener("click", onClick);

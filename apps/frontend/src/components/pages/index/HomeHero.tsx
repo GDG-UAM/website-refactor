@@ -6,6 +6,7 @@ import { ChevronDownButton, PlainButton } from "#/components/Buttons";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 import ChristmasLights from "./ChristmasLights";
 import PiDots from "./PiDots";
+import Shawl from "./Shawl";
 import type { Season } from "#/lib/season";
 import {
     AfterTitle,
@@ -76,6 +77,7 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
     return (
         <HeroRoot $suppressAnimation={!shouldAnimate} role="region" aria-label={m["metadata.title"]()}>
             {season === "christmas" && <ChristmasLights drop={shouldAnimate} />}
+            {season === "sanIsidro" && <Shawl drop={shouldAnimate} />}
             <Container>
                 <Lockup>
                     {season === "piDay" ? (

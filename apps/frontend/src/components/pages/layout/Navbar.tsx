@@ -18,6 +18,7 @@ import {
     DesktopNav,
     DesktopSpacer,
     Inner,
+    LogoCarnations,
     LogoRibbon,
     MobileNav,
     NavItem,
@@ -133,6 +134,7 @@ export default function Navbar({ season }: { season: Season | null }) {
                     <Brand href="/" aria-label={labels.find((l) => l.key === "home")?.label || "Home"} data-no-ai-translate>
                         <Image src="/logo/32x32.webp" alt="GDG" width={36} height={36} priority />
                         {season === "christmas" && <SantaHat />}
+                        {season === "sanIsidro" && <LogoCarnations />}
                         <LogoRibbon season={season} />
                         <span className="brand-desktop">{m["navbar.brand.desktop"]()}</span>
                         <span className="brand-mobile">{m["navbar.brand.mobile"]()}</span>
