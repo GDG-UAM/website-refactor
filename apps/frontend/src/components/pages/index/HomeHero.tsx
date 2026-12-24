@@ -7,6 +7,7 @@ import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 import ChristmasLights from "./ChristmasLights";
 import PiDots from "./PiDots";
 import Shawl from "./Shawl";
+import { FLAG, FLAG_LINE, usePridePaint } from "./pride";
 import type { Season } from "#/lib/season";
 import {
     AfterTitle,
@@ -50,7 +51,9 @@ let hasAnimatedInThisSession = false;
 
 export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community", aboutHref = "/about", nextSectionId, season }: HomeHeroProps) {
     const accents = season === "womensDay" ? PURPLES : undefined;
+    const title = React.useRef<HTMLSpanElement>(null);
     const [shouldAnimate] = React.useState(!hasAnimatedInThisSession);
+    usePridePaint(title, { enabled: season === "pride", wave: shouldAnimate });
 
     React.useEffect(() => {
         if (shouldAnimate) {
@@ -84,15 +87,14 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
                         <PiDots fromDots={shouldAnimate} />
                     ) : (
                         <PillDots aria-hidden="true" style={accents}>
-                            <span />
-                            <span />
-                            <span />
-                            <span />
+                            {(season === "pride" ? FLAG : Array.from<undefined>({ length: 4 })).map((background, i) => (
+                                <span key={i} style={{ background }} />
+                            ))}
                         </PillDots>
                     )}
 
                     <MainTitle>
-                        <TitleWrap data-no-ai-translate>
+                        <TitleWrap ref={title} data-pride={season === "pride" || undefined} data-no-ai-translate>
                             <AnimatedWord text="Google" isGoogle /> <AnimatedWord text="Developer" /> <AnimatedWord text="Group" /> <AnimatedWord text="on" />{" "}
                             <LastWord>
                                 <AnimatedWord text="Campus" />
@@ -103,7 +105,7 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
 
                     <Subtitle>{m["index.hero.university"]()}</Subtitle>
 
-                    <ColorUnderline aria-hidden="true" style={accents} />
+                    <ColorUnderline aria-hidden="true" style={season === "pride" ? { backgroundImage: FLAG_LINE } : accents} />
 
                     <AfterTitle>
                         <Description>{m["index.hero.description"]()}</Description>

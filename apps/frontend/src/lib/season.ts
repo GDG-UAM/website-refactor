@@ -5,6 +5,7 @@ const SEASONS = {
     womensDay: ["03-08", "03-08"],
     piDay: ["03-14", "03-14"],
     sanIsidro: ["05-15", "05-15"],
+    pride: ["06-25", "07-05"],
     mentalHealth: ["10-10", "10-10"],
     breastCancer: ["10-19", "10-19"],
     genderViolence: ["11-25", "11-25"]

@@ -12,6 +12,13 @@ it("is Christmas from 1 December to 20 January, by Madrid's clock", () => {
     expect(at("2027-07-15T12:00:00Z")).toBe(null);
 });
 
+it("is Pride from 25 June to 5 July", () => {
+    expect(at("2027-06-24T21:59:59Z")).toBe(null);
+    expect(at("2027-06-24T22:00:00Z")).toBe("pride");
+    expect(at("2027-07-05T21:59:59Z")).toBe("pride");
+    expect(at("2027-07-05T22:00:00Z")).toBe(null);
+});
+
 it("knows the days that only last one", () => {
     expect(at("2027-02-04T12:00:00Z")).toBe("cancer");
     expect(at("2027-03-07T22:59:59Z")).toBe(null);

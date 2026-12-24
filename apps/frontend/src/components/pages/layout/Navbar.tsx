@@ -28,6 +28,7 @@ import {
 } from "./Navbar.styles";
 import { LinkPending } from "#/components/LinkPending";
 import LanguageSwitcher from "./LanguageSwitcher";
+import PrideHeart from "./PrideHeart";
 import SantaHat from "./SantaHat";
 import type { Season } from "#/lib/season";
 import UserMenu from "./UserMenu";
@@ -135,6 +136,7 @@ export default function Navbar({ season }: { season: Season | null }) {
                         <Image src="/logo/32x32.webp" alt="GDG" width={36} height={36} priority />
                         {season === "christmas" && <SantaHat />}
                         {season === "sanIsidro" && <LogoCarnations />}
+                        {season === "pride" && <PrideHeart />}
                         <LogoRibbon season={season} />
                         <span className="brand-desktop">{m["navbar.brand.desktop"]()}</span>
                         <span className="brand-mobile">{m["navbar.brand.mobile"]()}</span>

@@ -1,3 +1,4 @@
+import { FLAG } from "./pride";
 import styled from "styled-components";
 import AwarenessRibbon from "#/components/AwarenessRibbon";
 
@@ -59,6 +60,19 @@ export const TitleWrap = styled.span`
 
     .letter[data-i] {
         animation-delay: calc(var(--stagger) * var(--i, 0));
+    }
+
+    /* The flag is behind the letters, and shows when they turn transparent. Its stripes go from the capitals' top to the baseline */
+    &[data-pride] {
+        touch-action: pan-y; /* So that a finger can paint across it */
+    }
+    &[data-pride] .painted {
+        padding-bottom: 0.25em;
+        margin-bottom: -0.25em;
+        background: linear-gradient(
+                ${FLAG.map((color, i) => `${color} ${(0.14 + i * 0.121).toFixed(3)}em ${(0.14 + (i + 1) * 0.121).toFixed(3)}em`).join(", ")}
+            )
+            text;
     }
 
     .letter.c0 {
