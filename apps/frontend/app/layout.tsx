@@ -19,7 +19,7 @@ import { getServerSession } from "#/lib/auth-server";
 import { AccessibilityAttributes } from "#/components/AccessibilityAttributes";
 import { accessibilityScript } from "#/lib/accessibilityScript";
 import { ImpersonationPill } from "#/components/ImpersonationPill";
-import { isChristmas } from "#/lib/season";
+import { getSeason } from "#/lib/season";
 
 // Self-hosted (latin subset) so builds never depend on Google Fonts (see vercel/next.js#99114)
 // Used through their variables: the family names Next gives them aren't the real ones
@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                                         <AccessibilityAttributes />
                                         <CustomThemeProvider>
                                             <AITranslationProvider sourceLang={locale}>
-                                                <Navbar christmas={isChristmas()} />
+                                                <Navbar season={getSeason()} />
                                                 <main>{children}</main>
                                                 <Footer />
                                                 <ImpersonationPill />

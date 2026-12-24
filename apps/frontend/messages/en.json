@@ -148,6 +148,13 @@
       }
     }
   },
+  "season": {
+    "cancer": "World Cancer Day",
+    "womensDay": "International Women's Day",
+    "mentalHealth": "World Mental Health Day",
+    "breastCancer": "World Breast Cancer Day",
+    "genderViolence": "International Day for the Elimination of Violence against Women"
+  },
   "index": {
     "hero": {
       "university": "Autonomous University of Madrid",

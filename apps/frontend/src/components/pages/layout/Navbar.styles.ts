@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Url } from "next/dist/shared/lib/router/router";
 import styled, { css } from "styled-components";
+import AwarenessRibbon from "#/components/AwarenessRibbon";
 
 export const Bar = styled.nav`
     position: sticky;
@@ -56,6 +57,14 @@ export const Brand = styled(Link)`
             display: block;
         }
     }
+`;
+
+// Pinned to the bottom right corner of the logo
+export const LogoRibbon = styled(AwarenessRibbon)`
+    position: absolute;
+    top: 13px;
+    left: 22.5px;
+    width: 17px;
 `;
 
 export const DesktopNav = styled.ul`

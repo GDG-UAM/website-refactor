@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import AwarenessRibbon from "#/components/AwarenessRibbon";
 
 export const HeroRoot = styled.section<{ $suppressAnimation: boolean }>`
     position: relative;
@@ -329,4 +330,21 @@ export const ButtonStack = styled.div`
 
 export const TitleWord = styled.span`
     display: inline-block;
+`;
+
+export const LastWord = styled.span`
+    position: relative;
+    display: inline-block;
+`;
+
+// As tall as a capital letter, after the last one. It takes no room, so the title stays centred
+export const TitleRibbon = styled(AwarenessRibbon)`
+    position: absolute;
+    left: calc(100% + 0.04em);
+    bottom: 0.12em;
+    height: 0.74em;
+
+    .edge {
+        display: none;
+    }
 `;

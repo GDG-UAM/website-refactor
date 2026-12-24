@@ -5,6 +5,7 @@ import * as m from "#/paraglide/messages";
 import { ChevronDownButton, PlainButton } from "#/components/Buttons";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 import ChristmasLights from "./ChristmasLights";
+import type { Season } from "#/lib/season";
 import {
     AfterTitle,
     ButtonStack,
@@ -12,11 +13,13 @@ import {
     Container,
     Description,
     HeroRoot,
+    LastWord,
     Lockup,
     MainTitle,
     PillDots,
     ScrollHint,
     Subtitle,
+    TitleRibbon,
     TitleWord,
     TitleWrap
 } from "./HomeHero.styles";
@@ -25,8 +28,11 @@ type HomeHeroProps = {
     joinHref?: string;
     aboutHref?: string;
     nextSectionId?: string;
-    christmas?: boolean;
+    season?: Season | null;
 };
+
+// The dots and the line under the title, in shades of purple on Women's Day
+const PURPLES = { "--google-blue": "#4a1a75", "--google-red": "#7b35ab", "--google-yellow": "#a463cf", "--google-green": "#c79be3" } as React.CSSProperties;
 
 const AnimatedWord = ({ text, isGoogle = false }: { text: string; isGoogle?: boolean }) => (
     <TitleWord className={isGoogle ? "google" : ""}>
@@ -40,7 +46,8 @@ const AnimatedWord = ({ text, isGoogle = false }: { text: string; isGoogle?: boo
 
 let hasAnimatedInThisSession = false;
 
-export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community", aboutHref = "/about", nextSectionId, christmas }: HomeHeroProps) {
+export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community", aboutHref = "/about", nextSectionId, season }: HomeHeroProps) {
+    const accents = season === "womensDay" ? PURPLES : undefined;
     const [shouldAnimate] = React.useState(!hasAnimatedInThisSession);
 
     React.useEffect(() => {
@@ -67,10 +74,10 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
 
     return (
         <HeroRoot $suppressAnimation={!shouldAnimate} role="region" aria-label={m["metadata.title"]()}>
-            {christmas && <ChristmasLights drop={shouldAnimate} />}
+            {season === "christmas" && <ChristmasLights drop={shouldAnimate} />}
             <Container>
                 <Lockup>
-                    <PillDots aria-hidden="true">
+                    <PillDots aria-hidden="true" style={accents}>
                         <span />
                         <span />
                         <span />
@@ -80,13 +87,16 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
                     <MainTitle>
                         <TitleWrap data-no-ai-translate>
                             <AnimatedWord text="Google" isGoogle /> <AnimatedWord text="Developer" /> <AnimatedWord text="Group" /> <AnimatedWord text="on" />{" "}
-                            <AnimatedWord text="Campus" />
+                            <LastWord>
+                                <AnimatedWord text="Campus" />
+                                <TitleRibbon season={season} />
+                            </LastWord>
                         </TitleWrap>
                     </MainTitle>
 
                     <Subtitle>{m["index.hero.university"]()}</Subtitle>
 
-                    <ColorUnderline aria-hidden="true" />
+                    <ColorUnderline aria-hidden="true" style={accents} />
 
                     <AfterTitle>
                         <Description>{m["index.hero.description"]()}</Description>

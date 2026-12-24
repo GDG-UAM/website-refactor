@@ -148,6 +148,13 @@
             }
         }
     },
+    "season": {
+        "cancer": "Día Mundial contra el Cáncer",
+        "womensDay": "Día Internacional de la Mujer",
+        "mentalHealth": "Día Mundial de la Salud Mental",
+        "breastCancer": "Día Mundial contra el Cáncer de Mama",
+        "genderViolence": "Día Internacional de la Eliminación de la Violencia contra la Mujer"
+    },
     "index": {
         "hero": {
             "university": "Universidad Autónoma de Madrid",
