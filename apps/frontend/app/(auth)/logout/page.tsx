@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import * as m from "#/paraglide/messages";
 import Image from "next/image";
+import UserAvatar from "#/components/UserAvatar";
 import {
     ButtonContainer,
     CancelButton,
@@ -81,18 +82,7 @@ export default function LogoutPage() {
 
             {session.user && (
                 <UserInfo>
-                    {session.user.image && (
-                        <Image
-                            src={session.user.image}
-                            alt={session.user.name || session.user.email || ""}
-                            width={48}
-                            height={48}
-                            decoding="async"
-                            priority={false}
-                            sizes="48px"
-                            style={{ borderRadius: "50%", objectFit: "cover" }}
-                        />
-                    )}
+                    <UserAvatar user={session.user} size={48} />
                     <UserTextInfo>
                         <UserName>{session.user.name || session.user.email || ""}</UserName>
                         <UserEmail>{session.user.email}</UserEmail>
