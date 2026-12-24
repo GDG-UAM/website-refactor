@@ -5,6 +5,7 @@ import * as m from "#/paraglide/messages";
 import { ChevronDownButton, PlainButton } from "#/components/Buttons";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 import ChristmasLights from "./ChristmasLights";
+import HalloweenEyes from "./HalloweenEyes";
 import PiDots from "./PiDots";
 import Shawl from "./Shawl";
 import { FLAG, FLAG_LINE, usePridePaint } from "./pride";
@@ -85,6 +86,8 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
                 <Lockup>
                     {season === "piDay" ? (
                         <PiDots fromDots={shouldAnimate} />
+                    ) : season === "halloween" ? (
+                        <HalloweenEyes fromDots={shouldAnimate} />
                     ) : (
                         <PillDots aria-hidden="true" style={accents}>
                             {(season === "pride" ? FLAG : Array.from<undefined>({ length: 4 })).map((background, i) => (

@@ -8,6 +8,7 @@ const SEASONS = {
     pride: ["06-25", "07-05"],
     mentalHealth: ["10-10", "10-10"],
     breastCancer: ["10-19", "10-19"],
+    halloween: ["10-24", "10-31"],
     genderViolence: ["11-25", "11-25"]
 } as const;
 

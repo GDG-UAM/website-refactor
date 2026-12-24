@@ -19,6 +19,13 @@ it("is Pride from 25 June to 5 July", () => {
     expect(at("2027-07-05T22:00:00Z")).toBe(null);
 });
 
+it("is Halloween from 24 to 31 October", () => {
+    expect(at("2027-10-23T21:59:59Z")).toBe(null);
+    expect(at("2027-10-23T22:00:00Z")).toBe("halloween");
+    expect(at("2027-10-31T22:59:59Z")).toBe("halloween");
+    expect(at("2027-10-31T23:00:00Z")).toBe(null);
+});
+
 it("knows the days that only last one", () => {
     expect(at("2027-02-04T12:00:00Z")).toBe("cancer");
     expect(at("2027-03-07T22:59:59Z")).toBe(null);
