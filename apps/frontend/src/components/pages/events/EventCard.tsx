@@ -8,6 +8,7 @@ import LocalTimeWithSettings from "#/components/LocalTimeWithSettings";
 import type { EventItem } from "#/lib/lists";
 import { ShareButton } from "#/components/Buttons";
 import { blurHashToDataURL, isValidBlurHash } from "#/lib/utils/blurhashClient";
+import GiftRibbon from "./GiftRibbon";
 import { Card, ImageWrapper, ShareButtonWrapper, Content, Title, Meta } from "./EventCard.styles";
 
 const isUpcoming = (iso: string | Date): boolean => {
@@ -26,6 +27,8 @@ type EventCardProps = {
     event?: EventItem;
     skeleton?: boolean;
     onShare?: (e: EventItem) => void;
+    /** With a gift ribbon */
+    wrapped?: boolean;
 };
 
 const itemVariants = {
@@ -41,7 +44,7 @@ const itemVariants = {
     }
 } as const;
 
-export function EventCard({ event, skeleton, onShare }: EventCardProps) {
+export function EventCard({ event, skeleton, onShare, wrapped }: EventCardProps) {
     const href = !skeleton && event ? event.blogUrl || `/events/${event.slug}` : "#";
     const validBlogUrl = !event?.blogUrl || !event?.blogUrl.startsWith("#");
 
@@ -75,6 +78,7 @@ export function EventCard({ event, skeleton, onShare }: EventCardProps) {
                     </Link>
                 ) : null}
             </ImageWrapper>
+            {wrapped && <GiftRibbon />}
 
             {!skeleton && event && isUpcoming(event.date) && validBlogUrl && (
                 <ShareButtonWrapper $iconSize={20}>

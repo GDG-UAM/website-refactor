@@ -4,6 +4,7 @@ import * as React from "react";
 import * as m from "#/paraglide/messages";
 import { ChevronDownButton, PlainButton } from "#/components/Buttons";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
+import ChristmasLights from "./ChristmasLights";
 import {
     AfterTitle,
     ButtonStack,
@@ -24,6 +25,7 @@ type HomeHeroProps = {
     joinHref?: string;
     aboutHref?: string;
     nextSectionId?: string;
+    christmas?: boolean;
 };
 
 const AnimatedWord = ({ text, isGoogle = false }: { text: string; isGoogle?: boolean }) => (
@@ -38,7 +40,7 @@ const AnimatedWord = ({ text, isGoogle = false }: { text: string; isGoogle?: boo
 
 let hasAnimatedInThisSession = false;
 
-export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community", aboutHref = "/about", nextSectionId }: HomeHeroProps) {
+export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community", aboutHref = "/about", nextSectionId, christmas }: HomeHeroProps) {
     const [shouldAnimate] = React.useState(!hasAnimatedInThisSession);
 
     React.useEffect(() => {
@@ -65,6 +67,7 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
 
     return (
         <HeroRoot $suppressAnimation={!shouldAnimate} role="region" aria-label={m["metadata.title"]()}>
+            {christmas && <ChristmasLights drop={shouldAnimate} />}
             <Container>
                 <Lockup>
                     <PillDots aria-hidden="true">

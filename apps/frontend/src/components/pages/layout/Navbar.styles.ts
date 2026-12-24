@@ -26,6 +26,7 @@ export const Inner = styled.div`
 `;
 
 export const Brand = styled(Link)`
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;

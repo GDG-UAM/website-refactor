@@ -22,7 +22,7 @@ const isUpcoming = (iso: string): boolean => {
     return t > Date.now();
 };
 
-export function PublicEventsGrid({ upcoming, past }: Record<DateStatus, EventItem[] | null>) {
+export function PublicEventsGrid({ upcoming, past, christmas }: Record<DateStatus, EventItem[] | null> & { christmas: boolean }) {
     const locale = getLocale();
     const searchParams = useSearchParams();
     const [dateStatus, setDateStatus] = useState<DateStatus>(searchParams?.get("status") === "past" ? "past" : "upcoming");
@@ -101,7 +101,7 @@ export function PublicEventsGrid({ upcoming, past }: Record<DateStatus, EventIte
                 <PageReveal key={dateStatus}>
                     <EventsGrid>
                         {sortedEvents.map((event) => (
-                            <EventCard key={event.slug} event={event} onShare={handleShareClick} />
+                            <EventCard key={event.slug} event={event} onShare={handleShareClick} wrapped={christmas && dateStatus === "upcoming"} />
                         ))}
                     </EventsGrid>
                 </PageReveal>

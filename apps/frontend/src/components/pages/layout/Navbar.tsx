@@ -26,6 +26,7 @@ import {
 } from "./Navbar.styles";
 import { LinkPending } from "#/components/LinkPending";
 import LanguageSwitcher from "./LanguageSwitcher";
+import SantaHat from "./SantaHat";
 import UserMenu from "./UserMenu";
 import { useSession } from "#/providers/SessionProvider";
 
@@ -49,7 +50,7 @@ function useLocaleLabels() {
     return { labels, locale } as const;
 }
 
-export default function Navbar() {
+export default function Navbar({ christmas }: { christmas: boolean }) {
     const { data: session } = useSession();
     const isLoggedIn = !!session?.user;
     const pathname = usePathname();
@@ -129,6 +130,7 @@ export default function Navbar() {
                 <Inner>
                     <Brand href="/" aria-label={labels.find((l) => l.key === "home")?.label || "Home"} data-no-ai-translate>
                         <Image src="/logo/32x32.webp" alt="GDG" width={36} height={36} priority />
+                        {christmas && <SantaHat />}
                         <span className="brand-desktop">{m["navbar.brand.desktop"]()}</span>
                         <span className="brand-mobile">{m["navbar.brand.mobile"]()}</span>
                     </Brand>
