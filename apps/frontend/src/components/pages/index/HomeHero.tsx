@@ -5,6 +5,7 @@ import * as m from "#/paraglide/messages";
 import { ChevronDownButton, PlainButton } from "#/components/Buttons";
 import { ExternalLinkIcon } from "#/components/ExternalLinkIcon";
 import ChristmasLights from "./ChristmasLights";
+import PiDots from "./PiDots";
 import type { Season } from "#/lib/season";
 import {
     AfterTitle,
@@ -77,12 +78,16 @@ export default function HomeHero({ joinHref = "https://gdguam.es/l/gdg-community
             {season === "christmas" && <ChristmasLights drop={shouldAnimate} />}
             <Container>
                 <Lockup>
-                    <PillDots aria-hidden="true" style={accents}>
-                        <span />
-                        <span />
-                        <span />
-                        <span />
-                    </PillDots>
+                    {season === "piDay" ? (
+                        <PiDots fromDots={shouldAnimate} />
+                    ) : (
+                        <PillDots aria-hidden="true" style={accents}>
+                            <span />
+                            <span />
+                            <span />
+                            <span />
+                        </PillDots>
+                    )}
 
                     <MainTitle>
                         <TitleWrap data-no-ai-translate>

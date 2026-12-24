@@ -17,6 +17,7 @@ it("knows the days that only last one", () => {
     expect(at("2027-03-07T22:59:59Z")).toBe(null);
     expect(at("2027-03-07T23:00:00Z")).toBe("womensDay");
     expect(at("2027-03-08T23:00:00Z")).toBe(null);
+    expect(at("2027-03-14T12:00:00Z")).toBe("piDay");
     expect(at("2027-10-10T12:00:00Z")).toBe("mentalHealth");
     expect(at("2027-10-19T12:00:00Z")).toBe("breastCancer");
     expect(at("2027-11-25T12:00:00Z")).toBe("genderViolence");
